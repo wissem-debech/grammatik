@@ -126,3 +126,7 @@ footer .link{min-height:32px;margin-inline-start:6px}
 .vlist span b{color:var(--blue);font-weight:700}
 .vlist .mx b{color:var(--red)}
 .tb h3 small{display:block;font:600 12px Cairo,system-ui,sans-serif;color:var(--soft)}
+.exl{list-style:none;padding:0;margin:0;direction:ltr;text-align:left;font:400 17px/1.5 Kalam,cursive}
+.exl li{border-top:1px solid var(--line);padding:5px 0}
+.exl b{color:var(--red)}
+.op.word.verb{white-space:normal;line-height:1.3;padding:8px}
