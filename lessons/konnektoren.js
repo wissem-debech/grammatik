@@ -52,8 +52,8 @@ review(lang,H){
  "<b>Same meaning, different order:</b> [[weil ich krank bin]] · [[denn ich bin krank]] · [[deshalb bleibe ich]]. Likewise [[obwohl es regnet]] · [[trotzdem gehe ich]].",
  "<b>Separable verbs join up in a subordinate clause:</b> [[weil ich früh aufstehe]], not [[weil ich stehe früh auf]]."]}[lang];
  return `<div class="tables">${G.map(([w,ex],k)=>`<div class="tb"><h3 style="font-size:17px">${H.esc(T.g[k])}<small>${H.esc(w)}</small></h3><ul class="exl">${ex.map(s=>`<li>${mk(s)}</li>`).join("")}</ul></div>`).join("")}
-<div class="tb"><h3>${H.esc(T.aw)}</h3><table class="kt"><tbody>${T.aw4.map(r=>`<tr><td><b>${r[0]}</b></td><td>${H.esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
-<div class="tb"><h3>${H.esc(T.m)}</h3><table class="kt"><tbody>${T.cat.map((r,k)=>`<tr><td><b>${r[0]}</b><br><small>${H.esc(r[1])}</small></td><td>${H.esc(C[k][0])}</td></tr>`).join("")}</tbody></table></div></div>
+<div class="tb"><h3>${H.esc(T.aw)}</h3><table class="kt"><tbody>${T.aw4.map(r=>`<tr><td class="deu"><b>${r[0]}</b></td><td class="tr">${H.esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+<div class="tb"><h3>${H.esc(T.m)}</h3><table class="kt"><tbody>${T.cat.map((r,k)=>`<tr><td><b class="deu">${r[0]}</b><br><small class="tr">${H.esc(r[1])}</small></td><td class="deu">${H.esc(C[k][0])}</td></tr>`).join("")}</tbody></table></div></div>
 <ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
 },
 levels:[
