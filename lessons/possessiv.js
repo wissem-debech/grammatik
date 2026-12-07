@@ -106,7 +106,7 @@ levels:[
 ["Die Frau wartet auf ___ Mann.","ihren","المالكة die Frau ← ihr-، وwarten auf + Akkusativ ← ihren.","La possesseuse est die Frau → ihr-, warten auf + accusatif → ihren.","The owner is die Frau → ihr-, warten auf + accusative → ihren.","",["ihren","seinen","ihrem","seinem"]],
 ["Die Eltern helfen ___ Kindern.","ihren","المالك جمع ← ihr-، وhelfen + Dativ جمع ← ihren.","Le possesseur est au pluriel → ihr-, helfen + datif pluriel → ihren.","The owner is plural → ihr-, helfen + dative plural → ihren.","",["ihren","seinen","ihrem","seinem"]],
 ["Peter fährt mit ___ Auto.","seinem","المالك Peter ← sein-، وmit + محايد ← seinem.","Le possesseur est Peter → sein-, mit + neutre → seinem.","The owner is Peter → sein-, mit + neuter → seinem.","",["seinem","ihrem","seinen","ihren"]],
-["Herr Müller, ist das ___ Tasche?","Ihre","نخاطب Herr Müller بـ Sie ← Ihre بحرف كبير.","On vouvoie Herr Müller (Sie) → Ihre avec majuscule.","Herr Müller is addressed as Sie → Ihre with a capital.","",["Ihre","Seine","Ihren","Seinen"]]]},
+["Die Katze spielt mit ___ Ball.","ihrem","انتبه: die Katze مؤنث (sie) ← ihr-، وmit + مذكر ← ihrem.","Attention : die Katze est féminin (sie) → ihr-, mit + masculin → ihrem.","Careful: die Katze is feminine (sie) → ihr-, mit + masculine → ihrem.","",["ihrem","seinem","ihren","seinen"]]]},
 {name:{ar:"مختلط",fr:"Mélange",en:"Mixed"},task:{ar:"المالك + الجنس + الحالة",fr:"Possesseur + genre + cas",en:"Owner + gender + case"},word:1,q:[
 ["___ Bruder wohnt in Berlin.","Mein","Nominativ مذكر ← بدون نهاية: Mein.","Nominatif masculin → pas de terminaison : Mein.","Masculine nominative → no ending: Mein.","ich",["Mein","Meinen","Meinem","Meine"]],
 ["Ich sehe ___ Bruder jeden Tag.","meinen","Akkusativ مذكر ← meinen.","Accusatif masculin → meinen.","Masculine accusative → meinen.","ich",["meinen","mein","meinem","meine"]],
@@ -129,7 +129,7 @@ levels:[
 ["Ihr wohnt bei ___ Eltern.","euren","bei ← Dativ جمع ← euren.","bei → datif pluriel → euren.","bei → plural dative → euren.","ihr"],
 ["Das ist ___ Zimmer.","mein","Nominativ محايد ← mein.","Nominatif neutre → mein.","Neuter nominative → mein.","ich"],
 ["Die Kinder lieben ___ Oma.","ihre","المالك جمع ← ihr-، Akkusativ مؤنث ← ihre.","Possesseur pluriel → ihr-, accusatif féminin → ihre.","Plural owner → ihr-, feminine accusative → ihre.","sie (Pl.)"],
-["Herr Ali, wie heißt ___ Sohn?","Ihr","Nominativ مذكر، Sie ← Ihr.","Nominatif masculin, Sie → Ihr.","Masculine nominative, Sie → Ihr.","Sie"],
+["Herr Ali, wie heißt ___ Sohn?","Ihr","Nominativ مذكر، وSie ← Ihr بحرف كبير (ihr بحرف صغير = ابنها).","Nominatif masculin, Sie → Ihr avec majuscule (ihr en minuscule = son fils à elle).","Masculine nominative, Sie → Ihr with a capital (lower-case ihr = her son).","Sie"],
 ["Ich danke ___ Lehrerin.","meiner","danken + Dativ مؤنث ← meiner.","danken + datif féminin → meiner.","danken + feminine dative → meiner.","ich"],
 ["Wo ist ___ Schlüssel?","dein","Nominativ مذكر ← dein.","Nominatif masculin → dein.","Masculine nominative → dein.","du"],
 ["Wir sprechen mit ___ Nachbarin.","unserer","mit ← Dativ مؤنث ← unserer.","mit → datif féminin → unserer.","mit → feminine dative → unserer.","wir"]]},

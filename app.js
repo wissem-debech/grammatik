@@ -121,7 +121,7 @@ function start(k,only){
 }
 function sentence(s,fill,cls){
  const h=esc(s).replace(/\{(.+?)\}/,'<span class="hl">$1</span>');
- if(fill&&s.startsWith("___"))fill=fill[0].toUpperCase()+fill.slice(1);
+ if(fill&&/(^|[.!?] )___/.test(s))fill=fill[0].toUpperCase()+fill.slice(1);
  return h.replace("___",`<span class="gap ${cls||""}" id="gap">${fill?esc(fill):"&nbsp;?&nbsp;"}</span>`);
 }
 const optCache={};
@@ -158,7 +158,9 @@ function answer(given,ok){res={given,ok};if(ok)sc++;else wrong.push(order[i]);co
 function pick(btn){if(res)return;answer(btn.dataset.o,btn.dataset.o==les.levels[lv].q[order[i]][1])}
 function check(){
  if(res)return;const tb=$("txt");if(!tb.value.trim()){$("err").textContent=t().empty;return}
- answer(tb.value.trim(),norm(tb.value)==norm(les.levels[lv].q[order[i]][1]));
+ const q=les.levels[lv].q[order[i]],a=q[1],v=tb.value.trim();
+ const capNeeded=/^[A-ZÄÖÜ]/.test(a)&&!/(^|[.!?] )___/.test(q[0]);
+ answer(v,norm(v)==norm(a)&&(!capNeeded||v[0]==a[0]));
 }
 function finish(){
  const l=les.levels[lv],x=t(),n=order.length;
