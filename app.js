@@ -121,6 +121,7 @@ function start(k,only){
 }
 function sentence(s,fill,cls){
  const h=esc(s).replace(/\{(.+?)\}/,'<span class="hl">$1</span>');
+ if(fill&&s.startsWith("___"))fill=fill[0].toUpperCase()+fill.slice(1);
  return h.replace("___",`<span class="gap ${cls||""}" id="gap">${fill?esc(fill):"&nbsp;?&nbsp;"}</span>`);
 }
 const optCache={};
