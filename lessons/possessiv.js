@@ -1,0 +1,152 @@
+/* Lesson: Possessivartikel (mein, dein, sein, ihr, unser, euer, Ihr)
+   Each question: [sentence, answer, explanation ar, fr, en, hint, options] */
+(window.LESSONS=window.LESSONS||[]).push({
+id:"possessiv",
+de:"Possessivartikel",
+title:{ar:"أدوات الملكية",fr:"Les déterminants possessifs",en:"Possessive articles"},
+sub:{ar:"mein، dein، sein، ihr، unser، euer، Ihr في Nominativ وAkkusativ وDativ — خطوتان: مَن المالك؟ ثم ما النهاية؟ من الأسهل إلى الأصعب، مع تصحيح وشرح فوري.",
+fr:"mein, dein, sein, ihr, unser, euer, Ihr au Nominativ, à l'Akkusativ et au Dativ — deux étapes : à qui est-ce ? puis quelle terminaison ? Du plus facile au plus difficile.",
+en:"mein, dein, sein, ihr, unser, euer, Ihr in the Nominativ, Akkusativ and Dativ — two steps: who owns it? then which ending? From easiest to hardest."},
+reviewTitle:{ar:"الجداول والقواعد للمراجعة",fr:"Tableaux et règles de révision",en:"Review tables and rules"},
+review(lang,H){
+ const X={ar:{s1:"الخطوة 1 — مَن المالك؟",s2:"الخطوة 2 — النهاية (مثل ein)",own:"المالك",st:"الأداة"},
+  fr:{s1:"Étape 1 — à qui est-ce ?",s2:"Étape 2 — la terminaison (comme ein)",own:"possesseur",st:"déterminant"},
+  en:{s1:"Step 1 — who owns it?",s2:"Step 2 — the ending (like ein)",own:"owner",st:"article"}}[lang];
+ const S=[["ich","mein"],["du","dein"],["er / es","sein"],["sie","ihr"],["wir","unser"],["ihr","euer"],["sie (Pl.)","ihr"],["Sie","Ihr"]];
+ const E=[["Nominativ","mein Vater","mein Kind","mein|e Mutter","mein|e Eltern"],["Akkusativ","mein|en Vater","mein Kind","mein|e Mutter","mein|e Eltern"],["Dativ","mein|em Vater","mein|em Kind","mein|er Mutter","mein|en Eltern"]];
+ const c=s=>{const m=s.match(/^(\w+)\|(\w+)(.*)$/);return m?`${H.esc(m[1])}<span class="e">${H.esc(m[2])}</span>${H.esc(m[3])}`:H.esc(s)};
+ const D=[["ich","meinem","meinem","meiner","meinen"],["du","deinem","deinem","deiner","deinen"],["er / es","seinem","seinem","seiner","seinen"],["sie","ihrem","ihrem","ihrer","ihren"],["wir","unserem","unserem","unserer","unseren"],["ihr","eurem","eurem","eurer","euren"],["sie","ihrem","ihrem","ihrer","ihren"],["Sie","Ihrem","Ihrem","Ihrer","Ihren"]];
+ const tips={
+ ar:["<b>الخطوة 1 — مَن المالك؟</b> نختار الأداة حسب صاحب الشيء: [[ich → mein · du → dein · er/es → sein · sie → ihr · wir → unser · ihr → euer · Sie → Ihr]].",
+ "<b>الخطوة 2 — ما النهاية؟</b> نأخذها من الاسم (جنسه وحالته)، تمامًا مثل [[ein / kein]]: [[mein Vater · meine Mutter · meinen Vater · meinem Kind · meiner Mutter]].",
+ "<b>sein أم ihr؟</b> المالك مذكر أو محايد ← [[sein]]: [[Tom und seine Mutter]]. المالك مؤنث أو جمع ← [[ihr]]: [[Anna und ihre Mutter · die Kinder und ihre Mutter]]. لا يهم جنس الشيء المملوك.",
+ "<b>Akkusativ:</b> المذكر وحده يتغيّر: [[meinen Vater]]. المؤنث والمحايد والجمع مثل Nominativ.",
+ "<b>Dativ:</b> [[-em]] للمذكر والمحايد، [[-er]] للمؤنث، [[-en]] للجمع: [[meinem Vater · meinem Kind · meiner Mutter · meinen Eltern]]. وفي الجمع يأخذ الاسم [[-n]]: [[mit meinen Kindern]].",
+ "<b>euer يفقد الـ e</b> عند إضافة نهاية: [[eure Mutter · euren Vater · eurem Kind · eurer Mutter]].",
+ "<b>[[Ihr]] بحرف كبير</b> = صيغة الاحترام (لـ Sie). و[[ihr]] بحرف صغير = لها أو لهم.",
+ "<b>بعد أداة الملكية</b> تأخذ الصفة نفس نهايات [[ein]] من الدرس الأول: [[mein roter Ball · meinen roten Ball · meinem roten Ball]]."],
+ fr:["<b>Étape 1 — à qui est-ce ?</b> On choisit le déterminant selon le possesseur : [[ich → mein · du → dein · er/es → sein · sie → ihr · wir → unser · ihr → euer · Sie → Ihr]].",
+ "<b>Étape 2 — quelle terminaison ?</b> Elle dépend du nom (genre et cas), exactement comme [[ein / kein]] : [[mein Vater · meine Mutter · meinen Vater · meinem Kind · meiner Mutter]].",
+ "<b>sein ou ihr ?</b> Possesseur masculin ou neutre → [[sein]] : [[Tom und seine Mutter]]. Possesseur féminin ou pluriel → [[ihr]] : [[Anna und ihre Mutter · die Kinder und ihre Mutter]]. Le genre de l'objet possédé ne compte pas pour ce choix.",
+ "<b>Akkusativ :</b> seul le masculin change : [[meinen Vater]]. Féminin, neutre et pluriel restent comme au nominatif.",
+ "<b>Dativ :</b> [[-em]] au masculin et au neutre, [[-er]] au féminin, [[-en]] au pluriel : [[meinem Vater · meinem Kind · meiner Mutter · meinen Eltern]]. Au pluriel, le nom prend [[-n]] : [[mit meinen Kindern]].",
+ "<b>euer perd son e</b> quand on ajoute une terminaison : [[eure Mutter · euren Vater · eurem Kind · eurer Mutter]].",
+ "<b>[[Ihr]] avec majuscule</b> = politesse (pour Sie). [[ihr]] en minuscule = son (à elle) / leur.",
+ "<b>Après un possessif</b>, l'adjectif prend les mêmes terminaisons qu'après [[ein]] (leçon 1) : [[mein roter Ball · meinen roten Ball · meinem roten Ball]]."],
+ en:["<b>Step 1 — who owns it?</b> Choose the article by the owner: [[ich → mein · du → dein · er/es → sein · sie → ihr · wir → unser · ihr → euer · Sie → Ihr]].",
+ "<b>Step 2 — which ending?</b> It comes from the noun (gender and case), exactly like [[ein / kein]]: [[mein Vater · meine Mutter · meinen Vater · meinem Kind · meiner Mutter]].",
+ "<b>sein or ihr?</b> Masculine or neuter owner → [[sein]]: [[Tom und seine Mutter]]. Feminine or plural owner → [[ihr]]: [[Anna und ihre Mutter · die Kinder und ihre Mutter]]. The gender of the thing owned doesn't decide this.",
+ "<b>Akkusativ:</b> only the masculine changes: [[meinen Vater]]. Feminine, neuter and plural stay as in the nominative.",
+ "<b>Dativ:</b> [[-em]] for masculine and neuter, [[-er]] for feminine, [[-en]] for plural: [[meinem Vater · meinem Kind · meiner Mutter · meinen Eltern]]. In the plural, the noun adds [[-n]]: [[mit meinen Kindern]].",
+ "<b>euer drops its e</b> when an ending is added: [[eure Mutter · euren Vater · eurem Kind · eurer Mutter]].",
+ "<b>Capital [[Ihr]]</b> = the formal form (for Sie). Lower-case [[ihr]] = her / their.",
+ "<b>After a possessive</b>, adjectives take the same endings as after [[ein]] (lesson 1): [[mein roter Ball · meinen roten Ball · meinem roten Ball]]."]}[lang];
+ return `<div class="tables">
+<div class="tb"><h3>${H.esc(X.s1)}</h3><table><thead><tr><th>${H.esc(X.own)}</th><th>${H.esc(X.st)}</th></tr></thead><tbody>${S.map(r=>`<tr><td class="g">${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</tbody></table></div>
+<div class="tb"><h3>${H.esc(X.s2)}</h3><table><thead><tr><th></th><th>m</th><th>n</th><th>f</th><th>Pl</th></tr></thead><tbody>${E.map(r=>`<tr><td class="g">${r[0]}</td>${r.slice(1).map(x=>`<td>${c(x.split(" ")[0])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<div class="tb"><h3>Dativ<small>Vater · Kind · Mutter · Eltern</small></h3><table class="tight"><thead><tr><th></th><th>m</th><th>n</th><th>f</th><th>Pl</th></tr></thead><tbody>${D.map(r=>`<tr><td class="g">${r[0]}</td>${r.slice(1).map(x=>`<td>${H.esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+</div>
+<ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
+},
+levels:[
+{name:{ar:"مَن المالك؟",fr:"À qui est-ce ?",en:"Who owns it?"},task:{ar:"اختر أداة الملكية حسب المالك (التلميح تحت الجملة)",fr:"Choisis le possessif selon le possesseur (indice sous la phrase)",en:"Choose the possessive by the owner (hint under the sentence)"},o:["mein","dein","sein","ihr","unser","euer","Ihr"],word:1,q:[
+["Das ist ___ Vater.","mein","ich ← mein.","ich → mein.","ich → mein.","ich"],
+["Ist das ___ Kind?","dein","du ← dein.","du → dein.","du → dein.","du"],
+["Peter und ___ Bruder spielen Fußball.","sein","المالك Peter (er) ← sein.","Le possesseur est Peter (er) → sein.","The owner is Peter (er) → sein.","er (Peter)"],
+["Anna und ___ Bruder kochen.","ihr","المالكة Anna (sie) ← ihr.","La possesseuse est Anna (sie) → ihr.","The owner is Anna (sie) → ihr.","sie (Anna)"],
+["Das Kind und ___ Vater gehen spazieren.","sein","المالك das Kind (es) ← sein.","Le possesseur est das Kind (es) → sein.","The owner is das Kind (es) → sein.","es (das Kind)"],
+["Das ist ___ Haus.","unser","wir ← unser.","wir → unser.","wir → unser.","wir"],
+["Ist das ___ Auto?","euer","ihr (أنتم) ← euer.","ihr (vous) → euer.","ihr (you, plural) → euer.","ihr"],
+["Die Kinder und ___ Lehrer singen.","ihr","المالك جمع (sie) ← ihr.","Le possesseur est au pluriel (sie) → ihr.","The owner is plural (sie) → ihr.","sie (die Kinder)"],
+["Herr Weber, ist das ___ Koffer?","Ihr","Sie (للاحترام) ← Ihr بحرف كبير.","Sie (politesse) → Ihr avec majuscule.","Formal Sie → Ihr with a capital.","Sie"],
+["Lisa, wo ist ___ Handy?","dein","du ← dein.","du → dein.","du → dein.","du"],
+["Wir haben einen Hund. ___ Hund heißt Bello.","unser","wir ← unser.","wir → unser.","wir → unser.","wir"],
+["Tom und Lisa, ist das ___ Fahrrad?","euer","ihr ← euer.","ihr → euer.","ihr → euer.","ihr"]]},
+{name:"Nominativ",task:{ar:"اختر الشكل الصحيح (الاسم فاعل)",fr:"Choisis la bonne forme (le nom est sujet)",en:"Choose the correct form (the noun is the subject)"},word:1,q:[
+["Das ist ___ Mutter.","meine","Mutter مؤنث ← meine.","Mutter est féminin → meine.","Mutter is feminine → meine.","ich",["meine","mein","meinen","meinem"]],
+["Das sind ___ Eltern.","deine","Eltern جمع ← deine.","Eltern est au pluriel → deine.","Eltern is plural → deine.","du",["deine","dein","deinen","deinem"]],
+["___ Schwester heißt Sara.","Seine","Schwester مؤنث ← Seine.","Schwester est féminin → Seine.","Schwester is feminine → Seine.","er",["Seine","Sein","Seinen","Seinem"]],
+["Wo ist ___ Tasche?","ihre","Tasche مؤنث، والمالكة sie ← ihre.","Tasche est féminin, la possesseuse est sie → ihre.","Tasche is feminine, the owner is sie → ihre.","sie (Anna)",["ihre","ihr","ihren","ihrem"]],
+["Das ist ___ Bruder.","unser","Bruder مذكر في Nominativ ← بدون نهاية: unser.","Bruder est masculin au nominatif → pas de terminaison : unser.","Bruder is masculine nominative → no ending: unser.","wir",["unser","unsere","unseren","unserem"]],
+["Sind das ___ Kinder?","eure","جمع ← eure (euer يفقد الـ e).","Pluriel → eure (euer perd son e).","Plural → eure (euer drops its e).","ihr",["eure","euer","euren","eurem"]],
+["Frau Klein, ist das ___ Brille?","Ihre","Brille مؤنث، وSie للاحترام ← Ihre.","Brille est féminin, Sie de politesse → Ihre.","Brille is feminine, formal Sie → Ihre.","Sie",["Ihre","Ihr","Ihren","Ihrem"]],
+["___ Auto ist neu.","Mein","Auto محايد ← بدون نهاية: Mein.","Auto est neutre → pas de terminaison : Mein.","Auto is neuter → no ending: Mein.","ich",["Mein","Meine","Meinen","Meinem"]],
+["Das sind ___ Freunde.","seine","جمع ← seine.","Pluriel → seine.","Plural → seine.","er",["seine","sein","seinen","seinem"]],
+["Das ist ___ Lehrerin.","unsere","Lehrerin مؤنث ← unsere.","Lehrerin est féminin → unsere.","Lehrerin is feminine → unsere.","wir",["unsere","unser","unseren","unserem"]]]},
+{name:"Akkusativ",task:{ar:"اختر الشكل الصحيح (الاسم مفعول به)",fr:"Choisis la bonne forme (le nom est COD)",en:"Choose the correct form (the noun is the direct object)"},word:1,q:[
+["Ich besuche ___ Vater.","meinen","مذكر Akkusativ ← meinen.","Masculin à l'accusatif → meinen.","Masculine accusative → meinen.","ich",["meinen","mein","meine","meinem"]],
+["Hast du ___ Schlüssel?","deinen","Schlüssel مذكر Akkusativ ← deinen.","Schlüssel est masculin, accusatif → deinen.","Schlüssel is masculine, accusative → deinen.","du",["deinen","dein","deine","deinem"]],
+["Er sucht ___ Handy.","sein","المحايد لا يتغيّر ← sein.","Le neutre ne change pas → sein.","The neuter doesn't change → sein.","er",["sein","seinen","seine","seinem"]],
+["Sie liebt ___ Mutter.","ihre","المؤنث لا يتغيّر ← ihre.","Le féminin ne change pas → ihre.","The feminine doesn't change → ihre.","sie",["ihre","ihren","ihr","ihrer"]],
+["Wir besuchen ___ Großeltern.","unsere","الجمع لا يتغيّر ← unsere.","Le pluriel ne change pas → unsere.","The plural doesn't change → unsere.","wir",["unsere","unseren","unser","unserem"]],
+["Habt ihr ___ Lehrer gefragt?","euren","مذكر Akkusativ ← euren (بدون e).","Masculin à l'accusatif → euren (sans e).","Masculine accusative → euren (no e).","ihr",["euren","euer","eure","eurem"]],
+["Sie ruft ___ Bruder an.","ihren","مذكر Akkusativ، المالكة sie ← ihren.","Masculin à l'accusatif, possesseuse sie → ihren.","Masculine accusative, owner sie → ihren.","sie",["ihren","ihr","ihre","ihrem"]],
+["Haben Sie ___ Pass dabei?","Ihren","مذكر Akkusativ، Sie ← Ihren.","Masculin à l'accusatif, Sie → Ihren.","Masculine accusative, Sie → Ihren.","Sie",["Ihren","Ihr","Ihre","Ihrem"]],
+["Ich vergesse oft ___ Buch.","mein","المحايد لا يتغيّر ← mein.","Le neutre ne change pas → mein.","The neuter doesn't change → mein.","ich",["mein","meinen","meine","meinem"]],
+["Wir verkaufen ___ Auto.","unser","المحايد لا يتغيّر ← unser.","Le neutre ne change pas → unser.","The neuter doesn't change → unser.","wir",["unser","unseren","unsere","unserem"]]]},
+{name:"Dativ",task:{ar:"اختر الشكل الصحيح (Dativ: ‎-em / -er / -en)",fr:"Choisis la bonne forme (datif : -em / -er / -en)",en:"Choose the correct form (dative: -em / -er / -en)"},word:1,q:[
+["Ich helfe ___ Vater.","meinem","helfen + Dativ، مذكر ← meinem.","helfen + datif, masculin → meinem.","helfen + dative, masculine → meinem.","ich",["meinem","meinen","meiner","mein"]],
+["Ich spiele mit ___ Kind.","meinem","mit + Dativ، محايد ← meinem.","mit + datif, neutre → meinem.","mit + dative, neuter → meinem.","ich",["meinem","meinen","meiner","mein"]],
+["Er wohnt bei ___ Mutter.","seiner","bei + Dativ، مؤنث ← seiner.","bei + datif, féminin → seiner.","bei + dative, feminine → seiner.","er",["seiner","seinem","seine","seinen"]],
+["Wir danken ___ Eltern.","unseren","danken + Dativ، جمع ← unseren.","danken + datif, pluriel → unseren.","danken + dative, plural → unseren.","wir",["unseren","unserem","unserer","unsere"]],
+["Sie schreibt ___ Freund eine Nachricht.","ihrem","jdm schreiben ← Dativ، مذكر ← ihrem.","jdm schreiben → datif, masculin → ihrem.","jdm schreiben → dative, masculine → ihrem.","sie",["ihrem","ihren","ihrer","ihr"]],
+["Gehst du mit ___ Schwester ins Kino?","deiner","mit + Dativ، مؤنث ← deiner.","mit + datif, féminin → deiner.","mit + dative, feminine → deiner.","du",["deiner","deinem","deine","deinen"]],
+["Was schenkt ihr ___ Mutter?","eurer","jdm schenken ← Dativ، مؤنث ← eurer.","jdm schenken → datif, féminin → eurer.","jdm schenken → dative, feminine → eurer.","ihr",["eurer","eurem","eure","euren"]],
+["Wie geht es ___ Familie, Herr Weber?","Ihrer","Wie geht es + Dativ، مؤنث، Sie ← Ihrer.","Wie geht es + datif, féminin, Sie → Ihrer.","Wie geht es + dative, feminine, Sie → Ihrer.","Sie",["Ihrer","Ihrem","Ihre","Ihren"]],
+["Die Kinder spielen mit ___ Freunden.","ihren","mit + Dativ، جمع، المالك sie (جمع) ← ihren Freunden.","mit + datif, pluriel, possesseur sie (pluriel) → ihren Freunden.","mit + dative, plural, owner sie (plural) → ihren Freunden.","sie (Pl.)",["ihren","ihrem","ihrer","ihre"]],
+["Ich fahre mit ___ Fahrrad.","meinem","mit + Dativ، محايد ← meinem.","mit + datif, neutre → meinem.","mit + dative, neuter → meinem.","ich",["meinem","meinen","meiner","mein"]],
+["Er hilft ___ Kindern.","seinen","helfen + Dativ، جمع ← seinen Kindern.","helfen + datif, pluriel → seinen Kindern.","helfen + dative, plural → seinen Kindern.","er",["seinen","seinem","seiner","seine"]]]},
+{name:{ar:"sein أم ihr؟",fr:"sein ou ihr ?",en:"sein or ihr?"},task:{ar:"المالك هو فاعل الجملة: مَن هو؟ ثم ما النهاية؟",fr:"Le possesseur est le sujet : qui est-ce ? Puis quelle terminaison ?",en:"The owner is the subject: who is it? Then which ending?"},word:1,q:[
+["Anna besucht ___ Oma.","ihre","المالكة Anna ← ihr-، وOma مؤنث ← ihre.","La possesseuse est Anna → ihr-, et Oma est féminin → ihre.","The owner is Anna → ihr-, and Oma is feminine → ihre.","",["ihre","seine","ihren","seinen"]],
+["Tom besucht ___ Oma.","seine","المالك Tom ← sein-، وOma مؤنث ← seine.","Le possesseur est Tom → sein-, Oma est féminin → seine.","The owner is Tom → sein-, Oma is feminine → seine.","",["seine","ihre","seinen","ihren"]],
+["Das Kind spielt mit ___ Ball.","seinem","المالك das Kind ← sein-، وmit + مذكر ← seinem.","Le possesseur est das Kind → sein-, mit + masculin → seinem.","The owner is das Kind → sein-, mit + masculine → seinem.","",["seinem","ihrem","seinen","ihren"]],
+["Lisa und Tom spielen mit ___ Hund.","ihrem","المالك جمع ← ihr-، وmit + مذكر ← ihrem.","Le possesseur est au pluriel → ihr-, mit + masculin → ihrem.","The owner is plural → ihr-, mit + masculine → ihrem.","",["ihrem","seinem","ihren","seinen"]],
+["Maria ruft ___ Vater an.","ihren","المالكة Maria ← ihr-، وVater مذكر Akkusativ ← ihren.","La possesseuse est Maria → ihr-, Vater masculin accusatif → ihren.","The owner is Maria → ihr-, Vater masculine accusative → ihren.","",["ihren","seinen","ihrem","seinem"]],
+["Der Mann sucht ___ Brille.","seine","المالك der Mann ← sein-، وBrille مؤنث ← seine.","Le possesseur est der Mann → sein-, Brille est féminin → seine.","The owner is der Mann → sein-, Brille is feminine → seine.","",["seine","ihre","seinen","ihren"]],
+["Die Frau wartet auf ___ Mann.","ihren","المالكة die Frau ← ihr-، وwarten auf + Akkusativ ← ihren.","La possesseuse est die Frau → ihr-, warten auf + accusatif → ihren.","The owner is die Frau → ihr-, warten auf + accusative → ihren.","",["ihren","seinen","ihrem","seinem"]],
+["Die Eltern helfen ___ Kindern.","ihren","المالك جمع ← ihr-، وhelfen + Dativ جمع ← ihren.","Le possesseur est au pluriel → ihr-, helfen + datif pluriel → ihren.","The owner is plural → ihr-, helfen + dative plural → ihren.","",["ihren","seinen","ihrem","seinem"]],
+["Peter fährt mit ___ Auto.","seinem","المالك Peter ← sein-، وmit + محايد ← seinem.","Le possesseur est Peter → sein-, mit + neutre → seinem.","The owner is Peter → sein-, mit + neuter → seinem.","",["seinem","ihrem","seinen","ihren"]],
+["Herr Müller, ist das ___ Tasche?","Ihre","نخاطب Herr Müller بـ Sie ← Ihre بحرف كبير.","On vouvoie Herr Müller (Sie) → Ihre avec majuscule.","Herr Müller is addressed as Sie → Ihre with a capital.","",["Ihre","Seine","Ihren","Seinen"]]]},
+{name:{ar:"مختلط",fr:"Mélange",en:"Mixed"},task:{ar:"المالك + الجنس + الحالة",fr:"Possesseur + genre + cas",en:"Owner + gender + case"},word:1,q:[
+["___ Bruder wohnt in Berlin.","Mein","Nominativ مذكر ← بدون نهاية: Mein.","Nominatif masculin → pas de terminaison : Mein.","Masculine nominative → no ending: Mein.","ich",["Mein","Meinen","Meinem","Meine"]],
+["Ich sehe ___ Bruder jeden Tag.","meinen","Akkusativ مذكر ← meinen.","Accusatif masculin → meinen.","Masculine accusative → meinen.","ich",["meinen","mein","meinem","meine"]],
+["Ich telefoniere mit ___ Bruder.","meinem","mit ← Dativ مذكر ← meinem.","mit → datif masculin → meinem.","mit → masculine dative → meinem.","ich",["meinem","meinen","mein","meiner"]],
+["Ist das ___ Wohnung?","eure","Nominativ مؤنث ← eure.","Nominatif féminin → eure.","Feminine nominative → eure.","ihr",["eure","euer","euren","eurer"]],
+["Wir wohnen in ___ Wohnung.","unserer","in + «أين؟» ← Dativ مؤنث ← unserer.","in + « où ? » → datif féminin → unserer.","in + “where?” → feminine dative → unserer.","wir",["unserer","unsere","unserem","unseren"]],
+["Habt ihr ___ Hausaufgaben gemacht?","eure","Akkusativ جمع ← eure.","Accusatif pluriel → eure.","Plural accusative → eure.","ihr",["eure","euren","eurer","euer"]],
+["Sie spricht mit ___ Chef.","ihrem","mit ← Dativ مذكر ← ihrem.","mit → datif masculin → ihrem.","mit → masculine dative → ihrem.","sie",["ihrem","ihren","ihrer","ihr"]],
+["Er hat ___ Termin vergessen.","seinen","Akkusativ مذكر ← seinen.","Accusatif masculin → seinen.","Masculine accusative → seinen.","er",["seinen","sein","seinem","seine"]],
+["Ich gebe ___ Schwester ein Geschenk.","meiner","jdm geben ← Dativ مؤنث ← meiner.","jdm geben → datif féminin → meiner.","jdm geben → feminine dative → meiner.","ich",["meiner","meine","meinem","meinen"]],
+["Wir fahren mit ___ Kindern ans Meer.","unseren","mit ← Dativ جمع ← unseren.","mit → datif pluriel → unseren.","mit → plural dative → unseren.","wir",["unseren","unserem","unsere","unserer"]],
+["Frau Schmidt, ich habe ___ Brief bekommen.","Ihren","Akkusativ مذكر، Sie ← Ihren.","Accusatif masculin, Sie → Ihren.","Masculine accusative, Sie → Ihren.","Sie",["Ihren","Ihr","Ihrem","Ihre"]],
+["Das ist das Auto von ___ Vater.","eurem","von ← Dativ مذكر ← eurem.","von → datif masculin → eurem.","von → masculine dative → eurem.","ihr",["eurem","euren","eurer","euer"]]]},
+{name:{ar:"كتابة",fr:"Écriture",en:"Writing"},task:{ar:"اكتب أداة الملكية الصحيحة (التلميح = المالك)",fr:"Écris le bon possessif (l'indice = le possesseur)",en:"Type the correct possessive (the hint is the owner)"},w:1,q:[
+["Ich rufe ___ Mutter an.","meine","Akkusativ مؤنث ← meine.","Accusatif féminin → meine.","Feminine accusative → meine.","ich"],
+["Du hilfst ___ Bruder.","deinem","helfen + Dativ مذكر ← deinem.","helfen + datif masculin → deinem.","helfen + masculine dative → deinem.","du"],
+["Er liebt ___ Frau.","seine","Akkusativ مؤنث ← seine.","Accusatif féminin → seine.","Feminine accusative → seine.","er"],
+["Sie spielt mit ___ Hund.","ihrem","mit ← Dativ مذكر ← ihrem.","mit → datif masculin → ihrem.","mit → masculine dative → ihrem.","sie (Anna)"],
+["Wir besuchen ___ Onkel.","unseren","Akkusativ مذكر ← unseren.","Accusatif masculin → unseren.","Masculine accusative → unseren.","wir"],
+["Ihr wohnt bei ___ Eltern.","euren","bei ← Dativ جمع ← euren.","bei → datif pluriel → euren.","bei → plural dative → euren.","ihr"],
+["Das ist ___ Zimmer.","mein","Nominativ محايد ← mein.","Nominatif neutre → mein.","Neuter nominative → mein.","ich"],
+["Die Kinder lieben ___ Oma.","ihre","المالك جمع ← ihr-، Akkusativ مؤنث ← ihre.","Possesseur pluriel → ihr-, accusatif féminin → ihre.","Plural owner → ihr-, feminine accusative → ihre.","sie (Pl.)"],
+["Herr Ali, wie heißt ___ Sohn?","Ihr","Nominativ مذكر، Sie ← Ihr.","Nominatif masculin, Sie → Ihr.","Masculine nominative, Sie → Ihr.","Sie"],
+["Ich danke ___ Lehrerin.","meiner","danken + Dativ مؤنث ← meiner.","danken + datif féminin → meiner.","danken + feminine dative → meiner.","ich"],
+["Wo ist ___ Schlüssel?","dein","Nominativ مذكر ← dein.","Nominatif masculin → dein.","Masculine nominative → dein.","du"],
+["Wir sprechen mit ___ Nachbarin.","unserer","mit ← Dativ مؤنث ← unserer.","mit → datif féminin → unserer.","mit → feminine dative → unserer.","wir"]]},
+{name:{ar:"صحيح أم خطأ؟",fr:"Vrai ou faux ?",en:"Right or wrong?"},task:{ar:"هل الجملة صحيحة؟",fr:"Cette phrase est-elle correcte ?",en:"Is this sentence correct?"},o:["R","W"],word:1,tf:1,q:[
+["Ich besuche meinen Vater.","R","Akkusativ مذكر ← meinen ✓","Accusatif masculin → meinen ✓","Masculine accusative → meinen ✓"],
+["Ich besuche mein Vater.","W","Akkusativ مذكر: Ich besuche meinen Vater.","Accusatif masculin : Ich besuche meinen Vater.","Masculine accusative: Ich besuche meinen Vater."],
+["Ich helfe meiner Mutter.","R","helfen + Dativ مؤنث ← meiner ✓","helfen + datif féminin → meiner ✓","helfen + feminine dative → meiner ✓"],
+["Ich helfe meine Mutter.","W","helfen + Dativ: Ich helfe meiner Mutter.","helfen + datif : Ich helfe meiner Mutter.","helfen takes the dative: Ich helfe meiner Mutter."],
+["Das sind eure Eltern.","R","جمع ← eure ✓","Pluriel → eure ✓","Plural → eure ✓"],
+["Habt ihr euer Lehrer gefragt?","W","Akkusativ مذكر: Habt ihr euren Lehrer gefragt?","Accusatif masculin : Habt ihr euren Lehrer gefragt ?","Masculine accusative: Habt ihr euren Lehrer gefragt?"],
+["Wir wohnen bei unseren Eltern.","R","bei ← Dativ جمع ← unseren ✓","bei → datif pluriel → unseren ✓","bei → plural dative → unseren ✓"],
+["Wir wohnen bei unserem Eltern.","W","Eltern جمع: bei unseren Eltern.","Eltern est au pluriel : bei unseren Eltern.","Eltern is plural: bei unseren Eltern."],
+["Er spielt mit seinem Kind.","R","mit ← Dativ محايد ← seinem ✓","mit → datif neutre → seinem ✓","mit → neuter dative → seinem ✓"],
+["Er spielt mit seinen Kind.","W","Kind مفرد محايد: mit seinem Kind.","Kind est neutre singulier : mit seinem Kind.","Kind is neuter singular: mit seinem Kind."],
+["Frau Klein, ist das Ihre Brille?","R","Sie ← Ihre بحرف كبير ✓","Sie → Ihre avec majuscule ✓","Sie → Ihre with a capital ✓"],
+["Mein Schwester heißt Sara.","W","Schwester مؤنث: Meine Schwester heißt Sara.","Schwester est féminin : Meine Schwester heißt Sara.","Schwester is feminine: Meine Schwester heißt Sara."],
+["Unsere Lehrerin ist sehr nett.","R","Nominativ مؤنث ← Unsere ✓","Nominatif féminin → Unsere ✓","Feminine nominative → Unsere ✓"],
+["Ich gebe meinem Bruder mein Handy.","R","meinem Bruder (Dativ) + mein Handy (Akkusativ محايد) ✓","meinem Bruder (datif) + mein Handy (accusatif neutre) ✓","meinem Bruder (dative) + mein Handy (neuter accusative) ✓"]]}
+]
+});

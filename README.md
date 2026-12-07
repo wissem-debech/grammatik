@@ -13,6 +13,7 @@ The interface and every explanation are available in **Arabic, French and Englis
 | 3 | Komparativ und Superlativ — klein, kleiner, am kleinsten (umlaut, -esten, irregular forms, als / wie) | 7 | 89 |
 | 4 | Relativsatz — relative pronouns der / die / das in Nominativ, Akkusativ, Dativ; verb at the end | 8 | 88 |
 | 5 | Konnektoren — als / wenn / wann, verb position (und, deshalb, weil …), reason / result / contrast | 8 | 87 |
+| 6 | Possessivartikel — mein, dein, sein, ihr, unser, euer, Ihr in Nominativ, Akkusativ, Dativ | 8 | 89 |
 
 More lessons will be added one by one, in the same format.
 
