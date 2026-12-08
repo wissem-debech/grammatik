@@ -14,7 +14,7 @@ The interface and every explanation are available in **Arabic, French and Englis
 | 4 | Relativsatz — relative pronouns der / die / das in Nominativ, Akkusativ, Dativ; verb at the end | 8 | 88 |
 | 5 | Konnektoren — als / wenn / wann, verb position (und, deshalb, weil …), reason / result / contrast | 8 | 87 |
 | 6 | Possessivartikel — mein, dein, sein, ihr, unser, euer, Ihr in Nominativ, Akkusativ, Dativ | 8 | 89 |
-| 7 | Worauf? Auf wen? — questions with prepositions (wo(r)- for things, preposition + wen/wem for people, darauf / auf ihn) | 6 | 69 |
+| 7 | Worauf? Auf wen? — questions with prepositions (wo(r)- for things, preposition + wen/wem for people, darauf / auf ihn) | 7 | 81 |
 | 8 | Verben mit Präpositionen — about 45 verbs with their preposition and case, for memorizing | 7 | 88 |
 
 More lessons will be added one by one, in the same format.

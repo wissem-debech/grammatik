@@ -4,9 +4,9 @@
 id:"wofragen",
 de:"Worauf? Auf wen?",
 title:{ar:"السؤال مع حرف الجر",fr:"Questions avec préposition",en:"Questions with prepositions"},
-sub:{ar:"Worauf؟ Worüber؟ Wofür؟ للأشياء، وAuf wen؟ Mit wem؟ للأشخاص — ثم darauf وauf ihn في الجواب. من الأسهل إلى الأصعب، مع تصحيح وشرح فوري.",
-fr:"Worauf ? Worüber ? Wofür ? pour les choses, Auf wen ? Mit wem ? pour les personnes — puis darauf et auf ihn dans la réponse. Du plus facile au plus difficile.",
-en:"Worauf? Worüber? Wofür? for things, Auf wen? Mit wem? for people — then darauf and auf ihn in answers. From easiest to hardest."},
+sub:{ar:"كيف نسأل ونجيب بفعل مع حرف جر، في Akkusativ وDativ، وما الفرق بين السؤال عن شيء والسؤال عن شخص. من الأسهل إلى الأصعب، مع تصحيح وشرح فوري.",
+fr:"Comment poser une question et répondre avec un verbe à préposition, à l'accusatif et au datif, et la différence entre une chose et une personne. Du plus facile au plus difficile.",
+en:"How to ask and answer with a verb + preposition, in the accusative and the dative, and the difference between asking about a thing and a person. From easiest to hardest."},
 reviewTitle:{ar:"الجداول والقواعد للمراجعة",fr:"Tableaux et règles de révision",en:"Review tables and rules"},
 review(lang,H){
  const X={ar:{t:"شيء",p:"شخص",v:"حرف الجر يبدأ بحرف علّة ← wor-",c:"حرف الجر يبدأ بحرف ساكن ← wo-",a:"في الجواب"},
@@ -17,6 +17,7 @@ review(lang,H){
  const D=[["Wartest du auf den Bus?","Ja, ich warte darauf."],["Wartest du auf Tom?","Ja, ich warte auf ihn."],["Denkst du an die Prüfung?","Ja, ich denke daran."],["Denkst du an deine Mutter?","Ja, ich denke an sie."]];
  const tips={
  ar:["<b>السؤال الأول دائمًا: هل نسأل عن شيء أم عن شخص؟</b>",
+ "<b>مع الشيء</b> كلمة السؤال لا تتغيّر بين Akkusativ وDativ: [[Worauf wartest du?]] (Akk) · [[Womit fährst du?]] (Dat). <b>مع الشخص</b> نختار [[wen]] (Akk) أو [[wem]] (Dat). <b>وفي الجواب</b> تتبع الأداة الحالة: [[auf den Bus · mit dem Bus]].",
  "<b>شيء ← wo(r) + حرف الجر:</b> [[Ich warte auf den Bus. → Worauf wartest du?]]",
  "<b>wo أم wor؟</b> إذا بدأ حرف الجر بحرف علّة نضيف r: [[worauf, woran, worüber, worum]]. وإذا بدأ بحرف ساكن: [[wofür, womit, wovon, wonach, wovor]].",
  "<b>شخص ← حرف الجر + wen أو wem:</b> [[Ich warte auf meinen Freund. → Auf wen wartest du?]]",
@@ -25,6 +26,7 @@ review(lang,H){
  "<b>في الجواب:</b> شيء ← [[da(r)]] + حرف الجر: [[darauf, daran, dafür, damit]]. شخص ← حرف الجر + ضمير: [[auf ihn, an sie, mit ihr]].",
  "<b>في الكلام اليومي</b> يقول الألمان أحيانًا [[Auf was wartest du?]]، لكن الصيغة الصحيحة في الكتابة والامتحان هي [[Worauf wartest du?]]."],
  fr:["<b>Première question : on demande une chose ou une personne ?</b>",
+ "<b>Avec une chose</b>, le mot interrogatif ne change pas entre accusatif et datif : [[Worauf wartest du?]] (Akk) · [[Womit fährst du?]] (Dat). <b>Avec une personne</b>, on choisit [[wen]] (Akk) ou [[wem]] (Dat). <b>Dans la réponse</b>, l'article suit le cas : [[auf den Bus · mit dem Bus]].",
  "<b>Chose → wo(r) + préposition :</b> [[Ich warte auf den Bus. → Worauf wartest du?]]",
  "<b>wo ou wor ?</b> Si la préposition commence par une voyelle, on ajoute r : [[worauf, woran, worüber, worum]]. Si elle commence par une consonne : [[wofür, womit, wovon, wonach, wovor]].",
  "<b>Personne → préposition + wen ou wem :</b> [[Ich warte auf meinen Freund. → Auf wen wartest du?]]",
@@ -33,6 +35,7 @@ review(lang,H){
  "<b>Dans la réponse :</b> chose → [[da(r)]] + préposition : [[darauf, daran, dafür, damit]]. Personne → préposition + pronom : [[auf ihn, an sie, mit ihr]].",
  "<b>À l'oral</b>, on entend parfois [[Auf was wartest du?]], mais la forme correcte à l'écrit et à l'examen est [[Worauf wartest du?]]."],
  en:["<b>First question: are you asking about a thing or a person?</b>",
+ "<b>With a thing</b>, the question word is the same for accusative and dative: [[Worauf wartest du?]] (Akk) · [[Womit fährst du?]] (Dat). <b>With a person</b>, choose [[wen]] (Akk) or [[wem]] (Dat). <b>In the answer</b>, the article follows the case: [[auf den Bus · mit dem Bus]].",
  "<b>Thing → wo(r) + preposition:</b> [[Ich warte auf den Bus. → Worauf wartest du?]]",
  "<b>wo or wor?</b> If the preposition starts with a vowel, add r: [[worauf, woran, worüber, worum]]. If it starts with a consonant: [[wofür, womit, wovon, wonach, wovor]].",
  "<b>Person → preposition + wen or wem:</b> [[Ich warte auf meinen Freund. → Auf wen wartest du?]]",
@@ -40,8 +43,12 @@ review(lang,H){
  "<b>Careful — a correction to your notebook:</b> [[warten auf]] takes the accusative, so [[Auf wen wartest du?]], not [[Auf wem]].",
  "<b>In the answer:</b> thing → [[da(r)]] + preposition: [[darauf, daran, dafür, damit]]. Person → preposition + pronoun: [[auf ihn, an sie, mit ihr]].",
  "<b>In casual speech</b> people sometimes say [[Auf was wartest du?]], but the correct form for writing and exams is [[Worauf wartest du?]]."]}[lang];
+ const G={ar:{h:"السؤال والجواب: شيء أو شخص × Akkusativ أو Dativ",s:"شيء",p:"شخص",q:"السؤال",a:"الجواب",k:"باختصار"},fr:{h:"Question et réponse : chose ou personne × accusatif ou datif",s:"chose",p:"personne",q:"question",a:"réponse",k:"en bref"},en:{h:"Question and answer: thing or person × accusative or dative",s:"thing",p:"person",q:"question",a:"answer",k:"short"}}[lang];
+ const cells=[["Akkusativ","warten auf + Akk",[["s","Worauf wartest du?","Ich warte auf den Bus.","darauf"],["p","Auf wen wartest du?","Ich warte auf meinen Freund.","auf ihn"]]],
+  ["Dativ","sprechen mit + Dat · fahren mit + Dat",[["s","Womit fährst du?","Ich fahre mit dem Bus.","damit"],["p","Mit wem sprichst du?","Ich spreche mit meinem Lehrer.","mit ihm"]]]];
+ const grid=`<h3 class="rh">${H.esc(G.h)}</h3><div class="tables">${cells.map(([c,v,rows])=>`<div class="tb"><h3 style="color:${c=="Akkusativ"?"var(--blue)":"var(--red)"}">${c}<small>${H.esc(v)}</small></h3><ul class="exl">${rows.map(r=>`<li><small style="color:var(--soft)"><bdi>${H.esc(r[0]=="s"?G.s:G.p)}</bdi></small><br><b>${H.esc(r[1])}</b><br>— ${H.esc(r[2])}<br><small style="color:var(--soft)"><bdi>${H.esc(G.k)}:</bdi></small> <b>${H.esc(r[3])}</b></li>`).join("")}</ul></div>`).join("")}</div>`;
  const li=a=>`<ul class="exl">${a.map(r=>`<li><b>${H.esc(r[0])}</b> → ${H.esc(r[1])}</li>`).join("")}</ul>`;
- return `<div class="tables">
+ return grid+`<div class="tables">
 <div class="tb"><h3>wor-<small>${H.esc(X.v)}</small></h3>${li(V)}</div>
 <div class="tb"><h3>wo-<small>${H.esc(X.c)}</small></h3>${li(C)}</div>
 <div class="tb"><h3>${H.esc(X.t)} / ${H.esc(X.p)}</h3><ul class="exl">${P.map(r=>`<li><small style="color:var(--soft)">${H.esc(r[0])}</small><br><b>${H.esc(r[1])}</b><br><b>${H.esc(r[2])}</b></li>`).join("")}</ul></div>
@@ -88,6 +95,19 @@ levels:[
 ["Vor ___ hast du Angst?","wem","Angst haben vor + Dativ ← wem.","Angst haben vor + datif → wem.","Angst haben vor + dative → wem."],
 ["Zu ___ gehst du heute Abend?","wem","zu + Dativ دائمًا ← wem.","zu + toujours datif → wem.","zu always takes the dative → wem."],
 ["Über ___ ärgerst du dich?","wen","sich ärgern über + Akkusativ ← wen.","sich ärgern über + accusatif → wen.","sich ärgern über + accusative → wen."]]},
+{name:{ar:"الجواب: Akk أم Dat؟",fr:"La réponse : Akk ou Dat ?",en:"The answer: Akk or Dat?"},task:{ar:"أجب عن السؤال — الأداة تتبع حالة الفعل",fr:"Réponds à la question — l'article suit le cas du verbe",en:"Answer the question — the article follows the verb's case"},word:1,q:[
+["Auf wen wartest du? — Ich warte auf ___ Bruder.","meinen","warten auf + Akkusativ، مذكر ← meinen.","warten auf + accusatif, masculin → meinen.","warten auf + accusative, masculine → meinen.","",["meinen","meinem","meiner","mein"]],
+["Mit wem sprichst du? — Ich spreche mit ___ Lehrer.","meinem","sprechen mit + Dativ، مذكر ← meinem.","sprechen mit + datif, masculin → meinem.","sprechen mit + dative, masculine → meinem.","",["meinem","meinen","meiner","mein"]],
+["Worauf wartest du? — Ich warte auf ___ Bus.","den","warten auf + Akkusativ، مذكر ← den.","warten auf + accusatif, masculin → den.","warten auf + accusative, masculine → den.","",["den","dem","der","des"]],
+["Womit fährst du zur Arbeit? — Ich fahre mit ___ Fahrrad.","dem","mit + Dativ، محايد ← dem.","mit + datif, neutre → dem.","mit + dative, neuter → dem.","",["dem","das","den","der"]],
+["An wen denkst du? — Ich denke an ___ Mutter.","meine","denken an + Akkusativ، مؤنث ← meine.","denken an + accusatif, féminin → meine.","denken an + accusative, feminine → meine.","",["meine","meiner","meinem","meinen"]],
+["Wovon träumst du? — Ich träume von ___ Reise.","einer","träumen von + Dativ، مؤنث ← einer.","träumen von + datif, féminin → einer.","träumen von + dative, feminine → einer.","",["einer","eine","einem","einen"]],
+["Worüber ärgerst du dich? — Ich ärgere mich über ___ Lärm.","den","sich ärgern über + Akkusativ، مذكر ← den.","sich ärgern über + accusatif, masculin → den.","sich ärgern über + accusative, masculine → den.","",["den","dem","der","das"]],
+["Von wem erzählst du? — Ich erzähle von ___ Oma.","meiner","erzählen von + Dativ، مؤنث ← meiner.","erzählen von + datif, féminin → meiner.","erzählen von + dative, feminine → meiner.","",["meiner","meine","meinem","meinen"]],
+["Wofür interessierst du dich? — Ich interessiere mich für ___ Musik.","die","sich interessieren für + Akkusativ، مؤنث ← die.","sich interessieren für + accusatif, féminin → die.","sich interessieren für + accusative, feminine → die.","",["die","der","dem","den"]],
+["Bei wem wohnst du? — Ich wohne bei ___ Eltern.","meinen","bei + Dativ، جمع ← meinen.","bei + datif, pluriel → meinen.","bei + dative, plural → meinen.","",["meinen","meine","meinem","meiner"]],
+["Wovor hast du Angst? — Ich habe Angst vor ___ Hund.","dem","Angst haben vor + Dativ، مذكر ← dem.","Angst haben vor + datif, masculin → dem.","Angst haben vor + dative, masculine → dem.","",["dem","den","der","das"]],
+["Um wen kümmerst du dich? — Ich kümmere mich um ___ Schwester.","meine","sich kümmern um + Akkusativ، مؤنث ← meine.","sich kümmern um + accusatif, féminin → meine.","sich kümmern um + accusative, feminine → meine.","",["meine","meiner","meinem","meinen"]]]},
 {name:{ar:"كتابة السؤال",fr:"Écrire la question",en:"Writing the question"},task:{ar:"اقرأ الجواب ثم اكتب كلمة السؤال (مثل Worauf أو Auf wen)",fr:"Lis la réponse puis écris le mot interrogatif (comme Worauf ou Auf wen)",en:"Read the answer, then type the question word (like Worauf or Auf wen)"},w:1,q:[
 ["___ wartet er? — Er wartet auf den Bus.","Worauf","شيء + auf ← Worauf.","Chose + auf → Worauf.","Thing + auf → Worauf."],
 ["___ interessierst du dich? — Ich interessiere mich für Sport.","Wofür","شيء + für ← Wofür.","Chose + für → Wofür.","Thing + für → Wofür."],
