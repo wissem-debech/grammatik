@@ -44,6 +44,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const iso=m=>`<bdi dir="ltr" class="ltr"${m.length<20?' style="white-space:nowrap"':""}>${m.replace(/-(?=[a-z])/g,"‑")}</bdi>`;
 const H={esc,de:s=>s.replace(/\[\[(.+?)\]\]/g,(_,m)=>iso(m))};
 const bi=s=>lang=="ar"?esc(s).replace(/[-+]?[A-Za-zÄÖÜäöüß]+(?:[ \-+\/:]+[-+]?[A-Za-zÄÖÜäöüß]+)*/g,iso):esc(s);
+const first=a=>String(a).split("|")[0],alts=a=>String(a).replace(/\|/g," / ");
 const norm=s=>s.trim().toLowerCase().replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/\s+/g," ");
 
 let st={};try{st=JSON.parse(localStorage.getItem("grammatik")||"{}")}catch(e){}
@@ -78,7 +79,7 @@ function home(){
  <h2>${esc(x.lessons)}</h2><div class="lessons">${LS.map((L,k)=>{const n=total(L),b=best(L);return `<button class="lesson" data-id="${L.id}"><div class="n">${k+1}</div><h3>${esc(tx(L.title))}</h3><div class="dew">${esc(L.de)}</div><div class="meta">${n} ${esc(x.ex)} · ${L.levels.length} ${esc(x.lvls)}${b?` · ${esc(x.done)} <bdi dir="ltr">${b}/${n}</bdi>`:""}</div><div class="bar"><i style="width:${b/n*100}%"></i></div></button>`}).join("")}<div class="soon">${esc(x.soon)}</div></div>`;
 }
 function openLesson(){
- const x=t();P=st.p[les.id]=st.p[les.id]||{};save();
+ const x=t();P=st.p[les.id]=st.p[les.id]||{};if(les.rev&&P.rev!==les.rev){P=st.p[les.id]={rev:les.rev}}save();
  $("app").innerHTML=`<button class="back" id="back">${esc(x.back)}</button>
  <h1>${esc(tx(les.title))} <bdi dir="ltr" class="de-w">${esc(les.de)}</bdi></h1>
  <p class="sub">${esc(tx(les.sub))}</p>
@@ -101,12 +102,12 @@ function search(){
  if(!raw){$("results").hidden=true;$("app").hidden=false;return}
  const f=fold(raw),words=f.split(/\s+/),hit=s=>{const v=fold(s);return words.every(w=>v.includes(w))};
  const ls=LS.filter(L=>hit([L.de,...Object.values(L.title),...Object.values(L.sub),...L.levels.map(l=>typeof l.name=="string"?l.name:Object.values(l.name).join(" "))].join(" ")));
- const ex=[];LS.forEach(L=>L.levels.forEach((l,k)=>l.q.forEach((q,j)=>{const s=q[0].replace("___",l.w||l.word?" ___ ":q[1]);if(hit(s)||hit(q[0].replace("___",q[1])))ex.push({L,k,j,l,q})})));
+ const ex=[];LS.forEach(L=>L.levels.forEach((l,k)=>l.q.forEach((q,j)=>{const s=q[0].replace("___",l.w||l.word?" ___ ":first(q[1]));if(hit(s)||hit(q[0].replace("___",first(q[1]))))ex.push({L,k,j,l,q})})));
  const MAX=40;
  let h=`<h2>${esc(x.res)}</h2>`;
  if(!ls.length&&!ex.length)h+=`<p class="sub">${esc(x.noRes)} «<bdi>${esc(raw)}</bdi>».</p>`;
  if(ls.length)h+=`<h3 class="rh">${esc(x.inLes)}</h3><div class="lessons">${ls.map(L=>`<button class="lesson" data-id="${L.id}"><h3>${esc(tx(L.title))}</h3><div class="dew">${esc(L.de)}</div></button>`).join("")}</div>`;
- if(ex.length)h+=`<h3 class="rh">${esc(x.inEx)} <bdi dir="ltr" class="cnt">${ex.length}</bdi></h3><ul class="hits">${ex.slice(0,MAX).map(r=>`<li><button class="hit" data-id="${r.L.id}" data-k="${r.k}" data-j="${r.j}"><span class="s${r.l.tf&&r.q[1]=="W"?" wrongS":""}">${sentence(r.q[0],r.q[0].includes("___")?r.q[1]:null,"ok")}</span>${r.l.tf&&r.q[1]=="W"?`<span class="why">${bi(r.q[EX[lang]])}</span>`:""}<span class="where">${esc(tx(r.L.title))} · ${r.k+1}. ${esc(tx(r.l.name))}</span></button></li>`).join("")}</ul>${ex.length>MAX?`<p class="sub">${esc(x.more)}</p>`:""}`;
+ if(ex.length)h+=`<h3 class="rh">${esc(x.inEx)} <bdi dir="ltr" class="cnt">${ex.length}</bdi></h3><ul class="hits">${ex.slice(0,MAX).map(r=>`<li><button class="hit" data-id="${r.L.id}" data-k="${r.k}" data-j="${r.j}"><span class="s${r.l.tf&&r.q[1]=="W"?" wrongS":""}">${sentence(r.q[0],r.q[0].includes("___")?first(r.q[1]):null,"ok")}</span>${r.l.tf&&r.q[1]=="W"?`<span class="why">${bi(r.q[EX[lang]])}</span>`:""}<span class="where">${esc(tx(r.L.title))} · ${r.k+1}. ${esc(tx(r.l.name))}</span></button></li>`).join("")}</ul>${ex.length>MAX?`<p class="sub">${esc(x.more)}</p>`:""}`;
  $("results").innerHTML=h;$("results").hidden=false;$("app").hidden=true;
 }
 function clearSearch(){$("q").value="";search()}
@@ -147,11 +148,11 @@ function show(){
 }
 function paint(focus){
  const l=les.levels[lv],x=t(),q=l.q[order[i]],[s,a]=q,e=q[EX[lang]],ok=res.ok;
- if(s.includes("___"))document.querySelector("#body .de").innerHTML=sentence(s,a,ok?"ok":"bad");
+ if(s.includes("___"))document.querySelector("#body .de").innerHTML=sentence(s,ok&&l.w?res.given:first(a),ok?"ok":"bad");
  if(l.w){const tb=$("txt");tb.value=res.given;tb.disabled=true;$("chk").style.display="none"}
  else document.querySelectorAll(".op").forEach(b=>{b.disabled=true;if(b.dataset.o==a)b.classList.add("ok");if(!ok&&b.dataset.o==res.given)b.classList.add("bad")});
  const fb=$("fb");fb.className="fb "+(ok?"ok":"bad");
- fb.innerHTML=(ok?`<p>${esc(x.ok)}</p>`:`<p>${esc(x.yours)} <b><bdi dir="ltr">${esc(lab(l,res.given))}</bdi></b> — ${esc(x.right)} <b><bdi dir="ltr">${esc(lab(l,a))}</bdi></b></p>`)+`<p class="why">${bi(e)}</p>`;
+ fb.innerHTML=(ok?`<p>${esc(x.ok)}</p>`:`<p>${esc(x.yours)} <b><bdi dir="ltr">${esc(lab(l,res.given))}</bdi></b> — ${esc(x.right)} <b><bdi dir="ltr">${esc(alts(lab(l,a)))}</bdi></b></p>`)+`<p class="why">${bi(e)}</p>`;
  const nx=$("nx");nx.style.display="block";if(focus)nx.focus({preventScroll:true});
 }
 function answer(given,ok){res={given,ok};if(ok)sc++;else wrong.push(order[i]);counter();paint(true)}
@@ -160,7 +161,7 @@ function check(){
  if(res)return;const tb=$("txt");if(!tb.value.trim()){$("err").textContent=t().empty;return}
  const q=les.levels[lv].q[order[i]],a=q[1],v=tb.value.trim();
  const capNeeded=/^[A-ZÄÖÜ]/.test(a)&&!/(^|[.!?] )___/.test(q[0]);
- answer(v,norm(v)==norm(a)&&(!capNeeded||v[0]==a[0]));
+ answer(v,a.split("|").some(x=>norm(v)==norm(x)&&(!capNeeded||v[0]==x[0])));
 }
 function finish(){
  const l=les.levels[lv],x=t(),n=order.length;
@@ -168,7 +169,7 @@ function finish(){
  drawLevels();$("prog").textContent="";
  const msg=sc==n?x.m3:sc>=n*.7?x.m2:x.m1;
  let h=`<p class="task">${esc(x.result)}</p><div class="score"><bdi dir="ltr">${sc} / ${n}</bdi></div><p>${esc(msg)}</p>`;
- if(wrong.length)h+=`<p class="task">${esc(x.mist)}</p><ul class="miss">${wrong.map(j=>{const q=l.q[j],s=q[0];return `<li><div class="s">${sentence(s,s.includes("___")?q[1]:null,"ok")}</div><div class="why">${!s.includes("___")?`<b><bdi dir="ltr">${esc(lab(l,q[1]))}</bdi></b> — `:""}${bi(q[EX[lang]])}</div></li>`}).join("")}</ul><button class="btn" id="rw">${esc(x.redoW)}</button>`;
+ if(wrong.length)h+=`<p class="task">${esc(x.mist)}</p><ul class="miss">${wrong.map(j=>{const q=l.q[j],s=q[0];return `<li><div class="s">${sentence(s,s.includes("___")?first(q[1]):null,"ok")}</div><div class="why">${!s.includes("___")||String(q[1]).includes("|")?`<b><bdi dir="ltr">${esc(alts(lab(l,q[1])))}</bdi></b> — `:""}${bi(q[EX[lang]])}</div></li>`}).join("")}</ul><button class="btn" id="rw">${esc(x.redoW)}</button>`;
  h+=`<button class="btn alt" id="ra">${esc(x.redoA)}</button>`;
  if(lv<les.levels.length-1)h+=`<button class="btn${wrong.length?" alt":""}" id="nl">${esc(x.nextL)} ${esc(tx(les.levels[lv+1].name))}</button>`;
  $("body").innerHTML=h;

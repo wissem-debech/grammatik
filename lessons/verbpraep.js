@@ -42,7 +42,7 @@ const P=(p,g)=>[p+" + ___",GR[g],...gx[g]];
 const PB=["bis + ___","Akkusativ","bis من مجموعة Akkusativ، ويأتي غالبًا بدون أداة: bis Montag. ومع الأداة: bis zum.","bis est dans le groupe de l'accusatif ; on l'emploie surtout sans article : bis Montag. Avec un article : bis zum.","bis is in the accusative group; it's mostly used without an article: bis Montag. With an article: bis zum."];
 
 (window.LESSONS=window.LESSONS||[]).push({
-id:"verbpraep",
+id:"verbpraep",rev:2,
 de:"Verben mit Präpositionen",
 title:{ar:"الأفعال مع حروف الجر",fr:"Les verbes à préposition",en:"Verbs with prepositions"},
 sub:{ar:"طريق من 3 خطوات للحفظ: 1) مجموعات حروف الجر الأربع · 2) القاعدة: حرف الجر يحدد الحالة · 3) الأفعال في حزمتين، Akkusativ ثم Dativ.",

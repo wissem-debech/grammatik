@@ -12,7 +12,7 @@ The interface and every explanation are available in **Arabic, French and Englis
 | 2 | Präteritum — the simple past (regular, irregular, mixed, sein/haben, modal and separable verbs) | 7 | 88 |
 | 3 | Komparativ und Superlativ — klein, kleiner, am kleinsten (umlaut, -esten, irregular forms, als / wie) | 7 | 89 |
 | 4 | Relativsatz — relative pronouns der / die / das in Nominativ, Akkusativ, Dativ; verb at the end | 8 | 88 |
-| 5 | Konnektoren — als / wenn / wann, verb position (und, deshalb, weil …), reason / result / contrast | 8 | 87 |
+| 5 | Konnektoren — all key connectors sorted by verb position: Nebensatz (verb at the end), position 0 (ADUSO), position 1 (deshalb …); als / wenn / wann / ob / dass, um … zu / damit, two-part connectors | 12 | 145 |
 | 6 | Possessivartikel — mein, dein, sein, ihr, unser, euer, Ihr in Nominativ, Akkusativ, Dativ | 8 | 89 |
 | 7 | Worauf? Auf wen? — questions with prepositions (wo(r)- for things, preposition + wen/wem for people, darauf / auf ihn) | 7 | 81 |
 | 8 | Verben mit Präpositionen — the four preposition groups, the case rule, and about 45 verbs in two packs, for memorizing | 9 | 122 |
@@ -80,7 +80,7 @@ Level types:
 - **Endings:** `o: [...]`. Options are shown with a dash (`-en`).
 - **Words:** `o: [...]` with `word: 1`. Options are shown as they are, for example case names.
 - **Right or wrong:** `o: ["R", "W"]` with `word: 1, tf: 1`.
-- **Writing:** `w: 1`. The student types the answer. Add a hint as the 6th item of each question. Umlauts can be typed as ae / oe / ue.
+- **Writing:** `w: 1`. The student types the answer. Several correct answers can be given as `"deshalb|deswegen|darum"`. Add a hint as the 6th item of each question. Umlauts can be typed as ae / oe / ue.
 - **Own choices per question:** `word: 1`, and give each question its options as the 7th item (the 6th item, the hint, can be the infinitive). The options are shuffled automatically.
 
 In a sentence, `___` marks the gap and `{…}` highlights a phrase. In review tips, wrap German words in `[[…]]` so they display correctly inside Arabic text.
