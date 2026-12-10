@@ -140,3 +140,5 @@ footer .link{min-height:32px;margin-inline-start:6px}
 table.tight{font-size:14px}
 table.tight td,table.tight th{padding:4px 2px}
 .tb{overflow-x:auto}
+.tb .pl{direction:ltr;text-align:center;font:700 17px/1.6 Kalam,cursive;margin:4px 0}
+.tb .pn{font-size:13px;color:var(--soft);margin:6px 0 0;line-height:1.6}

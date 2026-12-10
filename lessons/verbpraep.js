@@ -1,98 +1,127 @@
-/* Lesson: Verben mit Präpositionen — learn each verb with its preposition and case.
+/* Lesson: Verben mit Präpositionen — a step-by-step path to memorize each verb's
+   preposition and case.
+   Step 1: the four groups of prepositions (Akkusativ, Dativ, Wechsel, Genitiv).
+   Step 2: the rule — the preposition gives the case, with three exceptions.
+   Step 3: learn the verbs in two packs (Akkusativ verbs, Dativ verbs).
    Each question: [sentence, answer, explanation ar, fr, en, hint, options] */
 {
 const VERBS=[
- ["auf","A",[["warten","Ich warte auf den Bus."],["sich freuen (Zukunft)","Ich freue mich auf die Ferien."],["aufpassen","Pass auf dich auf!"],["Lust haben","Ich habe Lust auf einen Tee."],["antworten","Er antwortet auf die Frage."],["sich vorbereiten","Ich bereite mich auf die Prüfung vor."],["hoffen","Wir hoffen auf gutes Wetter."]]],
- ["an","A",[["denken","Ich denke an dich."],["sich erinnern","Ich erinnere mich an den Urlaub."],["glauben","Sie glaubt an ihre Chance."],["sich gewöhnen","Ich gewöhne mich an das Wetter."]]],
- ["an","D",[["teilnehmen","Ich nehme an dem Kurs teil."],["arbeiten","Er arbeitet an einem Projekt."]]],
- ["über","A",[["sich ärgern","Ich ärgere mich über die Hitze."],["sich freuen (schon da)","Ich freue mich über das Geschenk."],["sprechen","Wir sprechen über den Film."],["nachdenken","Ich denke über die Frage nach."],["sich informieren","Sie informiert sich über den Kurs."],["berichten","Jana berichtet über das Festival."],["sich beschweren","Er beschwert sich über den Lärm."]]],
  ["für","A",[["sich interessieren","Ich interessiere mich für Sport."],["danken","Ich danke dir für die Hilfe."],["sich entschuldigen (Sache)","Ich entschuldige mich für den Fehler."],["sich entscheiden","Sie entscheidet sich für das rote Kleid."]]],
  ["um","A",[["sich kümmern","Ich kümmere mich um den Hund."],["bitten","Er bittet um Hilfe."],["sich bewerben","Sie bewirbt sich um die Stelle."]]],
+ ["auf","A",[["warten","Ich warte auf den Bus."],["sich freuen (kommt noch)","Ich freue mich auf die Ferien."],["aufpassen","Pass auf dich auf!"],["Lust haben","Ich habe Lust auf einen Tee."],["antworten","Er antwortet auf die Frage."],["sich vorbereiten","Ich bereite mich auf die Prüfung vor."],["hoffen","Wir hoffen auf gutes Wetter."]]],
+ ["über","A",[["sich ärgern","Ich ärgere mich über die Hitze."],["sich freuen (schon da)","Ich freue mich über das Geschenk."],["sprechen","Wir sprechen über den Film."],["nachdenken","Ich denke über die Frage nach."],["sich informieren","Sie informiert sich über den Kurs."],["berichten","Jana berichtet über das Festival."],["sich beschweren","Er beschwert sich über den Lärm."]]],
+ ["an","A",[["denken","Ich denke an dich."],["sich erinnern","Ich erinnere mich an den Urlaub."],["glauben","Sie glaubt an ihre Chance."],["sich gewöhnen","Ich gewöhne mich an das Wetter."]]],
  ["mit","D",[["sprechen","Ich spreche mit meinem Lehrer."],["telefonieren","Sie telefoniert mit ihrer Mutter."],["anfangen","Wir fangen mit der Arbeit an."],["aufhören","Er hört mit dem Rauchen auf."],["sich treffen","Ich treffe mich mit Freunden."]]],
  ["von","D",[["träumen","Ich träume von einer Reise."],["erzählen","Er erzählt von seinem Urlaub."],["abhängen","Das hängt vom Wetter ab."],["sich verabschieden","Wir verabschieden uns von den Gästen."]]],
  ["nach","D",[["fragen","Er fragt nach dem Weg."],["suchen","Ich suche nach meinem Schlüssel."]]],
  ["zu","D",[["gratulieren","Ich gratuliere dir zum Geburtstag."],["einladen","Ich lade dich zu meiner Party ein."]]],
- ["vor","D",[["Angst haben","Das Kind hat Angst vor dem Hund."],["warnen","Ich warne dich vor dem Hund."]]],
  ["bei","D",[["sich bedanken (Person)","Ich bedanke mich bei dir."],["sich entschuldigen (Person)","Ich entschuldige mich bei dir."]]],
- ["aus","D",[["bestehen","Der Saft besteht aus Orangen."]]]];
+ ["aus","D",[["bestehen","Der Saft besteht aus Orangen."]]],
+ ["vor","D",[["Angst haben","Das Kind hat Angst vor dem Hund."],["warnen","Ich warne dich vor dem Hund."]]],
+ ["an","D",[["teilnehmen","Ich nehme an dem Kurs teil."],["arbeiten","Er arbeitet an einem Projekt."]]]];
 const CN={A:{ar:"Akkusativ",fr:"accusatif",en:"accusative"},D:{ar:"Dativ",fr:"datif",en:"dative"}};
-const ex=(v,p,c,a2="",f2="",e2="")=>[`الفعل ${v} يأتي مع ${p} + ${CN[c].ar}.${a2?" "+a2:""}`,`${v} se construit avec ${p} + ${CN[c].fr}.${f2?" "+f2:""}`,`${v} takes ${p} + ${CN[c].en}.${e2?" "+e2:""}`];
+const FIXD=["mit","von","nach","zu","bei","aus"],FIXA=["für","um"];
+/* the rule behind each case, so every explanation repeats the memory rule */
+const why=(p,c)=>FIXD.includes(p)?[`${p} من مجموعة Dativ الثابتة.`,`${p} est toujours suivi du datif.`,`${p} always takes the dative.`]
+ :FIXA.includes(p)?[`${p} من مجموعة Akkusativ الثابتة.`,`${p} est toujours suivi de l'accusatif.`,`${p} always takes the accusative.`]
+ :p=="vor"?["vor مع الأفعال ← Dativ.","vor avec un verbe → datif.","vor with a verb → dative."]
+ :p=="an"&&c=="D"?["استثناء: an هنا Dativ.","Exception : ici, an prend le datif.","Exception: here an takes the dative."]
+ :p=="an"?["an مع الأفعال ← غالبًا Akkusativ.","an avec un verbe → le plus souvent accusatif.","an with a verb → usually accusative."]
+ :[`${p} مع الأفعال ← Akkusativ.`,`${p} avec un verbe → accusatif.`,`${p} with a verb → accusative.`];
+const ex=(v,p,c,a2="",f2="",e2="")=>{const w=why(p,c);return [`${v} + ${p} + ${CN[c].ar} — ${w[0]}${a2?" "+a2:""}`,`${v} + ${p} + ${CN[c].fr} — ${w[1]}${f2?" "+f2:""}`,`${v} + ${p} + ${CN[c].en} — ${w[2]}${e2?" "+e2:""}`]};
 const Q=(s,a,v,p,c,opts,hint="")=>[s,a,...ex(v,p,c),hint,opts];
 const W=(s,ok,v,p,c)=>[s,"W",...ex(v,p,c,"الصحيح: "+ok,"Correct : "+ok,"Correct: "+ok)];
 const F=(s,a)=>[s,a,...(a=="auf"?["sich freuen auf ← شيء قادم (لم يحدث بعد).","sich freuen auf → quelque chose qui va venir.","sich freuen auf → something still to come."]:["sich freuen über ← شيء حدث أو وصل.","sich freuen über → quelque chose qui est déjà arrivé.","sich freuen über → something that has already happened or arrived."])];
+/* step 1: groups of prepositions */
+const GR={A:"Akkusativ",D:"Dativ",W:"Akk / Dat",G:"Genitiv"};
+const gx={A:["من مجموعة Akkusativ: durch · ohne · gegen · für · um · bis.","Groupe de l'accusatif : durch · ohne · gegen · für · um · bis.","Accusative group: durch · ohne · gegen · für · um · bis."],
+ D:["من مجموعة Dativ: aus · bei · mit · nach · seit · von · zu.","Groupe du datif : aus · bei · mit · nach · seit · von · zu.","Dative group: aus · bei · mit · nach · seit · von · zu."],
+ W:["حرف جر متغيّر: Wo؟ ← Dativ · Wohin؟ ← Akkusativ.","Préposition mixte : Wo ? → datif · Wohin ? → accusatif.","Two-way preposition: Wo? → dative · Wohin? → accusative."],
+ G:["من مجموعة Genitiv: während · wegen · trotz · statt.","Groupe du génitif : während · wegen · trotz · statt.","Genitive group: während · wegen · trotz · statt."]};
+const P=(p,g)=>[p+" + ___",GR[g],...gx[g]];
+const PB=["bis + ___","Akkusativ","bis من مجموعة Akkusativ، ويأتي غالبًا بدون أداة: bis Montag. ومع الأداة: bis zum.","bis est dans le groupe de l'accusatif ; on l'emploie surtout sans article : bis Montag. Avec un article : bis zum.","bis is in the accusative group; it's mostly used without an article: bis Montag. With an article: bis zum."];
 
 (window.LESSONS=window.LESSONS||[]).push({
 id:"verbpraep",
 de:"Verben mit Präpositionen",
 title:{ar:"الأفعال مع حروف الجر",fr:"Les verbes à préposition",en:"Verbs with prepositions"},
-sub:{ar:"احفظ كل فعل مع حرف الجر والحالة كوحدة واحدة: warten auf + Akk. حوالي 45 فعلًا مرتّبة حسب حرف الجر — للحفظ والمراجعة.",
-fr:"Apprends chaque verbe avec sa préposition et son cas comme un seul bloc : warten auf + Akk. Environ 45 verbes classés par préposition — pour mémoriser et réviser.",
-en:"Learn each verb with its preposition and case as one block: warten auf + Akk. About 45 verbs sorted by preposition — to memorize and review."},
-reviewTitle:{ar:"قائمة الأفعال وقواعد الحفظ",fr:"Liste des verbes et règles pour mémoriser",en:"Verb list and memory rules"},
+sub:{ar:"طريق من 3 خطوات للحفظ: 1) مجموعات حروف الجر الأربع · 2) القاعدة: حرف الجر يحدد الحالة · 3) الأفعال في حزمتين، Akkusativ ثم Dativ.",
+fr:"Un parcours en 3 étapes pour mémoriser : 1) les quatre groupes de prépositions · 2) la règle : la préposition donne le cas · 3) les verbes en deux paquets, accusatif puis datif.",
+en:"A 3-step path to memorize: 1) the four groups of prepositions · 2) the rule: the preposition gives the case · 3) the verbs in two packs, accusative then dative."},
+reviewTitle:{ar:"خطوات الحفظ",fr:"Les étapes pour mémoriser",en:"Steps to memorize"},
 review(lang,H){
- const tips={
- ar:["<b>احفظ الفعل كوحدة واحدة:</b> فعل + حرف جر + حالة: [[warten auf + Akk]]، [[sprechen mit + Dat]]. اكتبه هكذا في دفترك.",
- "<b>حروف جر دائمًا Dativ:</b> [[mit, von, nach, zu, bei, aus]]. لا استثناء.",
- "<b>حروف جر دائمًا Akkusativ:</b> [[für, um]].",
- "<b>auf وüber مع الأفعال</b> ← تقريبًا دائمًا Akkusativ: [[warten auf den Bus · sich ärgern über den Lärm]].",
- "<b>an</b> ← غالبًا Akkusativ ([[denken an, sich erinnern an]]). الاستثناءات بـ Dativ: [[teilnehmen an, arbeiten an]].",
- "<b>vor</b> مع الأفعال ← Dativ: [[Angst haben vor dem Hund · warnen vor dem Hund]].",
- "<b>sich freuen auf أم über؟</b> [[auf]] لشيء قادم: [[Ich freue mich auf die Ferien.]] [[über]] لشيء حدث أو وصل: [[Ich freue mich über das Geschenk.]]",
- "<b>sich entschuldigen / sich bedanken:</b> [[bei]] + الشخص (Dativ)، و[[für]] + السبب (Akkusativ): [[Ich entschuldige mich bei dir für den Fehler.]]",
- "<b>السؤال عنها:</b> شيء ← [[Worauf? Worüber?]]، شخص ← [[Auf wen? Mit wem?]] — انظر الدرس السابق."],
- fr:["<b>Apprends le verbe comme un bloc :</b> verbe + préposition + cas : [[warten auf + Akk]], [[sprechen mit + Dat]]. Écris-le ainsi dans ton cahier.",
- "<b>Prépositions toujours au datif :</b> [[mit, von, nach, zu, bei, aus]]. Sans exception.",
- "<b>Prépositions toujours à l'accusatif :</b> [[für, um]].",
- "<b>auf et über avec un verbe</b> → presque toujours accusatif : [[warten auf den Bus · sich ärgern über den Lärm]].",
- "<b>an</b> → le plus souvent accusatif ([[denken an, sich erinnern an]]). Exceptions au datif : [[teilnehmen an, arbeiten an]].",
- "<b>vor</b> avec un verbe → datif : [[Angst haben vor dem Hund · warnen vor dem Hund]].",
- "<b>sich freuen auf ou über ?</b> [[auf]] pour ce qui va venir : [[Ich freue mich auf die Ferien.]] [[über]] pour ce qui est déjà arrivé : [[Ich freue mich über das Geschenk.]]",
- "<b>sich entschuldigen / sich bedanken :</b> [[bei]] + la personne (datif), et [[für]] + la raison (accusatif) : [[Ich entschuldige mich bei dir für den Fehler.]]",
- "<b>Pour poser la question :</b> chose → [[Worauf? Worüber?]], personne → [[Auf wen? Mit wem?]] — voir la leçon précédente."],
- en:["<b>Learn the verb as one block:</b> verb + preposition + case: [[warten auf + Akk]], [[sprechen mit + Dat]]. Write it that way in your notebook.",
- "<b>Always-dative prepositions:</b> [[mit, von, nach, zu, bei, aus]]. No exceptions.",
- "<b>Always-accusative prepositions:</b> [[für, um]].",
- "<b>auf and über with verbs</b> → almost always accusative: [[warten auf den Bus · sich ärgern über den Lärm]].",
- "<b>an</b> → usually accusative ([[denken an, sich erinnern an]]). Dative exceptions: [[teilnehmen an, arbeiten an]].",
- "<b>vor</b> with verbs → dative: [[Angst haben vor dem Hund · warnen vor dem Hund]].",
- "<b>sich freuen auf or über?</b> [[auf]] for something coming: [[Ich freue mich auf die Ferien.]] [[über]] for something that has happened or arrived: [[Ich freue mich über das Geschenk.]]",
- "<b>sich entschuldigen / sich bedanken:</b> [[bei]] + the person (dative), and [[für]] + the reason (accusative): [[Ich entschuldige mich bei dir für den Fehler.]]",
- "<b>Asking about them:</b> thing → [[Worauf? Worüber?]], person → [[Auf wen? Mit wem?]] — see the previous lesson."]}[lang];
+ const T={
+ ar:{s1:"الخطوة 1 — احفظ مجموعات حروف الجر الأربع",s2:"الخطوة 2 — القاعدة: حرف الجر يحدد الحالة",s3:"الخطوة 3 — احفظ الأفعال في حزمتين",pa:"الحزمة 1 — أفعال Akkusativ",pd:"الحزمة 2 — أفعال Dativ",
+  g:{A:"دائمًا [[Akkusativ]]",D:"دائمًا [[Dativ]]",W:"متغيّرة: [[Wo?]] ← [[Dativ]] · [[Wohin?]] ← [[Akkusativ]]",G:"للمعرفة فقط — لا تأتي مع هذه الأفعال"},
+  h:{A:"احفظها بالترتيب: [[durch · ohne · gegen · für · um · bis]]. ملاحظتان: [[bis]] يأتي غالبًا بدون أداة ([[bis Montag]])، ومع الأداة نقول [[bis zum]]. و[[entlang]] يأخذ [[Akkusativ]] عندما يأتي بعد الاسم: [[den Fluss entlang]].",D:"احفظها كجملة واحدة بإيقاع: [[aus – bei – mit – nach – seit – von – zu]]، ومعها [[gegenüber]].",W:"9 حروف للمكان: فوق، تحت، أمام، خلف، بين…",G:"في الكتابة: [[Genitiv]] ([[wegen des Wetters]]). في الكلام يُسمع أحيانًا [[Dativ]] مع [[wegen]] و[[trotz]] ([[wegen dem Wetter]])."},
+  r:[["mit · von · nach · zu · bei · aus","دائمًا [[Dativ]]"],["für · um","دائمًا [[Akkusativ]]"],["auf · über","مع الأفعال ← [[Akkusativ]]"],["an","مع الأفعال ← [[Akkusativ]]، إلا [[teilnehmen an]] و[[arbeiten an]] ← [[Dativ]]"],["vor","مع الأفعال ← [[Dativ]]"]],
+  rr:"إذن: احفظ <b>حرف الجر</b> مع كل فعل، والحالة تأتي من هذا الجدول. الاستثناءات 3 فقط: [[teilnehmen an]] و[[arbeiten an]] و[[vor]]، وكلها [[Dativ]]."},
+ fr:{s1:"Étape 1 — apprends les quatre groupes de prépositions",s2:"Étape 2 — la règle : la préposition donne le cas",s3:"Étape 3 — apprends les verbes en deux paquets",pa:"Paquet 1 — verbes à l'accusatif",pd:"Paquet 2 — verbes au datif",
+  g:{A:"toujours accusatif",D:"toujours datif",W:"mixtes : Wo ? → datif · Wohin ? → accusatif",G:"génitif (à connaître — pas utilisé avec ces verbes)"},
+  h:{A:"Apprends-les dans l'ordre : durch · ohne · gegen · für · um · bis. Deux remarques : bis s'emploie surtout sans article (bis Montag) ; avec un article, on dit bis zum. entlang prend l'accusatif quand il est placé après le nom : den Fluss entlang.",D:"Apprends-les comme une phrase rythmée : aus – bei – mit – nach – seit – von – zu (+ gegenüber)",W:"9 prépositions de lieu : dessus, dessous, devant, derrière, entre…",G:"À l'écrit : génitif (wegen des Wetters). À l'oral, on entend parfois le datif avec wegen et trotz (wegen dem Wetter)."},
+  r:[["mit · von · nach · zu · bei · aus","toujours datif"],["für · um","toujours accusatif"],["auf · über","avec un verbe → accusatif"],["an","avec un verbe → accusatif, sauf teilnehmen an et arbeiten an → datif"],["vor","avec un verbe → datif"]],
+  rr:"Donc : apprends <b>la préposition</b> de chaque verbe, et le cas vient de ce tableau. Il n'y a que 3 exceptions : teilnehmen an, arbeiten an (datif) et vor (datif)."},
+ en:{s1:"Step 1 — learn the four groups of prepositions",s2:"Step 2 — the rule: the preposition gives the case",s3:"Step 3 — learn the verbs in two packs",pa:"Pack 1 — accusative verbs",pd:"Pack 2 — dative verbs",
+  g:{A:"always accusative",D:"always dative",W:"two-way: Wo? → dative · Wohin? → accusative",G:"genitive (good to know — not used with these verbs)"},
+  h:{A:"Learn them in order: durch · ohne · gegen · für · um · bis. Two notes: bis is mostly used without an article (bis Montag); with an article it becomes bis zum. entlang takes the accusative when it comes after the noun: den Fluss entlang.",D:"Learn them as one rhythmic line: aus – bei – mit – nach – seit – von – zu (+ gegenüber)",W:"9 place prepositions: on, under, in front of, behind, between…",G:"In writing: genitive (wegen des Wetters). In speech you sometimes hear the dative with wegen and trotz (wegen dem Wetter)."},
+  r:[["mit · von · nach · zu · bei · aus","always dative"],["für · um","always accusative"],["auf · über","with a verb → accusative"],["an","with a verb → accusative, except teilnehmen an and arbeiten an → dative"],["vor","with a verb → dative"]],
+  rr:"So: learn <b>the preposition</b> of each verb, and the case comes from this table. There are only 3 exceptions: teilnehmen an, arbeiten an (dative) and vor (dative)."}}[lang];
+ const G=[["A","Akkusativ","durch · für · gegen · ohne · um · bis · entlang","var(--blue)"],["D","Dativ","aus · bei · mit · nach · seit · von · zu · gegenüber","var(--red)"],["W","Wechselpräpositionen","an · auf · hinter · in · neben · über · unter · vor · zwischen","#7a4fd0"],["G","Genitiv","während · wegen · trotz · statt / anstatt · innerhalb · außerhalb · oberhalb · unterhalb","var(--green)"]];
  const mark=(s,p)=>H.esc(s).replace(new RegExp("(^|\\s)("+p+"|vom|zum)(?=\\s)"),'$1<span class="art">$2</span>');
- return `<div class="tables">${VERBS.map(([p,c,vs])=>`<div class="tb"><h3 style="color:${c=="A"?"var(--blue)":"var(--red)"}">${p} + ${c=="A"?"Akkusativ":"Dativ"}</h3><ul class="exl">${vs.map(v=>`<li><b>${H.esc(v[0])}</b><br>${mark(v[1],p)}</li>`).join("")}</ul></div>`).join("")}</div>
-<ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
+ const card=([p,c,vs])=>`<div class="tb"><h3 style="color:${c=="A"?"var(--blue)":"var(--red)"}">${p} + ${c=="A"?"Akkusativ":"Dativ"}</h3><ul class="exl">${vs.map(v=>`<li><b>${H.esc(v[0])}</b><br>${mark(v[1],p)}</li>`).join("")}</ul></div>`;
+ return `<h3 class="rh">${H.esc(T.s1)}</h3><div class="tables">${G.map(([k,n,l,col])=>`<div class="tb"><h3 style="color:${col}">${n}<small>${H.de(H.esc(T.g[k]))}</small></h3><p class="pl">${H.esc(l)}</p><p class="pn">${H.de(H.esc(T.h[k]))}</p></div>`).join("")}</div>
+<h3 class="rh">${H.esc(T.s2)}</h3><div class="tb"><table class="kt"><tbody>${T.r.map(r=>`<tr><td class="deu"><b>${H.esc(r[0])}</b></td><td class="tr">${H.de(H.esc(r[1]))}</td></tr>`).join("")}</tbody></table><p class="pn">${H.de(T.rr)}</p></div>
+<h3 class="rh">${H.esc(T.s3)}</h3><p class="sub"><b>${H.esc(T.pa)}</b></p><div class="tables">${VERBS.filter(v=>v[1]=="A").map(card).join("")}</div>
+<p class="sub" style="margin-top:16px"><b>${H.esc(T.pd)}</b></p><div class="tables">${VERBS.filter(v=>v[1]=="D").map(card).join("")}</div>`;
 },
 levels:[
-{name:{ar:"أي حرف جر؟",fr:"Quelle préposition ?",en:"Which preposition?"},task:{ar:"اختر حرف الجر الذي يأتي مع الفعل",fr:"Choisis la préposition du verbe",en:"Choose the verb's preposition"},word:1,q:[
-Q("Ich warte ___ den Bus.","auf","warten","auf","A",["auf","an","für","mit"]),
-Q("Er denkt oft ___ seine Familie.","an","denken","an","A",["an","auf","über","von"]),
-Q("Ich interessiere mich ___ Musik.","für","sich interessieren","für","A",["für","an","über","um"]),
-Q("Wir sprechen ___ dem Lehrer.","mit","sprechen","mit","D",["mit","bei","zu","von"]),
-Q("Sie träumt ___ einer Reise.","von","träumen","von","D",["von","über","an","nach"]),
-Q("Der Tourist fragt ___ dem Weg.","nach","fragen","nach","D",["nach","um","von","zu"]),
-Q("Ich ärgere mich ___ den Lärm.","über","sich ärgern","über","A",["über","auf","an","mit"]),
-Q("Kümmerst du dich ___ den Hund?","um","sich kümmern","um","A",["um","für","auf","an"]),
-Q("Ich gratuliere dir ___ deinem Geburtstag.","zu","gratulieren","zu","D",["zu","für","an","bei"]),
-Q("Das Kind hat Angst ___ dem Hund.","vor","Angst haben","vor","D",["vor","von","über","an"]),
-Q("Ich bedanke mich ___ dir.","bei","sich bedanken (Person)","bei","D",["bei","für","zu","mit"]),
-Q("Wir nehmen ___ dem Kurs teil.","an","teilnehmen","an","D",["an","bei","in","mit"]),
-Q("Hast du Lust ___ einen Kaffee?","auf","Lust haben","auf","A",["auf","für","an","nach"]),
-Q("Der Saft besteht ___ Orangen.","aus","bestehen","aus","D",["aus","von","mit","an"])]},
-{name:{ar:"Akkusativ أم Dativ؟",fr:"Accusatif ou datif ?",en:"Accusative or dative?"},task:{ar:"ما الحالة التي تأتي بعد حرف الجر مع هذا الفعل؟",fr:"Quel cas après la préposition avec ce verbe ?",en:"Which case follows the preposition with this verb?"},o:["Akkusativ","Dativ"],word:1,q:[
-Q("warten auf + ___","Akkusativ","warten","auf","A"),
-Q("denken an + ___","Akkusativ","denken","an","A"),
-Q("teilnehmen an + ___","Dativ","teilnehmen","an","D"),
-Q("sich ärgern über + ___","Akkusativ","sich ärgern","über","A"),
-Q("sich interessieren für + ___","Akkusativ","sich interessieren","für","A"),
+{name:{ar:"الخطوة 1: المجموعات",fr:"Étape 1 : les groupes",en:"Step 1: the groups"},task:{ar:"إلى أي مجموعة ينتمي حرف الجر؟",fr:"À quel groupe appartient la préposition ?",en:"Which group does the preposition belong to?"},o:["Akkusativ","Dativ","Akk / Dat","Genitiv"],word:1,q:[
+P("durch","A"),P("mit","D"),P("auf","W"),P("für","A"),P("von","D"),P("wegen","G"),P("ohne","A"),P("nach","D"),P("in","W"),P("um","A"),P("bei","D"),P("über","W"),P("gegen","A"),P("zu","D"),P("vor","W"),P("seit","D"),P("trotz","G"),P("aus","D"),P("an","W"),PB]},
+{name:{ar:"الخطوة 2: الحالة",fr:"Étape 2 : le cas",en:"Step 2: the case"},task:{ar:"طبّق القاعدة: ما الحالة بعد حرف الجر مع هذا الفعل؟",fr:"Applique la règle : quel cas après la préposition avec ce verbe ?",en:"Apply the rule: which case follows the preposition with this verb?"},o:["Akkusativ","Dativ"],word:1,q:[
 Q("sprechen mit + ___","Dativ","sprechen","mit","D"),
+Q("sich interessieren für + ___","Akkusativ","sich interessieren","für","A"),
+Q("warten auf + ___","Akkusativ","warten","auf","A"),
 Q("träumen von + ___","Dativ","träumen","von","D"),
 Q("sich kümmern um + ___","Akkusativ","sich kümmern","um","A"),
-Q("Angst haben vor + ___","Dativ","Angst haben","vor","D"),
+Q("sich ärgern über + ___","Akkusativ","sich ärgern","über","A"),
 Q("fragen nach + ___","Dativ","fragen","nach","D"),
+Q("denken an + ___","Akkusativ","denken","an","A"),
+Q("Angst haben vor + ___","Dativ","Angst haben","vor","D"),
+Q("gratulieren zu + ___","Dativ","gratulieren","zu","D"),
+Q("teilnehmen an + ___","Dativ","teilnehmen","an","D"),
 Q("sich erinnern an + ___","Akkusativ","sich erinnern","an","A"),
-Q("antworten auf + ___","Akkusativ","antworten","auf","A"),
-Q("arbeiten an + ___","Dativ","arbeiten","an","D"),
-Q("gratulieren zu + ___","Dativ","gratulieren","zu","D")]},
+Q("sich bedanken bei + ___","Dativ","sich bedanken (Person)","bei","D"),
+Q("antworten auf + ___","Akkusativ","antworten","auf","A")]},
+{name:{ar:"الحزمة 1: أفعال Akk",fr:"Paquet 1 : verbes Akk",en:"Pack 1: Akk verbs"},task:{ar:"اختر حرف الجر — كل هذه الأفعال تأخذ Akkusativ",fr:"Choisis la préposition — tous ces verbes prennent l'accusatif",en:"Choose the preposition — all these verbs take the accusative"},o:["auf","über","an","für","um"],word:1,q:[
+Q("Ich warte ___ den Bus.","auf","warten","auf","A"),
+Q("Ich interessiere mich ___ Musik.","für","sich interessieren","für","A"),
+Q("Er kümmert sich ___ seine Oma.","um","sich kümmern","um","A"),
+Q("Wir sprechen ___ den Film.","über","sprechen","über","A"),
+Q("Ich denke oft ___ dich.","an","denken","an","A"),
+Q("Sie ärgert sich ___ das Wetter.","über","sich ärgern","über","A"),
+Q("Ich danke dir ___ die Hilfe.","für","danken","für","A"),
+Q("Er bittet ___ Hilfe.","um","bitten","um","A"),
+Q("Ich bereite mich ___ die Prüfung vor.","auf","sich vorbereiten","auf","A"),
+Q("Erinnerst du dich ___ den Urlaub?","an","sich erinnern","an","A"),
+Q("Sie entscheidet sich ___ das rote Kleid.","für","sich entscheiden","für","A"),
+Q("Der Lehrer antwortet ___ die Frage.","auf","antworten","auf","A"),
+Q("Wir informieren uns ___ den Kurs.","über","sich informieren","über","A"),
+Q("Ich gewöhne mich langsam ___ das Wetter.","an","sich gewöhnen","an","A")]},
+{name:{ar:"الحزمة 2: أفعال Dat",fr:"Paquet 2 : verbes Dat",en:"Pack 2: Dat verbs"},task:{ar:"اختر حرف الجر — كل هذه الأفعال تأخذ Dativ",fr:"Choisis la préposition — tous ces verbes prennent le datif",en:"Choose the preposition — all these verbs take the dative"},o:["mit","von","nach","zu","bei","aus","vor"],word:1,q:[
+Q("Ich telefoniere ___ meiner Mutter.","mit","telefonieren","mit","D"),
+Q("Sie träumt ___ einer Reise.","von","träumen","von","D"),
+Q("Der Tourist fragt ___ dem Weg.","nach","fragen","nach","D"),
+Q("Wir gratulieren dir ___ deinem Geburtstag.","zu","gratulieren","zu","D"),
+Q("Ich bedanke mich ___ dir.","bei","sich bedanken (Person)","bei","D"),
+Q("Der Saft besteht ___ Orangen.","aus","bestehen","aus","D"),
+Q("Das Kind hat Angst ___ dem Hund.","vor","Angst haben","vor","D"),
+Q("Er hört ___ dem Rauchen auf.","mit","aufhören","mit","D"),
+Q("Er erzählt ___ seinem Urlaub.","von","erzählen","von","D"),
+Q("Ich suche ___ meinem Schlüssel.","nach","suchen","nach","D"),
+Q("Ich lade dich ___ meiner Party ein.","zu","einladen","zu","D"),
+Q("Ich warne dich ___ dem Hund.","vor","warnen","vor","D"),
+Q("Wir verabschieden uns ___ den Gästen.","von","sich verabschieden","von","D"),
+Q("Ich treffe mich heute ___ Freunden.","mit","sich treffen","mit","D")]},
 {name:{ar:"sich freuen auf / über",fr:"sich freuen auf / über",en:"sich freuen auf / über"},task:{ar:"شيء قادم ← auf · شيء حدث أو وصل ← über",fr:"Ce qui va venir → auf · ce qui est déjà là → über",en:"Something coming → auf · something already here → über"},o:["auf","über"],word:1,q:[
 F("Ich freue mich ___ die Ferien nächste Woche.","auf"),
 F("Ich freue mich ___ das Geschenk, das ich bekommen habe.","über"),
@@ -115,7 +144,7 @@ Q("Sie kümmert sich um ___ Kinder.","die","sich kümmern","um","A",["die","den"
 Q("Er fragt nach ___ Preis.","dem","fragen","nach","D",["dem","den","der","das"]),
 Q("Ich erinnere mich an ___ Lehrerin.","meine","sich erinnern","an","A",["meine","meiner","meinen","meinem"]),
 Q("Ich bedanke mich bei ___ Nachbarin.","der","sich bedanken (Person)","bei","D",["der","die","den","dem"])]},
-{name:{ar:"كتابة حرف الجر",fr:"Écrire la préposition",en:"Writing the preposition"},task:{ar:"اكتب حرف الجر (الفعل في التلميح)",fr:"Écris la préposition (le verbe est dans l'indice)",en:"Type the preposition (the verb is in the hint)"},w:1,q:[
+{name:{ar:"كتابة حرف الجر",fr:"Écrire la préposition",en:"Writing the preposition"},task:{ar:"اكتب حرف الجر من الذاكرة (الفعل في التلميح)",fr:"Écris la préposition de mémoire (le verbe est dans l'indice)",en:"Type the preposition from memory (the verb is in the hint)"},w:1,q:[
 Q("Ich interessiere mich ___ Sport.","für","sich interessieren","für","A",undefined,"sich interessieren"),
 Q("Er wartet ___ den Bus.","auf","warten","auf","A",undefined,"warten"),
 Q("Ich ärgere mich ___ die Hitze.","über","sich ärgern","über","A",undefined,"sich ärgern"),

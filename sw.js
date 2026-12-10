@@ -1,6 +1,6 @@
 // Offline support. Network first, so new lessons and fixes show up at once;
 // the cached copy is used only when there is no connection.
-const CACHE="grammatik-v7";
+const CACHE="grammatik-v8";
 const SHELL=["./","./index.html","./style.css","./app.js","./manifest.webmanifest","./lessons/adjektivendungen.js","./lessons/praeteritum.js","./lessons/komparativ.js","./lessons/relativsatz.js","./lessons/konnektoren.js","./lessons/possessiv.js","./lessons/wofragen.js","./lessons/verbpraep.js","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
