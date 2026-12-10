@@ -142,3 +142,7 @@ table.tight td,table.tight th{padding:4px 2px}
 .tb{overflow-x:auto}
 .tb .pl{direction:ltr;text-align:center;font:700 17px/1.6 Kalam,cursive;margin:4px 0}
 .tb .pn{font-size:13px;color:var(--soft);margin:6px 0 0;line-height:1.6}
+.langs .themeBtn{display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;padding:0;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.themeBtn .i-sun{display:none}.themeBtn.isDark .i-sun{display:block}.themeBtn.isDark .i-moon{display:none}
+.themeBtn[hidden]{display:none}
+.themeBtn svg{flex:none;width:20px;height:20px}

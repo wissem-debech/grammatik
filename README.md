@@ -27,7 +27,7 @@ More lessons will be added one by one, in the same format.
 - A list of your mistakes at the end of each level, and a button to redo only those questions
 - A shuffle option for the questions
 - Your best score on each level is saved in the browser
-- Works on phones, with light and dark mode
+- Works on phones, with light and dark mode (follows the device, with a button at the top to switch)
 - Installable as an app on phones, tablets and computers, and works offline. A window explains how to install it on the first visit, and a button in the footer opens it again
 - Search across all lessons and exercise sentences
 - Keyboard shortcuts: number keys choose an option, Enter moves to the next question

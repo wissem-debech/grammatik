@@ -9,7 +9,7 @@ R:"صحيح",W:"خطأ",check:"تحقّق",next:"السؤال التالي ←",
 empty:"اكتب إجابة أولًا",answer:"الإجابة",result:"النتيجة",m3:"ممتاز! أتقنت هذا المستوى.",m2:"جيد جدًا! راجع أخطاءك ثم أعد المحاولة.",m1:"راجع الجدول أسفل الصفحة ثم أعد المستوى.",
 mist:"أخطاؤك مع التصحيح:",redoW:"أعد الأسئلة الخاطئة فقط",redoA:"أعد المستوى كاملًا",nextL:"المستوى التالي:",shuf:"ترتيب عشوائي للأسئلة",reset:"مسح نتائج هذا الدرس",
 foot:"© 2026 Wissem Debech. جميع الحقوق محفوظة.",
-search:"ابحث عن درس أو كلمة…",
+search:"ابحث عن درس أو كلمة…",toDark:"الوضع الليلي",toLight:"الوضع النهاري",
 iT:"ثبّت التطبيق على جهازك",iP:"افتح «مراجعة Grammatik» بلمسة واحدة من شاشة هاتفك أو سطح مكتب حاسوبك، كأي تطبيق، ويعمل حتى دون إنترنت.",iGo:"تثبيت التطبيق",iNo:"لاحقًا",iBtn:"تثبيت التطبيق",
 iIOS:["في Safari، اضغط زرّ المشاركة (مربّع فيه سهم للأعلى).","اختر «إضافة إلى الشاشة الرئيسية».","اضغط «إضافة»."],
 iMac:["في Safari، افتح قائمة «ملف».","اختر «إضافة إلى Dock»."],
@@ -20,7 +20,7 @@ R:"Vrai",W:"Faux",check:"Vérifier",next:"Question suivante →",seeRes:"Voir le
 empty:"Écris d'abord une réponse",answer:"Réponse",result:"Résultat",m3:"Excellent ! Tu maîtrises ce niveau.",m2:"Très bien ! Revois tes erreurs, puis réessaie.",m1:"Revois les tableaux en bas de la page, puis refais le niveau.",
 mist:"Tes erreurs, avec la correction :",redoW:"Refaire seulement les questions ratées",redoA:"Refaire tout le niveau",nextL:"Niveau suivant :",shuf:"Questions dans un ordre aléatoire",reset:"Effacer les résultats de cette leçon",
 foot:"© 2026 Wissem Debech. Tous droits réservés.",
-search:"Chercher une leçon, un mot…",
+search:"Chercher une leçon, un mot…",toDark:"Mode sombre",toLight:"Mode clair",
 iT:"Installe l'application sur ton appareil",iP:"Ouvre « Révision Grammatik » d'un seul geste depuis l'écran de ton téléphone ou le bureau de ton ordinateur, comme une vraie application, même sans Internet.",iGo:"Installer l'application",iNo:"Plus tard",iBtn:"Installer l'application",
 iIOS:["Dans Safari, touche le bouton Partager (le carré avec une flèche vers le haut).","Choisis « Sur l'écran d'accueil ».","Touche « Ajouter »."],
 iMac:["Dans Safari, ouvre le menu « Fichier ».","Choisis « Ajouter au Dock »."],
@@ -31,7 +31,7 @@ R:"Right",W:"Wrong",check:"Check",next:"Next question →",seeRes:"See the resul
 empty:"Type an answer first",answer:"Answer",result:"Result",m3:"Excellent! You've mastered this level.",m2:"Very good! Review your mistakes, then try again.",m1:"Review the tables at the bottom of the page, then redo the level.",
 mist:"Your mistakes, corrected:",redoW:"Redo only the questions I got wrong",redoA:"Redo the whole level",nextL:"Next level:",shuf:"Shuffle the questions",reset:"Clear this lesson's results",
 foot:"© 2026 Wissem Debech. All rights reserved.",
-search:"Search lessons or words…",
+search:"Search lessons or words…",toDark:"Dark mode",toLight:"Light mode",
 iT:"Install the app on your device",iP:"Open “Grammatik review” with one tap from your phone's home screen or your computer's desktop, like any app — it even works offline.",iGo:"Install the app",iNo:"Later",iBtn:"Install the app",
 iIOS:["In Safari, tap the Share button (the square with an arrow pointing up).","Choose “Add to Home Screen”.","Tap “Add”."],
 iMac:["In Safari, open the File menu.","Choose “Add to Dock”."],
@@ -59,8 +59,13 @@ const lab=(l,v)=>l.tf?t()[v]:l.word||l.w?v:"-"+v;
 const total=L=>L.levels.reduce((a,v)=>a+v.q.length,0);
 const best=L=>{const p=st.p[L.id]||{};return L.levels.reduce((a,v,k)=>a+(p["b"+k]||0),0)};
 
+/* light / dark mode: follows the device until the student chooses */
+const darkNow=()=>{const t=document.documentElement.dataset.theme;return t?t=="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+function themeUI(){const d=darkNow(),x=t(),b=$("theme");b.classList.toggle("isDark",d);b.title=d?x.toLight:x.toDark;b.setAttribute("aria-label",b.title);
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#14171f":"#1f4fbf"}
 function frame(){
  const x=t();document.documentElement.lang=lang;document.documentElement.dir=x.dir;
+themeUI();
  document.title=les?tx(les.title)+" · "+x.title:x.title;
  document.querySelectorAll("#langs button,#mlangs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
  $("brand").innerHTML=lang=="en"?`<span>Grammatik</span> ${x.app}`:`${x.app} <span>Grammatik</span>`;
@@ -183,6 +188,9 @@ $("app").addEventListener("click",ev=>{
  const b=ev.target.closest(".lv");if(b){start(+b.dataset.k);return}
  const o=ev.target.closest(".op");if(o)pick(o);
 });
+$("theme").onclick=()=>{const d=!darkNow();document.documentElement.dataset.theme=d?"dark":"light";st.theme=d?"dark":"light";save();themeUI()};
+if(!CSS.supports("color","light-dark(red,red)"))$("theme").hidden=true;
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",themeUI);
 const onLang=ev=>{
  const b=ev.target.closest("button[data-l]");if(!b||b.dataset.l==lang)return;lang=b.dataset.l;st.lang=lang;save();
  frame();if(!les)return home();
