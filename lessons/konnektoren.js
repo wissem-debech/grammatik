@@ -22,6 +22,8 @@ const K={
  "während":["NS","الزمن (بينما / في أثناء)","le temps (pendant que)","time (while)"],
  bis:["NS","الزمن (حتى)","le temps (jusqu'à ce que)","time (until)"],
  seitdem:["NS","الزمن (منذ أن)","le temps (depuis que)","time (since)"],
+ solange:["NS","الزمن (طالما / ما دام)","le temps (tant que)","time (as long as)"],
+ obgleich:["NS","التعارض (رغم أنّ) — مثل obwohl لكن أكثر رسمية","l'opposition (bien que) — comme obwohl, mais plus soutenu","contrast (although) — like obwohl, but more formal"],
  sobald:["NS","الزمن (بمجرد أن)","le temps (dès que)","time (as soon as)"],
  obwohl:["NS","التعارض (رغم أنّ)","l'opposition (bien que)","contrast (although)"],
  damit:["NS","الهدف (لكي) — غالبًا بفاعلين مختلفين","le but (pour que) — souvent avec deux sujets différents","purpose (so that) — often with two different subjects"],
@@ -36,6 +38,7 @@ const K={
  also:["P1","النتيجة (إذن)","la conséquence (donc)","result (so)"],
  trotzdem:["P1","التعارض (ومع ذلك)","l'opposition (quand même)","contrast (still, anyway)"],
  dennoch:["P1","التعارض (ومع ذلك)","l'opposition (pourtant)","contrast (nevertheless)"],
+ vorher:["P1","الزمن (قبل ذلك)","le temps (avant ça)","time (before that)"],
  dann:["P1","الزمن (ثم)","le temps (ensuite)","time (then)"],
  danach:["P1","الزمن (بعد ذلك)","le temps (après ça)","time (after that)"],
  "außerdem":["P1","الإضافة (بالإضافة إلى ذلك)","l'ajout (en plus)","addition (besides)"],
@@ -58,7 +61,7 @@ const WR=(s,ok,k)=>[s,"W",...E(k,["الصحيح: "+ok,"Correct : "+ok,"Correct: 
 const RI=(s,k)=>[s,"R",...E(k)];
 
 (window.LESSONS=window.LESSONS||[]).push({
-id:"konnektoren",rev:2,
+id:"konnektoren",rev:3,
 de:"Konnektoren",
 title:{ar:"أدوات الربط",fr:"Les connecteurs",en:"Connectors"},
 sub:{ar:"كل أدوات الربط المهمة للامتحان والكلام، مقسّمة حسب سؤال واحد: أين يذهب الفعل؟ في الآخر (Nebensatz)، أم في المكان الثاني؟",
@@ -68,17 +71,18 @@ reviewTitle:{ar:"القواعد خطوة خطوة",fr:"Les règles étape par é
 review(lang,H){
  const T={
  ar:{p1:"القسم 1 — Nebensatz: الفعل المصرَّف في آخر الجملة",p2:"القسم 2 — الفعل في المكان الثاني",p2a:"2أ — الموقع 0 (ADUSO): الأداة لا تُحسب ← الفاعل ثم الفعل",p2b:"2ب — الموقع 1: الأداة تأخذ المكان الأول ← الفعل مباشرة بعدها",p3:"القسم 3 — نفس المعنى، ترتيب مختلف",p4:"القسم 4 — أدوات من جزأين",p5:"قواعد مهمة وأخطاء شائعة",
-  m:["السبب","النتيجة","التعارض","الشرط","الزمن","الهدف","الإضافة والاختيار","المضمون والسؤال"]},
+  m:["السبب","النتيجة","التعارض","الشرط","الزمن","الهدف","الإضافة والاختيار","المضمون والسؤال","التوضيح والتحديد"],px:"القسم 5 — أدوات التوضيح والتحديد"},
  fr:{p1:"Partie 1 — Nebensatz : le verbe conjugué à la fin",p2:"Partie 2 — le verbe en 2e position",p2a:"2a — Position 0 (ADUSO) : le connecteur ne compte pas → sujet, puis verbe",p2b:"2b — Position 1 : le connecteur prend la 1re place → le verbe juste après",p3:"Partie 3 — même sens, ordre différent",p4:"Partie 4 — connecteurs en deux parties",p5:"Règles importantes et erreurs fréquentes",
-  m:["la cause","la conséquence","l'opposition","la condition","le temps","le but","l'ajout et le choix","le contenu et la question"]},
+  m:["la cause","la conséquence","l'opposition","la condition","le temps","le but","l'ajout et le choix","le contenu et la question","l'explication et la précision"],px:"Partie 5 — expliquer et préciser"},
  en:{p1:"Part 1 — Nebensatz: the conjugated verb goes to the end",p2:"Part 2 — the verb in second position",p2a:"2a — Position 0 (ADUSO): the connector doesn't count → subject, then verb",p2b:"2b — Position 1: the connector takes first place → the verb right after",p3:"Part 3 — same meaning, different order",p4:"Part 4 — two-part connectors",p5:"Key rules and common mistakes",
-  m:["reason","result","contrast","condition","time","purpose","addition and choice","content and questions"]}}[lang];
- const cols=["Verb am Ende","Position 0","Position 1"];
- const NS=[["weil","Ich lerne Deutsch, [[weil]] ich in Deutschland arbeiten {{möchte}}."],["da","[[Da]] ich keine Zeit {{habe}}, {{kann}} ich nicht kommen."],["dass","Ich hoffe, [[dass]] du bald gesund {{wirst}}."],["ob","Weißt du, [[ob]] der Kurs morgen {{stattfindet}}?"],["wenn","[[Wenn]] ich Zeit {{habe}}, {{rufe}} ich dich an."],["falls","[[Falls]] es {{regnet}}, {{bleiben}} wir zu Hause."],["als","[[Als]] du geduscht {{hast}}, {{bin}} ich in die Schule gegangen."],["bevor","[[Bevor]] ich {{frühstücke}}, {{dusche}} ich."],["nachdem","[[Nachdem]] ich gegessen {{hatte}}, {{ging}} ich spazieren."],["während","[[Während]] ich {{koche}}, {{hört}} er Musik."],["bis","Warte hier, [[bis]] ich {{zurückkomme}}."],["seitdem","[[Seitdem]] ich in Deutschland {{wohne}}, {{spreche}} ich besser Deutsch."],["sobald","[[Sobald]] ich fertig {{bin}}, {{rufe}} ich dich an."],["obwohl","[[Obwohl]] es {{regnet}}, {{gehe}} ich spazieren."],["damit","Ich spreche langsam, [[damit]] du mich {{verstehst}}."],["sodass","Es regnete stark, [[sodass]] wir zu Hause {{blieben}}."],["warum / wann / wo …","Ich weiß nicht, [[warum]] er nicht {{kommt}}."]];
+  m:["reason","result","contrast","condition","time","purpose","addition and choice","content and questions","explaining and specifying"],px:"Part 5 — explaining and specifying"}}[lang];
+ const cols=["Verb am Ende","Position 0","Position 1","nach dem Verb"];
+ const NS=[["weil","Ich lerne Deutsch, [[weil]] ich in Deutschland arbeiten {{möchte}}."],["da","[[Da]] ich keine Zeit {{habe}}, {{kann}} ich nicht kommen."],["dass","Ich hoffe, [[dass]] du bald gesund {{wirst}}."],["ob","Weißt du, [[ob]] der Kurs morgen {{stattfindet}}?"],["wenn","[[Wenn]] ich Zeit {{habe}}, {{rufe}} ich dich an."],["falls","[[Falls]] es {{regnet}}, {{bleiben}} wir zu Hause."],["als","[[Als]] du geduscht {{hast}}, {{bin}} ich in die Schule gegangen."],["bevor","[[Bevor]] ich {{frühstücke}}, {{dusche}} ich."],["nachdem","[[Nachdem]] ich gegessen {{hatte}}, {{ging}} ich spazieren."],["während","[[Während]] ich {{koche}}, {{hört}} er Musik."],["bis","Warte hier, [[bis]] ich {{zurückkomme}}."],["seitdem","[[Seitdem]] ich in Deutschland {{wohne}}, {{spreche}} ich besser Deutsch."],["sobald","[[Sobald]] ich fertig {{bin}}, {{rufe}} ich dich an."],["solange","Du kannst bei uns bleiben, [[solange]] du {{willst}}."],["obwohl","[[Obwohl]] es {{regnet}}, {{gehe}} ich spazieren."],["obgleich / obschon","= obwohl, formell: [[Obgleich]] er müde {{war}}, {{arbeitete}} er weiter."],["damit","Ich spreche langsam, [[damit]] du mich {{verstehst}}."],["sodass","Es regnete stark, [[sodass]] wir zu Hause {{blieben}}."],["warum / wann / wo …","Ich weiß nicht, [[warum]] er nicht {{kommt}}."]];
  const P0=[["und","Ich koche [[und]] mein Mann {{deckt}} den Tisch."],["aber","Ich bin müde, [[aber]] ich {{lerne}} noch."],["oder","Wir gehen ins Kino [[oder]] wir {{bleiben}} zu Hause."],["denn","Ich bleibe zu Hause, [[denn]] ich {{bin}} krank."],["sondern","Ich trinke keinen Kaffee, [[sondern]] ich {{trinke}} Tee."]];
- const P1=[["deshalb","Ich bin krank, [[deshalb]] {{bleibe}} ich zu Hause."],["deswegen","Der Bus kommt nicht, [[deswegen]] {{nehme}} ich ein Taxi."],["darum","Ich habe Hunger, [[darum]] {{koche}} ich jetzt."],["daher","Er hat viel gelernt, [[daher]] {{hat}} er die Prüfung bestanden."],["aus diesem Grund","Die Mieten sind hoch. [[Aus diesem Grund]] {{wohne}} ich noch bei meinen Eltern."],["also","Es ist spät, [[also]] {{gehe}} ich nach Hause."],["trotzdem","Es regnet, [[trotzdem]] {{gehe}} ich spazieren."],["dennoch","Die Prüfung war schwer, [[dennoch]] {{habe}} ich sie bestanden."],["dann","Zuerst frühstücke ich, [[dann]] {{gehe}} ich zur Arbeit."],["danach","Ich esse, [[danach]] {{mache}} ich meine Hausaufgaben."],["außerdem","Die Wohnung ist groß, [[außerdem]] {{ist}} sie günstig."],["sonst","Beeil dich, [[sonst]] {{verpasst}} du den Bus."]];
- const M=[["weil · da","denn","—"],["sodass","—","deshalb · deswegen · darum · daher · aus diesem Grund · also"],["obwohl","aber","trotzdem · dennoch"],["wenn · falls","—","sonst"],["als · wenn · bevor · nachdem · während · bis · seitdem · sobald","—","dann · danach"],["damit · (um … zu)","—","—"],["—","und · oder · sondern","außerdem"],["dass · ob · warum / wann / wo …","—","—"]];
- const ZW=[["entweder … oder","Wir fahren [[entweder]] mit dem Zug [[oder]] mit dem Bus."],["sowohl … als auch","Er spricht [[sowohl]] Deutsch [[als auch]] Englisch."],["weder … noch","Ich habe [[weder]] Zeit [[noch]] Geld."],["nicht nur … sondern auch","Sie ist [[nicht nur]] klug, [[sondern auch]] fleißig."],["zwar … aber","Das Hotel ist [[zwar]] teuer, [[aber]] sehr schön."],["je … desto","[[Je]] mehr du {{übst}}, [[desto]] besser {{sprichst}} du."]];
+ const P1=[["deshalb","Ich bin krank, [[deshalb]] {{bleibe}} ich zu Hause."],["deswegen","Der Bus kommt nicht, [[deswegen]] {{nehme}} ich ein Taxi."],["darum","Ich habe Hunger, [[darum]] {{koche}} ich jetzt."],["daher","Er hat viel gelernt, [[daher]] {{hat}} er die Prüfung bestanden."],["aus diesem Grund","Die Mieten sind hoch. [[Aus diesem Grund]] {{wohne}} ich noch bei meinen Eltern."],["also","Es ist spät, [[also]] {{gehe}} ich nach Hause."],["trotzdem","Es regnet, [[trotzdem]] {{gehe}} ich spazieren."],["dennoch","Die Prüfung war schwer, [[dennoch]] {{habe}} ich sie bestanden."],["dann","Zuerst frühstücke ich, [[dann]] {{gehe}} ich zur Arbeit."],["danach","Ich esse, [[danach]] {{mache}} ich meine Hausaufgaben."],["vorher","Wir gehen ins Kino, [[vorher]] {{essen}} wir noch etwas."],["außerdem","Die Wohnung ist groß, [[außerdem]] {{ist}} sie günstig."],["sonst","Beeil dich, [[sonst]] {{verpasst}} du den Bus."]];
+ const M=[["weil · da","denn","—"],["sodass","—","deshalb · deswegen · darum · daher · aus diesem Grund · also"],["obwohl · (obgleich)","aber","trotzdem · dennoch"],["wenn · falls","—","sonst"],["als · wenn · bevor · nachdem · während · bis · seitdem · sobald · solange","—","dann · danach · vorher"],["damit · (um … zu)","—","—"],["—","und · oder · sondern","außerdem"],["dass · ob · warum / wann / wo …","—","—"],["—","das heißt · und zwar · beziehungsweise","—","nämlich"]];
+ const ZW=[["entweder … oder","Wir fahren [[entweder]] mit dem Zug [[oder]] mit dem Bus."],["sowohl … als auch","Er spricht [[sowohl]] Deutsch [[als auch]] Englisch."],["weder … noch","Ich habe [[weder]] Zeit [[noch]] Geld."],["nicht nur … sondern auch","Sie ist [[nicht nur]] klug, [[sondern auch]] fleißig."],["zwar … aber","Das Hotel ist [[zwar]] teuer, [[aber]] sehr schön."],["je … desto","[[Je]] mehr du {{übst}}, [[desto]] besser {{sprichst}} du."],["je … umso","[[Je]] älter er {{wird}}, [[umso]] ruhiger {{ist}} er."]];
+ const EXP=[["nämlich","Ich bleibe zu Hause. Ich {{bin}} [[nämlich]] krank."],["das heißt (d. h.)","Das Geschäft ist sonntags zu, [[das heißt]], du {{musst}} am Samstag einkaufen."],["und zwar","Der Kurs beginnt am Montag, [[und zwar]] um 9 Uhr."],["beziehungsweise (bzw.)","Ich komme heute Abend [[bzw.]] morgen früh."]];
  const mk=s=>H.esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="art">$1</span>').replace(/\{\{(.+?)\}\}/g,'<span class="e">$1</span>');
  const card=(h,col,rows)=>`<div class="tb"><h3 style="font-size:17px;color:${col}">${H.esc(h)}</h3><ul class="exl">${rows.map(r=>`<li><b>${H.esc(r[0])}</b><br>${mk(r[1])}</li>`).join("")}</ul></div>`;
  const tips={
@@ -92,6 +96,11 @@ review(lang,H){
  "<b>ob أم wenn؟</b> بعد «لا أعرف / أسأل» نستعمل [[ob]] (هل)، وليس [[wenn]]: [[Ich weiß nicht, ob er kommt.]]",
  "<b>dass أم das؟</b> [[dass]] (بحرفي s) أداة ربط: [[Ich hoffe, dass …]]. و[[das]] أداة تعريف أو ضمير: [[das Buch, das ich lese]].",
  "<b>um … zu أم damit؟</b> نفس الفاعل ← [[um … zu]]: [[Ich lerne, um die Prüfung zu bestehen.]] فاعلان مختلفان ← [[damit]]: [[Ich spreche langsam, damit du mich verstehst.]]",
+ "<b>nämlich:</b> تعطي سببًا مثل denn، لكنها <b>لا تأتي أبدًا في أول الجملة</b>؛ تأتي بعد الفعل: [[Ich bleibe zu Hause. Ich bin nämlich krank.]] ولها معنى ثانٍ: «أي / وهو» مثل [[und zwar]]: [[ein neues Hobby, nämlich Fotografieren]].",
+ "<b>das heißt / und zwar / beziehungsweise:</b> للتوضيح والتحديد، ولا تغيّر الترتيب: [[am Montag, und zwar um 9 Uhr]] · [[das heißt, du musst …]].",
+ "<b>انتبه — خطأ شائع في بعض الجداول:</b> [[trotzdem]] و[[dennoch]] معناها مثل [[obwohl]]، لكن الفعل <b>ليس</b> في الآخر: [[trotzdem gehe ich]] (الموقع 1).",
+ "<b>«المرتبة الثالثة»:</b> بعض الكتب تقول إن الفعل بعد [[und, aber, denn…]] في المرتبة الثالثة، لأنها تعدّ الأداة. هي نفس قاعدتنا: الأداة + الفاعل + الفعل.",
+ "<b>obgleich / obschon</b> = [[obwohl]]، لكنها رسمية وتُستعمل في الكتابة أكثر.",
  "<b>je … desto:</b> بعد [[je]] الفعل في الآخر، وبعد [[desto]] الفعل مباشرة: [[Je mehr du übst, desto besser sprichst du.]]"],
  fr:["<b>La première question : où va le verbe ?</b> Chaque connecteur appartient à l'un des trois groupes : Nebensatz (verbe à la fin), position 0 ou position 1. Aux positions 0 et 1, le verbe reste en <b>2e position</b> dans la phrase.",
  "<b>Position 0 — retiens le mot ADUSO :</b> [[aber, denn, und, sondern, oder]]. Ensuite, la phrase est normale : [[…, denn ich bin krank]].",
@@ -103,6 +112,11 @@ review(lang,H){
  "<b>ob ou wenn ?</b> Après « je ne sais pas / je demande », on utilise [[ob]] (si), pas [[wenn]] : [[Ich weiß nicht, ob er kommt.]]",
  "<b>dass ou das ?</b> [[dass]] (avec deux s) est un connecteur : [[Ich hoffe, dass …]]. [[das]] est un article ou un pronom : [[das Buch, das ich lese]].",
  "<b>um … zu ou damit ?</b> Même sujet → [[um … zu]] : [[Ich lerne, um die Prüfung zu bestehen.]] Deux sujets différents → [[damit]] : [[Ich spreche langsam, damit du mich verstehst.]]",
+ "<b>nämlich :</b> donne une cause comme denn, mais <b>ne se place jamais en début de phrase</b> ; il vient après le verbe : [[Ich bleibe zu Hause. Ich bin nämlich krank.]] Il a aussi un 2e sens, « à savoir », comme [[und zwar]] : [[ein neues Hobby, nämlich Fotografieren]].",
+ "<b>das heißt / und zwar / beziehungsweise :</b> pour expliquer et préciser, sans changer l'ordre : [[am Montag, und zwar um 9 Uhr]] · [[das heißt, du musst …]].",
+ "<b>Attention — erreur fréquente dans certains tableaux :</b> [[trotzdem]] et [[dennoch]] ont le sens de [[obwohl]], mais le verbe n'est <b>pas</b> à la fin : [[trotzdem gehe ich]] (position 1).",
+ "<b>« 3e position » :</b> certains livres disent que le verbe est en 3e position après [[und, aber, denn…]], car ils comptent le connecteur. C'est la même règle : connecteur + sujet + verbe.",
+ "<b>obgleich / obschon</b> = [[obwohl]], mais plus soutenu, surtout à l'écrit.",
  "<b>je … desto :</b> après [[je]], le verbe est à la fin ; après [[desto]], le verbe vient juste après : [[Je mehr du übst, desto besser sprichst du.]]"],
  en:["<b>The first question: where does the verb go?</b> Every connector belongs to one of three groups: Nebensatz (verb at the end), position 0 or position 1. In positions 0 and 1, the verb stays in <b>second place</b> in the clause.",
  "<b>Position 0 — remember the word ADUSO:</b> [[aber, denn, und, sondern, oder]]. After them the clause is normal: [[…, denn ich bin krank]].",
@@ -114,16 +128,22 @@ review(lang,H){
  "<b>ob or wenn?</b> After “I don't know / I ask”, use [[ob]] (whether), not [[wenn]]: [[Ich weiß nicht, ob er kommt.]]",
  "<b>dass or das?</b> [[dass]] (double s) is a connector: [[Ich hoffe, dass …]]. [[das]] is an article or pronoun: [[das Buch, das ich lese]].",
  "<b>um … zu or damit?</b> Same subject → [[um … zu]]: [[Ich lerne, um die Prüfung zu bestehen.]] Different subjects → [[damit]]: [[Ich spreche langsam, damit du mich verstehst.]]",
+ "<b>nämlich:</b> gives a reason like denn, but <b>never comes first in the sentence</b>; it goes after the verb: [[Ich bleibe zu Hause. Ich bin nämlich krank.]] It also has a second meaning, “namely”, like [[und zwar]]: [[ein neues Hobby, nämlich Fotografieren]].",
+ "<b>das heißt / und zwar / beziehungsweise:</b> for explaining and specifying, without changing the order: [[am Montag, und zwar um 9 Uhr]] · [[das heißt, du musst …]].",
+ "<b>Careful — a common mistake in some charts:</b> [[trotzdem]] and [[dennoch]] mean the same as [[obwohl]], but the verb is <b>not</b> at the end: [[trotzdem gehe ich]] (position 1).",
+ "<b>“Third position”:</b> some books say the verb comes in third position after [[und, aber, denn…]], because they count the connector. It's the same rule: connector + subject + verb.",
+ "<b>obgleich / obschon</b> = [[obwohl]], but more formal, mostly in writing.",
  "<b>je … desto:</b> after [[je]] the verb goes to the end; after [[desto]] the verb comes right after: [[Je mehr du übst, desto besser sprichst du.]]"]}[lang];
  return `<h3 class="rh">${H.esc(T.p1)}</h3><div class="tables">${card("Nebensatz","var(--blue)",NS)}</div>
 <h3 class="rh">${H.esc(T.p2)}</h3><div class="tables">${card(T.p2a,"#7a4fd0",P0)}${card(T.p2b,"var(--red)",P1)}</div>
 <h3 class="rh">${H.esc(T.p3)}</h3><div class="tables">${M.map((r,k)=>`<div class="tb"><h3 style="font-size:17px">${H.esc(T.m[k])}</h3><table class="kt"><tbody>${r.map((c,j)=>c=="—"?"":`<tr><td class="deu" style="color:var(--soft);font-size:13px;white-space:nowrap">${cols[j]}</td><td class="deu"><b>${H.esc(c)}</b></td></tr>`).join("")}</tbody></table></div>`).join("")}</div>
 <h3 class="rh">${H.esc(T.p4)}</h3><div class="tables">${card("entweder … oder · sowohl … als auch · …","var(--green)",ZW)}</div>
+<h3 class="rh">${H.esc(T.px)}</h3><div class="tables">${card("nämlich · das heißt · und zwar · bzw.","#b0631a",EXP)}</div>
 <h3 class="rh">${H.esc(T.p5)}</h3><ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
 },
 levels:[
 {name:{ar:"المجموعات الثلاث",fr:"Les trois groupes",en:"The three groups"},task:{ar:"أين يذهب الفعل بعد هذه الأداة؟",fr:"Où va le verbe après ce connecteur ?",en:"Where does the verb go after this connector?"},o:["Verb am Ende","Verb direkt danach","Position 0"],word:1,q:[
-GQ("weil"),GQ("deshalb"),GQ("aber"),GQ("dass"),GQ("trotzdem"),GQ("denn"),GQ("obwohl"),GQ("darum"),GQ("und"),GQ("wenn"),GQ("aus diesem Grund"),GQ("sondern"),GQ("als"),GQ("außerdem"),GQ("oder"),GQ("ob"),GQ("deswegen"),GQ("sobald"),GQ("sonst"),GQ("damit")]},
+GQ("weil"),GQ("deshalb"),GQ("aber"),GQ("dass"),GQ("trotzdem"),GQ("denn"),GQ("obwohl"),GQ("darum"),GQ("und"),GQ("wenn"),GQ("aus diesem Grund"),GQ("sondern"),GQ("als"),GQ("außerdem"),GQ("oder"),GQ("ob"),GQ("deswegen"),GQ("sobald"),GQ("sonst"),GQ("damit"),GQ("solange"),GQ("vorher")]},
 {name:{ar:"Nebensatz: الفعل في الآخر",fr:"Nebensatz : verbe à la fin",en:"Nebensatz: verb at the end"},task:{ar:"اختر الجملة الصحيحة — الفعل المصرَّف في الآخر",fr:"Choisis la bonne phrase — le verbe conjugué à la fin",en:"Choose the correct clause — conjugated verb at the end"},word:1,q:[
 X("Ich bleibe zu Hause, ___.","weil ich krank bin","weil",["weil ich krank bin","weil ich bin krank","weil bin ich krank","weil krank ich bin"]),
 X("Ich glaube, ___.","dass er heute kommt","dass",["dass er heute kommt","dass er kommt heute","dass kommt er heute","dass heute er kommt"]),
@@ -132,6 +152,7 @@ X("Ruf mich an, ___.","falls du Hilfe brauchst","falls",["falls du Hilfe brauchs
 X("Ich weiß nicht, ___.","ob er Deutsch spricht","ob",["ob er Deutsch spricht","ob er spricht Deutsch","ob spricht er Deutsch","ob er Deutsch sprechen"]),
 X("Ich weiß nicht, ___.","warum er nicht kommt","warum",["warum er nicht kommt","warum kommt er nicht","warum er kommt nicht","warum nicht er kommt"]),
 X("Ich rufe dich an, ___.","sobald ich zu Hause bin","sobald",["sobald ich zu Hause bin","sobald ich bin zu Hause","sobald bin ich zu Hause","sobald zu Hause ich bin"]),
+X("Du kannst bei uns wohnen, ___.","solange du willst","solange",["solange du willst","solange willst du","solange du wollen","solange wollen du"]),
 X("Es regnete stark, ___.","sodass wir zu Hause blieben","sodass",["sodass wir zu Hause blieben","sodass wir blieben zu Hause","sodass blieben wir zu Hause","sodass zu Hause wir blieben"]),
 X("Er war müde, ___.","weil er schlecht geschlafen hat","weil",["weil er schlecht geschlafen hat","weil er hat schlecht geschlafen","weil er schlecht hat geschlafen","weil hat er schlecht geschlafen"],["مع Perfekt: hat في الآخر تمامًا.","Au Perfekt : hat tout à la fin.","In the Perfekt: hat at the very end."]),
 X("Ich lerne viel, ___.","weil ich die Prüfung bestehen will","weil",["weil ich die Prüfung bestehen will","weil ich will die Prüfung bestehen","weil ich die Prüfung will bestehen","weil will ich die Prüfung bestehen"],["مع الفعل الناقص: will في الآخر تمامًا.","Avec un verbe de modalité : will tout à la fin.","With a modal verb: will at the very end."]),
@@ -157,6 +178,7 @@ X("Er hat viel gelernt, ___.","daher hat er die Prüfung bestanden","daher",["da
 X("Es ist schon spät, ___.","also gehe ich nach Hause","also",["also gehe ich nach Hause","also ich gehe nach Hause","also ich nach Hause gehe","also nach Hause ich gehe"]),
 X("Die Wohnung ist groß, ___.","außerdem ist sie günstig","außerdem",["außerdem ist sie günstig","außerdem sie ist günstig","außerdem sie günstig ist","außerdem günstig sie ist"]),
 X("Zuerst frühstücke ich, ___.","dann gehe ich zur Arbeit","dann",["dann gehe ich zur Arbeit","dann ich gehe zur Arbeit","dann ich zur Arbeit gehe","dann zur Arbeit ich gehe"]),
+X("Wir gehen ins Kino, ___.","vorher essen wir noch etwas","vorher",["vorher essen wir noch etwas","vorher wir essen noch etwas","vorher wir noch etwas essen","vorher noch etwas wir essen"]),
 X("Beeil dich, ___.","sonst verpasst du den Zug","sonst",["sonst verpasst du den Zug","sonst du verpasst den Zug","sonst du den Zug verpasst","sonst den Zug du verpasst"])]},
 {name:{ar:"الموقع 0 أم 1؟",fr:"Position 0 ou 1 ?",en:"Position 0 or 1?"},task:{ar:"ADUSO لا تغيّر الترتيب، وdeshalb / trotzdem / dann… تقلبه",fr:"ADUSO ne change pas l'ordre, deshalb / trotzdem / dann… l'inversent",en:"ADUSO doesn't change the order; deshalb / trotzdem / dann… invert it"},word:1,q:[
 X("Ich bin müde, ___.","aber ich lerne noch","aber",["aber ich lerne noch","aber lerne ich noch","trotzdem ich lerne noch","aber ich noch lerne"]),
@@ -212,7 +234,17 @@ X("Ich gebe dir meine Nummer, ___ du mich anrufen kannst.","damit")]},
 ["Ich habe weder Zeit ___ Geld.","noch","weder … noch = لا … ولا.","weder … noch = ni … ni.","weder … noch = neither … nor.","",["noch","oder","und","aber"]],
 ["Sowohl meine Mutter ___ mein Vater sprechen Französisch.","als auch","sowohl … als auch = كلاهما.","sowohl … als auch = à la fois … et.","sowohl … als auch = both … and.","",["als auch","oder","noch","sondern auch"]],
 ["___ mehr ich lese, desto mehr lerne ich.","Je","je … desto = كلّما … كلّما.","je … desto = plus … plus.","je … desto = the more … the more.","",["Je","Desto","Als","Wenn"]],
+["Je älter er wird, ___ ruhiger ist er.","umso","je … umso = je … desto (كلّما … كلّما).","je … umso = je … desto (plus … plus).","je … umso = je … desto (the more … the more).","",["umso","als","dann","so"]],
 ["Er kommt ___ heute noch morgen.","weder","weder … noch = لا … ولا.","weder … noch = ni … ni.","weder … noch = neither … nor.","",["weder","entweder","sowohl","nicht"]]]},
+{name:{ar:"التوضيح: nämlich، das heißt…",fr:"Expliquer : nämlich, das heißt…",en:"Explaining: nämlich, das heißt…"},task:{ar:"أدوات التوضيح والتحديد — انتبه لمكان nämlich",fr:"Expliquer et préciser — attention à la place de nämlich",en:"Explaining and specifying — watch where nämlich goes"},word:1,q:[
+["Ich bleibe heute zu Hause. ___","Ich bin nämlich krank.","nämlich لا تأتي في أول الجملة أبدًا؛ تأتي بعد الفعل.","nämlich ne se place jamais en début de phrase ; il vient après le verbe.","nämlich never comes first; it goes after the verb.","",["Ich bin nämlich krank.","Nämlich bin ich krank.","Nämlich ich bin krank.","Ich nämlich bin krank."]],
+["Er kann nicht kommen. ___","Er muss nämlich arbeiten.","nämlich بعد الفعل: Er muss nämlich arbeiten.","nämlich après le verbe : Er muss nämlich arbeiten.","nämlich after the verb: Er muss nämlich arbeiten.","",["Er muss nämlich arbeiten.","Nämlich muss er arbeiten.","Nämlich er muss arbeiten.","Er nämlich muss arbeiten."]],
+["Er spricht sehr gut Deutsch. Er hat ___ fünf Jahre in Wien gelebt.","nämlich","nämlich = لأنّ، وتأتي بعد الفعل.","nämlich = car, et vient après le verbe.","nämlich = you see / because, and comes after the verb.","",["nämlich","deshalb","trotzdem","sonst"]],
+["Der Kurs beginnt am Montag, ___ in zwei Tagen.","das heißt","das heißt (d. h.) = يعني: نقول نفس الشيء بطريقة أخرى.","das heißt (d. h.) = c'est-à-dire : on redit la même chose autrement.","das heißt (d. h.) = that is: saying the same thing another way.","",["das heißt","trotzdem","sondern","deshalb"]],
+["Der Kurs beginnt am Montag, ___ um 9 Uhr.","und zwar","und zwar = وتحديدًا: نضيف معلومة أدق.","und zwar = et plus précisément : on ajoute un détail.","und zwar = and to be precise: adding a detail.","",["und zwar","das heißt","trotzdem","sondern"]],
+["Ich habe ein neues Hobby, ___ Fotografieren.","und zwar","und zwar = وهو تحديدًا… (ويمكن أيضًا: nämlich Fotografieren.)","und zwar = à savoir… (On peut aussi dire : nämlich Fotografieren.)","und zwar = namely… (You can also say: nämlich Fotografieren.)","",["und zwar","sondern","deshalb","trotzdem"]],
+["Das Geschäft ist sonntags geschlossen, ___, du musst am Samstag einkaufen.","das heißt","das heißt لا تغيّر الترتيب: du musst. (deshalb تحتاج: deshalb musst du.)","das heißt ne change pas l'ordre : du musst. (deshalb demanderait : deshalb musst du.)","das heißt doesn't change the order: du musst. (deshalb would need: deshalb musst du.)","",["das heißt","deshalb","sondern","und zwar"]],
+["Ich komme heute Abend ___ morgen früh, je nachdem, wann ich Zeit habe.","beziehungsweise","beziehungsweise (bzw.) = أو بالأحرى / أو.","beziehungsweise (bzw.) = ou plutôt / ou.","beziehungsweise (bzw.) = or rather / or.","",["beziehungsweise","und zwar","sondern","das heißt"]]]},
 {name:{ar:"كل الأدوات",fr:"Tous les connecteurs",en:"All connectors"},task:{ar:"اختر أداة الربط المناسبة",fr:"Choisis le bon connecteur",en:"Choose the right connector"},word:1,q:[
 X("Ich weiß, ___ du recht hast.","dass","dass",["dass","ob","denn","deshalb"]),
 X("Kannst du mir sagen, ___ der Laden heute offen ist?","ob","ob",["ob","dass","als","deshalb"]),
@@ -259,6 +291,8 @@ WR("Ich weiß nicht, wenn er kommt.","Ich weiß nicht, ob er kommt. / Ich weiß 
 WR("Ich bin müde, weil ich stehe früh auf.","Ich bin müde, weil ich früh aufstehe.","weil"),
 WR("Ich lerne Deutsch, um in Deutschland arbeiten.","Ich lerne Deutsch, um in Deutschland zu arbeiten.","um"),
 RI("Ich spreche langsam, damit du mich verstehst.","damit"),
+["Ich bleibe zu Hause. Nämlich bin ich krank.","W","nämlich لا تأتي في أول الجملة. الصحيح: Ich bin nämlich krank.","nämlich ne se place jamais en tête. Correct : Ich bin nämlich krank.","nämlich never comes first. Correct: Ich bin nämlich krank."],
+WR("Es regnet, trotzdem ich spazieren gehe.","Es regnet, trotzdem gehe ich spazieren.","trotzdem"),
 ["Je mehr ich lerne, desto besser verstehe ich.","R","je … desto: بعد je الفعل في الآخر (lerne)، وبعد desto الفعل مباشرة (verstehe) ✓","je … desto : après je, verbe à la fin (lerne) ; après desto, verbe juste après (verstehe) ✓","je … desto: after je the verb is at the end (lerne); after desto it comes right after (verstehe) ✓"]]}
 ]
 });

@@ -12,7 +12,7 @@ The interface and every explanation are available in **Arabic, French and Englis
 | 2 | Präteritum — the simple past (regular, irregular, mixed, sein/haben, modal and separable verbs) | 7 | 88 |
 | 3 | Komparativ und Superlativ — klein, kleiner, am kleinsten (umlaut, -esten, irregular forms, als / wie) | 7 | 89 |
 | 4 | Relativsatz — relative pronouns der / die / das in Nominativ, Akkusativ, Dativ; verb at the end | 8 | 88 |
-| 5 | Konnektoren — all key connectors sorted by verb position: Nebensatz (verb at the end), position 0 (ADUSO), position 1 (deshalb …); als / wenn / wann / ob / dass, um … zu / damit, two-part connectors | 12 | 145 |
+| 5 | Konnektoren — all key connectors sorted by verb position: Nebensatz (verb at the end), position 0 (ADUSO), position 1 (deshalb …); als / wenn / wann / ob / dass, um … zu / damit, two-part connectors, nämlich / das heißt / und zwar / bzw. | 13 | 160 |
 | 6 | Possessivartikel — mein, dein, sein, ihr, unser, euer, Ihr in Nominativ, Akkusativ, Dativ | 8 | 89 |
 | 7 | Worauf? Auf wen? — questions with prepositions (wo(r)- for things, preposition + wen/wem for people, darauf / auf ihn) | 7 | 81 |
 | 8 | Verben mit Präpositionen — the four preposition groups, the case rule, and about 45 verbs in two packs, for memorizing | 9 | 122 |
