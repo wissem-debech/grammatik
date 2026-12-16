@@ -146,3 +146,5 @@ table.tight td,table.tight th{padding:4px 2px}
 .themeBtn .i-sun{display:none}.themeBtn.isDark .i-sun{display:block}.themeBtn.isDark .i-moon{display:none}
 .themeBtn[hidden]{display:none}
 .themeBtn svg{flex:none;width:20px;height:20px}
+.tb .steps{margin:4px 0 0;padding-inline-start:22px;line-height:1.7}
+.tb .steps li{margin:6px 0}

@@ -16,6 +16,7 @@ The interface and every explanation are available in **Arabic, French and Englis
 | 6 | Possessivartikel — mein, dein, sein, ihr, unser, euer, Ihr in Nominativ, Akkusativ, Dativ | 8 | 89 |
 | 7 | Worauf? Auf wen? — questions with prepositions (wo(r)- for things, preposition + wen/wem for people, darauf / auf ihn) | 7 | 81 |
 | 8 | Verben mit Präpositionen — the four preposition groups, the case rule, and about 45 verbs in two packs, for memorizing | 9 | 122 |
+| 9 | Passiv — werden + Partizip II: conjugating werden, wird or werden, Partizip II, active to passive, passive in a Nebensatz, werden that isn't passive | 9 | 101 |
 
 More lessons will be added one by one, in the same format.
 
