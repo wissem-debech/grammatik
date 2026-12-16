@@ -4,9 +4,10 @@
 const T3=(ar,fr,en)=>[ar,fr,en];
 const S=(s,a,ex,hint="",opts)=>[s,a,...ex,hint,opts];
 const WK={werde:T3("ich ← werde.","ich → werde.","ich → werde."),wirst:T3("du ← wirst.","du → wirst.","du → wirst."),wird:T3("er / sie / es (مفرد) ← wird.","er / sie / es (singulier) → wird.","er / sie / es (singular) → wird."),
- werden:T3("wir / sie / Sie (جمع) ← werden.","wir / sie / Sie (pluriel) → werden.","wir / sie / Sie (plural) → werden."),werdet:T3("ihr ← werdet.","ihr → werdet.","ihr → werdet.")};
+ werden:T3("wir / sie (جمع) / Sie (صيغة الاحترام) ← werden.","wir / sie (pluriel) / Sie (politesse) → werden.","wir / sie (plural) / Sie (formal) → werden."),werdet:T3("ihr ← werdet.","ihr → werdet.","ihr → werdet.")};
 const NUM={wird:T3("الفاعل مفرد ← wird.","Le sujet est au singulier → wird.","The subject is singular → wird."),werden:T3("الفاعل جمع ← werden.","Le sujet est au pluriel → werden.","The subject is plural → werden.")};
 const IMP=T3("لا يوجد فاعل (جملة بدون فاعل) ← دائمًا wird.","Pas de sujet (passif impersonnel) → toujours wird.","No subject (impersonal passive) → always wird.");
+const DE=T3("Deutsch هو الفاعل (مفرد) ← wird. (Man spricht Deutsch ← Deutsch wird gesprochen)","Deutsch est le sujet (singulier) → wird. (Man spricht Deutsch → Deutsch wird gesprochen)","Deutsch is the subject (singular) → wird. (Man spricht Deutsch → Deutsch wird gesprochen)");
 const P2=(r,a,f,e)=>T3(`${r} — ${a}`,`${r} — ${f}`,`${r} — ${e}`);
 const UN={f:["المؤنث لا يتغيّر.","Le féminin ne change pas.","The feminine doesn't change."],n:["المحايد لا يتغيّر.","Le neutre ne change pas.","The neuter doesn't change."],p:["الجمع لا يتغيّر.","Le pluriel ne change pas.","The plural doesn't change."]};
 const NOM=(x,u)=>{const n=u?UN[u]:["","",""];return T3(`المفعول به (Akkusativ) يصبح فاعلًا (Nominativ): ${x.replace("→","←")}. ${n[0]}`.trim(),`Le COD (accusatif) devient sujet (nominatif) : ${x}. ${n[1]}`.trim(),`The object (accusative) becomes the subject (nominative): ${x}. ${n[2]}`.trim())};
@@ -22,12 +23,13 @@ en:"werden + Partizip II — how to turn an active sentence into a passive one, 
 reviewTitle:{ar:"القواعد خطوة خطوة",fr:"Les règles étape par étape",en:"The rules step by step"},
 review(lang,H){
  const X={
- ar:{f:"القاعدة",steps:"من Aktiv إلى Passiv في 4 خطوات",s:["ابحث عن المفعول به (Akkusativ): Ich esse <b>einen Apfel</b>.","اجعله فاعلًا (Nominativ): einen Apfel ← <b>der Apfel</b>.","صرّف werden حسب الفاعل الجديد: مفرد ← <b>wird</b>، جمع ← <b>werden</b>.","ضع Partizip II في آخر الجملة: Der Apfel <b>wird</b> … <b>gegessen</b>."],p2:"Partizip II",w3:"werden له 3 استعمالات",
+ ar:{f:"القاعدة",steps:"التحويل إلى Passiv في 4 خطوات",s:["ابحث عن المفعول به ([[Akkusativ]]):<br>[[Ich esse <b>einen Apfel</b>.]]","اجعله فاعلًا ([[Nominativ]]):<br>[[einen Apfel → <b>der Apfel</b>]]","صرّف [[werden]] حسب الفاعل الجديد: مفرد ← [[<b>wird</b>]]، جمع ← [[<b>werden</b>]].","ضع [[Partizip II]] في آخر الجملة:<br>[[Der Apfel <b>wird</b> … <b>gegessen</b>.]]"],p2:"Partizip II",w3:"3 استعمالات للفعل werden",
   w:[["werden + اسم / صفة","يصبح (Aktiv)","Er wird Lehrer. · Es wird kalt."],["werden + Infinitiv","المستقبل Futur (Aktiv)","Ich werde morgen kommen."],["werden + Partizip II","Passiv","Das Sofa wird gebaut."]]},
  fr:{f:"La règle",steps:"De l'actif au passif en 4 étapes",s:["Trouve le COD (accusatif) : Ich esse <b>einen Apfel</b>.","Il devient sujet (nominatif) : einen Apfel → <b>der Apfel</b>.","Conjugue werden avec le nouveau sujet : singulier → <b>wird</b>, pluriel → <b>werden</b>.","Mets le Partizip II à la fin : Der Apfel <b>wird</b> … <b>gegessen</b>."],p2:"Partizip II",w3:"werden a 3 usages",
   w:[["werden + nom / adjectif","devenir (actif)","Er wird Lehrer. · Es wird kalt."],["werden + infinitif","futur (actif)","Ich werde morgen kommen."],["werden + Partizip II","passif","Das Sofa wird gebaut."]]},
  en:{f:"The rule",steps:"From active to passive in 4 steps",s:["Find the object (accusative): Ich esse <b>einen Apfel</b>.","It becomes the subject (nominative): einen Apfel → <b>der Apfel</b>.","Conjugate werden for the new subject: singular → <b>wird</b>, plural → <b>werden</b>.","Put the Partizip II at the end: Der Apfel <b>wird</b> … <b>gegessen</b>."],p2:"Partizip II",w3:"werden has 3 uses",
   w:[["werden + noun / adjective","to become (active)","Er wird Lehrer. · Es wird kalt."],["werden + infinitive","future (active)","Ich werde morgen kommen."],["werden + Partizip II","passive","Das Sofa wird gebaut."]]}}[lang];
+ const D=lang==="ar"?' dir="rtl" style="direction:rtl;font-family:Cairo,sans-serif"':"";
  const W=[["ich","werde"],["du","wirst"],["er / sie / es","wird"],["wir","werden"],["ihr","werdet"],["sie / Sie","werden"]];
  const EX=[["Ben und Sarah bauen ein Sofa.","Ein Sofa [[wird]] {{gebaut}}."],["Sarah bohrt die Löcher.","Die Löcher [[werden]] {{gebohrt}}."],["Ich esse einen Apfel.","Der Apfel [[wird]] {{gegessen}}."],["Ich lese ein Buch.","Das Buch [[wird]] {{gelesen}}."]];
  const PP=[["ge- … -t","machen → gemacht · bauen → gebaut · bohren → gebohrt · legen → gelegt"],["ge- … -en","essen → gegessen · lesen → gelesen · schreiben → geschrieben · streichen → gestrichen"],["… -ge- …","einladen → eingeladen · zusammenschrauben → zusammengeschraubt · abholen → abgeholt"],["ohne ge-","reparieren → repariert · bezahlen → bezahlt · verkaufen → verkauft · erklären → erklärt"]];
@@ -37,7 +39,7 @@ review(lang,H){
  "<b>متى نستعمل Passiv؟</b> عندما يهمّنا <b>الفعل نفسه</b>، وليس من يقوم به: في التعليمات، والوصفات، وطريقة صنع الأشياء: [[Zuerst werden Löcher gebohrt.]]",
  "<b>الفاعل في Aktiv يختفي غالبًا.</b> وإذا أردنا ذكره نستعمل [[von + Dativ]]: [[Das Auto wird von meinem Bruder repariert.]]",
  "<b>مع man:</b> [[Man baut ein Sofa.]] ← [[Ein Sofa wird gebaut.]] (man يختفي).",
- "<b>بدون فاعل:</b> إذا لم يكن هناك مفعول به، نستعمل دائمًا [[wird]]: [[Hier wird Deutsch gesprochen.]]",
+ "<b>بدون فاعل:</b> إذا لم يكن في جملة Aktiv مفعول به (Akkusativ)، فلا يوجد فاعل في Passiv، ونستعمل دائمًا [[wird]]: [[Sonntags wird nicht gearbeitet.]]",
  "<b>Partizip II بدون ge-:</b> الأفعال المنتهية بـ [[-ieren]]، والأفعال التي تبدأ بـ [[be-, ver-, er-, ent-, zer-]]: [[repariert, bezahlt, verkauft]].",
  "<b>في Nebensatz:</b> [[werden]] يذهب إلى الآخر، بعد Partizip II: [[…, dass das Auto repariert wird.]]",
  "<b>انتبه:</b> [[Er wird Lehrer]] و[[Es wird kalt]] ليسا Passiv؛ هنا [[werden]] = يصبح.",
@@ -46,7 +48,7 @@ review(lang,H){
  "<b>Quand utiliser le passif ?</b> Quand c'est <b>l'action</b> qui compte, pas qui la fait : modes d'emploi, recettes, fabrication : [[Zuerst werden Löcher gebohrt.]]",
  "<b>Le sujet de l'actif disparaît souvent.</b> Pour le dire quand même, on utilise [[von + datif]] : [[Das Auto wird von meinem Bruder repariert.]]",
  "<b>Avec man :</b> [[Man baut ein Sofa.]] → [[Ein Sofa wird gebaut.]] (man disparaît).",
- "<b>Sans sujet :</b> s'il n'y a pas de COD, on utilise toujours [[wird]] : [[Hier wird Deutsch gesprochen.]]",
+ "<b>Sans sujet :</b> si la phrase active n'a pas de COD (accusatif), le passif n'a pas de sujet et on utilise toujours [[wird]] : [[Sonntags wird nicht gearbeitet.]]",
  "<b>Partizip II sans ge- :</b> les verbes en [[-ieren]] et ceux qui commencent par [[be-, ver-, er-, ent-, zer-]] : [[repariert, bezahlt, verkauft]].",
  "<b>Dans le Nebensatz :</b> [[werden]] va à la fin, après le Partizip II : [[…, dass das Auto repariert wird.]]",
  "<b>Attention :</b> [[Er wird Lehrer]] et [[Es wird kalt]] ne sont pas des passifs ; ici, [[werden]] = devenir.",
@@ -55,17 +57,17 @@ review(lang,H){
  "<b>When is the passive used?</b> When <b>the action</b> matters, not who does it: instructions, recipes, how things are made: [[Zuerst werden Löcher gebohrt.]]",
  "<b>The active subject usually disappears.</b> To mention it, use [[von + dative]]: [[Das Auto wird von meinem Bruder repariert.]]",
  "<b>With man:</b> [[Man baut ein Sofa.]] → [[Ein Sofa wird gebaut.]] (man disappears).",
- "<b>No subject:</b> if there's no object, always use [[wird]]: [[Hier wird Deutsch gesprochen.]]",
+ "<b>No subject:</b> if the active sentence has no accusative object, the passive has no subject, so always use [[wird]]: [[Sonntags wird nicht gearbeitet.]]",
  "<b>Partizip II without ge-:</b> verbs ending in [[-ieren]], and verbs starting with [[be-, ver-, er-, ent-, zer-]]: [[repariert, bezahlt, verkauft]].",
  "<b>In a Nebensatz:</b> [[werden]] goes to the end, after the Partizip II: [[…, dass das Auto repariert wird.]]",
  "<b>Careful:</b> [[Er wird Lehrer]] and [[Es wird kalt]] are not passive; here [[werden]] means “to become”.",
  "<b>Coming later:</b> in the past, [[Das Sofa wurde gebaut.]]; with a modal verb, [[Das Auto muss repariert werden.]]"]}[lang];
  return `<div class="tables">
 <div class="tb"><h3>werden</h3><table><tbody>${W.map(r=>`<tr><td class="g">${r[0]}</td><td><span class="e">${r[1]}</span></td></tr>`).join("")}</tbody></table></div>
-<div class="tb"><h3>${H.esc(X.f)}<small>werden + Partizip II</small></h3><ul class="exl">${EX.map(r=>`<li><small style="color:var(--soft)">Aktiv: ${H.esc(r[0])}</small><br>Passiv: ${mk(r[1])}</li>`).join("")}</ul></div>
-<div class="tb"><h3 style="font-size:17px">${H.esc(X.steps)}</h3><ol class="steps">${X.s.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+<div class="tb"><h3${D}>${H.esc(X.f)}<small>werden + Partizip II</small></h3><ul class="exl">${EX.map(r=>`<li><small style="color:var(--soft)">Aktiv: ${H.esc(r[0])}</small><br>Passiv: ${mk(r[1])}</li>`).join("")}</ul></div>
+<div class="tb"><h3${D||' style="font-size:17px"'}>${H.esc(X.steps)}</h3><ol class="steps">${X.s.map(s=>`<li>${H.de(s)}</li>`).join("")}</ol></div>
 <div class="tb"><h3>${H.esc(X.p2)}</h3><ul class="exl">${PP.map(r=>`<li><b>${H.esc(r[0])}</b><br>${H.esc(r[1])}</li>`).join("")}</ul></div>
-<div class="tb"><h3 style="font-size:17px">${H.esc(X.w3)}</h3><table class="kt"><tbody>${X.w.map(r=>`<tr><td class="deu"><b>${H.esc(r[0])}</b><br><span style="font-size:14px">${H.esc(r[2])}</span></td><td class="tr">${H.esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+<div class="tb"><h3${D||' style="font-size:17px"'}>${H.esc(X.w3)}</h3><table class="kt"><tbody>${X.w.map(r=>`<tr><td class="deu"><b>${H.esc(r[0])}</b><br><span style="font-size:14px">${H.esc(r[2])}</span></td><td class="tr">${H.esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
 </div>
 <ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
 },
@@ -89,7 +91,7 @@ S("Das Palettensofa ___ gestrichen.","wird",NUM.wird),
 S("Die Kissen ___ auf das Sofa gelegt.","werden",NUM.werden),
 S("Der Apfel ___ gegessen.","wird",NUM.wird),
 S("Die Briefe ___ geschrieben.","werden",NUM.werden),
-S("Hier ___ Deutsch gesprochen.","wird",IMP),
+S("Hier ___ Deutsch gesprochen.","wird",DE),
 S("Die Rechnung ___ bezahlt.","wird",NUM.wird),
 S("In der Küche ___ gekocht.","wird",IMP),
 S("Die Tische ___ gedeckt.","werden",NUM.werden),
@@ -129,16 +131,16 @@ S("Wir laden die Gäste ein. → ___","Die Gäste werden eingeladen.",T3("جمع
 S("Man legt die Kissen auf das Sofa. → ___","Die Kissen werden auf das Sofa gelegt.",T3("werden في المكان الثاني، وgelegt في الآخر.","werden en 2e position, gelegt à la fin.","werden in second place, gelegt at the end."),"",["Die Kissen werden auf das Sofa gelegt.","Die Kissen auf das Sofa werden gelegt.","Die Kissen wird auf das Sofa gelegt.","Die Kissen werden auf das Sofa legen."]),
 S("Die Firma verkauft die Wohnung. → ___","Die Wohnung wird verkauft.",T3("die Wohnung مفرد ← wird، وverkaufen ← verkauft.","die Wohnung est au singulier → wird, et verkaufen → verkauft.","die Wohnung is singular → wird, and verkaufen → verkauft."),"",["Die Wohnung wird verkauft.","Die Wohnung wird geverkauft.","Die Wohnung werden verkauft.","Die Wohnung verkauft wird."]),
 S("Mein Bruder wäscht das Auto. → ___","Das Auto wird von meinem Bruder gewaschen.",T3("نذكر الفاعل بـ von + Dativ: von meinem Bruder.","On garde l'agent avec von + datif : von meinem Bruder.","Keep the doer with von + dative: von meinem Bruder."),"",["Das Auto wird von meinem Bruder gewaschen.","Das Auto wird von mein Bruder gewaschen.","Das Auto wird von meinen Bruder gewaschen.","Das Auto wird von meinem Bruder waschen."]),
-S("Man spricht hier Deutsch. → ___","Hier wird Deutsch gesprochen.",T3("بدون فاعل ← wird، وsprechen ← gesprochen.","Sans sujet → wird, et sprechen → gesprochen.","No subject → wird, and sprechen → gesprochen."),"",["Hier wird Deutsch gesprochen.","Hier werden Deutsch gesprochen.","Hier wird Deutsch gesprecht.","Hier Deutsch wird gesprochen."])]},
+S("Man spricht hier Deutsch. → ___","Hier wird Deutsch gesprochen.",T3("Deutsch (مفعول به في Aktiv) يصبح الفاعل ← wird، وsprechen ← gesprochen.","Deutsch (COD à l'actif) devient sujet → wird, et sprechen → gesprochen.","Deutsch (object in the active) becomes the subject → wird, and sprechen → gesprochen."),"",["Hier wird Deutsch gesprochen.","Hier werden Deutsch gesprochen.","Hier wird Deutsch gesprecht.","Hier Deutsch wird gesprochen."])]},
 {name:{ar:"Passiv في Nebensatz",fr:"Le passif dans le Nebensatz",en:"Passive in a Nebensatz"},task:{ar:"في Nebensatz يذهب werden إلى الآخر، بعد Partizip II",fr:"Dans le Nebensatz, werden va à la fin, après le Partizip II",en:"In a Nebensatz, werden goes to the end, after the Partizip II"},word:1,q:[
 S("Ich weiß, dass das Auto heute ___.","repariert wird",T3("dass ← الفعل المصرَّف (wird) في الآخر.","dass → le verbe conjugué (wird) à la fin.","dass → the conjugated verb (wird) at the end."),"",["repariert wird","wird repariert","repariert werden","werden repariert"]),
 S("Wir warten, bis das Sofa ___.","gestrichen wird",T3("bis ← wird في الآخر.","bis → wird à la fin.","bis → wird at the end."),"",["gestrichen wird","wird gestrichen","gestrichen werden","werden gestrichen"]),
 S("Weißt du, wann die Briefe ___?","abgeholt werden",T3("die Briefe جمع ← werden، وفي الآخر.","die Briefe est au pluriel → werden, à la fin.","die Briefe is plural → werden, at the end."),"",["abgeholt werden","werden abgeholt","abgeholt wird","wird abgeholt"]),
 S("Er freut sich, weil er zur Party ___.","eingeladen wird",T3("weil ← wird في الآخر.","weil → wird à la fin.","weil → wird at the end."),"",["eingeladen wird","wird eingeladen","eingeladen werden","eingeladet wird"]),
-S("Ich glaube, dass hier Deutsch ___.","gesprochen wird",T3("بدون فاعل ← wird، في الآخر.","Sans sujet → wird, à la fin.","No subject → wird, at the end."),"",["gesprochen wird","wird gesprochen","gesprochen werden","gesprecht wird"]),
+S("Ich glaube, dass hier Deutsch ___.","gesprochen wird",T3("Deutsch مفرد ← wird، وdass ← wird في الآخر.","Deutsch est au singulier → wird ; dass → wird à la fin.","Deutsch is singular → wird; dass → wird at the end."),"",["gesprochen wird","wird gesprochen","gesprochen werden","gesprecht wird"]),
 S("Bevor die Paletten ___, werden Löcher gebohrt.","zusammengeschraubt werden",T3("bevor ← werden في الآخر.","bevor → werden à la fin.","bevor → werden at the end."),"",["zusammengeschraubt werden","werden zusammengeschraubt","zusammengeschraubt wird","zusammen werden geschraubt"]),
 S("Das ist das Haus, das gerade ___.","verkauft wird",T3("جملة موصولة ← wird في الآخر.","Relative → wird à la fin.","Relative clause → wird at the end."),"",["verkauft wird","wird verkauft","verkauft werden","geverkauft wird"]),
-S("Wenn die Farbe trocken ist, ___ die Kissen auf das Sofa gelegt.","werden",T3("«فعل، فعل»: ist, werden — والكسائد جمع.","« verbe, verbe » : ist, werden — et die Kissen est au pluriel.","“verb, verb”: ist, werden — and die Kissen is plural."),"",["werden","wird","sind","worden"])]},
+S("Wenn die Farbe trocken ist, ___ die Kissen auf das Sofa gelegt.","werden",T3("«فعل، فعل»: ist, werden — والكسائد جمع.","« verbe, verbe » : ist, werden — et die Kissen est au pluriel.","“verb, verb”: ist, werden — and die Kissen is plural."),"",["werden","wird","werdet","worden"])]},
 {name:{ar:"Aktiv أم Passiv؟",fr:"Actif ou passif ?",en:"Active or passive?"},task:{ar:"هل الجملة Passiv؟ انتبه: werden ليس دائمًا Passiv!",fr:"La phrase est-elle au passif ? Attention : werden n'est pas toujours un passif !",en:"Is the sentence passive? Careful: werden isn't always passive!"},o:["Aktiv","Passiv"],word:1,q:[
 S("Das Sofa wird gebaut.","Passiv",T3("werden + Partizip II ← Passiv.","werden + Partizip II → passif.","werden + Partizip II → passive.")),
 S("Ben baut ein Sofa.","Aktiv",T3("لا يوجد werden ← Aktiv.","Pas de werden → actif.","No werden → active.")),
@@ -148,8 +150,9 @@ S("Ich werde morgen kommen.","Aktiv",[AKT[0]+" werden + Infinitiv = المستق
 S("Die Löcher werden gebohrt.","Passiv",T3("werden + Partizip II ← Passiv.","werden + Partizip II → passif.","werden + Partizip II → passive.")),
 S("Der Apfel wird gegessen.","Passiv",T3("werden + Partizip II ← Passiv.","werden + Partizip II → passif.","werden + Partizip II → passive.")),
 S("Wir werden nächstes Jahr heiraten.","Aktiv",[AKT[0]+" werden + Infinitiv = المستقبل.",AKT[1]+" werden + infinitif = futur.",AKT[2]+" werden + infinitive = future."]),
-S("Hier wird Deutsch gesprochen.","Passiv",T3("werden + Partizip II ← Passiv (بدون فاعل).","werden + Partizip II → passif (sans sujet).","werden + Partizip II → passive (no subject).")),
-S("Sie wird bald 30.","Aktiv",[AKT[0]+" werden + عمر = يصبح.",AKT[1]+" werden + âge = avoir bientôt.",AKT[2]+" werden + age = to turn."]),
+S("Hier wird Deutsch gesprochen.","Passiv",T3("werden + Partizip II ← Passiv.","werden + Partizip II → passif.","werden + Partizip II → passive.")),
+S("In der Küche wird gekocht.","Passiv",T3("werden + Partizip II ← Passiv (بدون فاعل).","werden + Partizip II → passif (sans sujet).","werden + Partizip II → passive (no subject).")),
+S("Sie wird bald 30.","Aktiv",[AKT[0]+" werden + عمر = يصبح.",AKT[1]+" werden + âge = atteindre cet âge (avoir 30 ans).",AKT[2]+" werden + age = to turn."]),
 S("Die Gäste werden eingeladen.","Passiv",T3("werden + Partizip II ← Passiv.","werden + Partizip II → passif.","werden + Partizip II → passive.")),
 S("Die Kinder werden schnell müde.","Aktiv",[AKT[0]+" werden + صفة = يصبح.",AKT[1]+" werden + adjectif = devenir.",AKT[2]+" werden + adjective = to become."])]},
 {name:{ar:"كتابة",fr:"Écriture",en:"Writing"},task:{ar:"اكتب شكل werden أو Partizip II (التلميح تحت الجملة)",fr:"Écris la forme de werden ou le Partizip II (indice sous la phrase)",en:"Type the form of werden or the Partizip II (hint under the sentence)"},w:1,q:[
@@ -173,7 +176,8 @@ S("Den Apfel wird gegessen.","W",T3("في Passiv الفاعل Nominativ: Der Apf
 S("Das Auto wird gerepariert.","W",T3("-ieren بدون ge-: Das Auto wird repariert.","-ieren sans ge- : Das Auto wird repariert.","-ieren has no ge-: Das Auto wird repariert.")),
 S("Die Gäste werden eingeladen.","R",T3("eingeladen ✓","eingeladen ✓","eingeladen ✓")),
 S("Das Buch wird gelest.","W",T3("lesen شاذّ: Das Buch wird gelesen.","lesen est irrégulier : Das Buch wird gelesen.","lesen is irregular: Das Buch wird gelesen.")),
-S("Hier wird Deutsch gesprochen.","R",T3("بدون فاعل ← wird ✓","Sans sujet → wird ✓","No subject → wird ✓")),
+S("Hier wird Deutsch gesprochen.","R",T3("Deutsch مفرد ← wird ✓","Deutsch est au singulier → wird ✓","Deutsch is singular → wird ✓")),
+S("Sonntags werden nicht gearbeitet.","W",T3("بدون فاعل ← دائمًا wird: Sonntags wird nicht gearbeitet.","Sans sujet → toujours wird : Sonntags wird nicht gearbeitet.","No subject → always wird: Sonntags wird nicht gearbeitet.")),
 S("Das Auto wird von meinem Bruder repariert.","R",T3("von + Dativ ← von meinem Bruder ✓","von + datif → von meinem Bruder ✓","von + dative → von meinem Bruder ✓")),
 S("Das Auto wird von mein Bruder repariert.","W",T3("von + Dativ: von meinem Bruder.","von + datif : von meinem Bruder.","von + dative: von meinem Bruder.")),
 S("Ich weiß, dass das Auto repariert wird.","R",T3("dass ← wird في الآخر ✓","dass → wird à la fin ✓","dass → wird at the end ✓")),
