@@ -142,6 +142,7 @@ function show(){
  const q=l.q[order[i]],s=q[0],h=q[5];
  let html=`<p class="task">${esc(tx(l.task))}</p><div class="de">${sentence(s)}</div>`;
  if(h)html+=`<p class="hint">[ ${esc(h)} ]</p>`;
+ if(q[7])html+=`<p class="trl" id="trl"${l.trAfter&&!res?" hidden":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2m2.5 0c-1 4-3.5 7-7 9m3-5c1.2 2.2 3 3.8 5 5M13 21l4.5-10L22 21m-7.5-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(tx(q[7]))}</span></p>`;
  if(l.w)html+=`<input type="text" id="txt" placeholder="…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(x.answer)}"><p class="err" id="err"></p><button class="btn" id="chk">${esc(x.check)}</button>`;
  else html+=`<div class="opts">${optsFor(l,order[i]).map(o=>`<button class="op${l.word?" word":""}${q[6]?" verb":""}" data-o="${esc(o)}">${esc(lab(l,o))}</button>`).join("")}</div>`;
  html+=`<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none">${esc(i==order.length-1?x.seeRes:x.next)}</button>`;
@@ -156,7 +157,7 @@ function paint(focus){
  if(s.includes("___"))document.querySelector("#body .de").innerHTML=sentence(s,ok&&l.w?res.given:first(a),ok?"ok":"bad");
  if(l.w){const tb=$("txt");tb.value=res.given;tb.disabled=true;$("chk").style.display="none"}
  else document.querySelectorAll(".op").forEach(b=>{b.disabled=true;if(b.dataset.o==a)b.classList.add("ok");if(!ok&&b.dataset.o==res.given)b.classList.add("bad")});
- const fb=$("fb");fb.className="fb "+(ok?"ok":"bad");
+ const fb=$("fb");fb.className="fb "+(ok?"ok":"bad");const tl=$("trl");if(tl)tl.hidden=false;
  fb.innerHTML=(ok?`<p>${esc(x.ok)}</p>`:`<p>${esc(x.yours)} <b><bdi dir="ltr">${esc(lab(l,res.given))}</bdi></b> — ${esc(x.right)} <b><bdi dir="ltr">${esc(alts(lab(l,a)))}</bdi></b></p>`)+`<p class="why">${bi(e)}</p>`;
  const nx=$("nx");nx.style.display="block";if(focus)nx.focus({preventScroll:true});
 }
