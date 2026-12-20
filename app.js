@@ -134,6 +134,9 @@ const optCache={};
 function optsFor(l,j){const q=l.q[j];if(!q[6])return l.o;const k=les.id+"|"+lv+"|"+j;
  if(!optCache[k]){const a=q[6].slice();for(let n=a.length-1;n>0;n--){const r=Math.floor(Math.random()*(n+1));[a[n],a[r]]=[a[r],a[n]]}optCache[k]=a}return optCache[k]}
 function counter(){$("prog").textContent=(i+1)+" / "+order.length+"  ·  ✓ "+sc}
+function trOf(q){if(q[7])return tx(q[7]);const T=(window.TR||{})[les.id];if(!T)return "";
+ const k=q[0].includes("___")?q[0].replace("___",first(q[1])):q[0],v=T[k];if(!v)return "";return v.split(" | ")[{ar:0,fr:1,en:2}[lang]]||""}
+function trLate(l){return !!(l.trAfter||l.tf||((window.TRA||{})[les.id]||[]).includes(lv))}
 function show(){
  const l=les.levels[lv],x=t();$("ttl").textContent=(lv+1)+". "+tx(l.name);
  $("barI").style.width=(i/order.length*100)+"%";
@@ -142,7 +145,8 @@ function show(){
  const q=l.q[order[i]],s=q[0],h=q[5];
  let html=`<p class="task">${esc(tx(l.task))}</p><div class="de">${sentence(s)}</div>`;
  if(h)html+=`<p class="hint">[ ${esc(h)} ]</p>`;
- if(q[7])html+=`<p class="trl" id="trl"${l.trAfter&&!res?" hidden":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2m2.5 0c-1 4-3.5 7-7 9m3-5c1.2 2.2 3 3.8 5 5M13 21l4.5-10L22 21m-7.5-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(tx(q[7]))}</span></p>`;
+ const tr=trOf(q);
+ if(tr)html+=`<p class="trl" id="trl"${trLate(l)&&!res?" hidden":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2m2.5 0c-1 4-3.5 7-7 9m3-5c1.2 2.2 3 3.8 5 5M13 21l4.5-10L22 21m-7.5-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(tr)}</span></p>`;
  if(l.w)html+=`<input type="text" id="txt" placeholder="…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(x.answer)}"><p class="err" id="err"></p><button class="btn" id="chk">${esc(x.check)}</button>`;
  else html+=`<div class="opts">${optsFor(l,order[i]).map(o=>`<button class="op${l.word?" word":""}${q[6]?" verb":""}" data-o="${esc(o)}">${esc(lab(l,o))}</button>`).join("")}</div>`;
  html+=`<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none">${esc(i==order.length-1?x.seeRes:x.next)}</button>`;
