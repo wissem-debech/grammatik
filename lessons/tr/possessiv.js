@@ -51,7 +51,7 @@
 "Der Mann sucht seine Brille.":"الرجل يبحث عن نظّارته. | L'homme cherche ses lunettes. | The man is looking for his glasses.",
 "Die Frau wartet auf ihren Mann.":"المرأة تنتظر زوجها. | La femme attend son mari. | The woman is waiting for her husband.",
 "Die Eltern helfen ihren Kindern.":"الوالدان يساعدان أطفالهما. | Les parents aident leurs enfants. | The parents help their children.",
-"Peter fährt mit seinem Auto.":"بيتر يذهب بسيارته. | Peter roule avec sa voiture. | Peter is driving his car.",
+"Peter fährt mit seinem Auto.":"بيتر يذهب بسيارته. | Peter prend sa voiture. | Peter is driving his car.",
 "Die Katze spielt mit ihrem Ball.":"القطّة تلعب بكرتها. | Le chat joue avec sa balle. | The cat is playing with its ball.",
 "Mein Bruder wohnt in Berlin.":"أخي يسكن في برلين. | Mon frère habite à Berlin. | My brother lives in Berlin.",
 "Ich sehe meinen Bruder jeden Tag.":"أرى أخي كل يوم. | Je vois mon frère tous les jours. | I see my brother every day.",

@@ -53,7 +53,7 @@
 "Der Arzt, dem ich vertraue, ist sehr gut.":"الطبيب الذي أثق به جيّد جدًّا. | Le médecin en qui j'ai confiance est très bon. | The doctor I trust is very good.",
 "Das Kind, das weint, hat Hunger.":"الطفل الذي يبكي جائع. | L'enfant qui pleure a faim. | The child who is crying is hungry.",
 "Die Kinder, die ich Deutsch unterrichte, lernen schnell.":"الأطفال الذين أدرّسهم الألمانية يتعلّمون بسرعة. | Les enfants à qui j'enseigne l'allemand apprennent vite. | The children I teach German learn quickly.",
-"Die Freundin, der ich ein Geschenk kaufe, hat Geburtstag.":"الصديقة التي أشتري لها هدية عيد ميلادها اليوم. | L'amie à qui j'achète un cadeau fête son anniversaire. | The friend I'm buying a present for has her birthday.",
+"Die Freundin, der ich ein Geschenk kaufe, hat Geburtstag.":"الصديقة التي أشتري لها هدية تحتفل بعيد ميلادها. | L'amie à qui j'achète un cadeau fête son anniversaire. | The friend I'm buying a present for has her birthday.",
 "Das ist der Mann, der dort steht.":"هذا هو الرجل الذي يقف هناك. | C'est l'homme qui est là-bas. | That's the man who is standing over there.",
 "Ich lese das Buch, das du mir geschenkt hast.":"أقرأ الكتاب الذي أهديتني إيّاه. | Je lis le livre que tu m'as offert. | I'm reading the book you gave me.",
 "Der Kurs, den ich jetzt besuche, ist sehr gut.":"الدورة التي أتابعها الآن جيّدة جدًّا. | Le cours que je suis maintenant est très bien. | The course I'm doing now is very good.",

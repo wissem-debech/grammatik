@@ -200,7 +200,7 @@ const G={
 "Du wirst am Telefon verlangt.":["أنتَ مطلوب على الهاتف.","On te demande au téléphone.","You're wanted on the phone."],
 "Das Sofa wird gebaut.":["تُصنَع الأريكة.","On construit le canapé.","The sofa is being built."],
 "Die Löcher werden gebohrt.":["تُحفَر الثقوب.","On perce les trous.","The holes are being drilled."],
-"Die Paletten werden mit Schrauben zusammengeschraubt.":["تُثبَّت المنصّات الخشبية ببعضها بالبراغي.","Les palettes sont assemblées avec des vis.","The pallets are screwed together with screws."],
+"Die Paletten werden mit Schrauben zusammengeschraubt.":["تُثبَّت المنصّات الخشبية ببعضها بالبراغي.","Les palettes sont assemblées avec des vis.","The pallets are joined together with screws."],
 "Das Palettensofa wird gestrichen.":["تُطلى الأريكة المصنوعة من المنصّات الخشبية.","On peint le canapé en palettes.","The pallet sofa is being painted."],
 "Die Kissen werden auf das Sofa gelegt.":["توضَع الوسائد على الأريكة.","On pose les coussins sur le canapé.","The cushions are put on the sofa."],
 "Der Apfel wird gegessen.":["تُؤكَل التفاحة.","La pomme est mangée.","The apple is being eaten."],
