@@ -48,20 +48,22 @@ ihr:T3("ihr ← النهاية -t.","ihr → terminaison -t.","ihr → ending -t
 an:T3("anbieten فعل منفصل: er bietet … an (البادئة an في الآخر).","anbieten est séparable : er bietet … an (an à la fin).","anbieten is separable: er bietet … an (an at the end)."),
 zur:T3("zurückgeben فعل منفصل، و geben يتغيّر: du gibst … zurück.","zurückgeben est séparable, et geben change : du gibst … zurück.","zurückgeben is separable, and geben changes: du gibst … zurück.")};
 
-/* Dativ explanations */
+/* Dativ explanations (x like "meine Freundin → meiner Freundin"; Arabic gets ←) */
+const AR=x=>x.replace(/→/g,"←");
 const DT={
-f:(x)=>T3(`Wem؟ ← Dativ. المؤنث: die ← der، eine ← einer، meine ← meiner: ${x}.`,`Wem ? → datif. Féminin : die → der, eine → einer, meine → meiner : ${x}.`,`Wem? → dative. Feminine: die → der, eine → einer, meine → meiner: ${x}.`),
-m:(x)=>T3(`Wem؟ ← Dativ. المذكّر: der ← dem، ein ← einem، mein ← meinem: ${x}.`,`Wem ? → datif. Masculin : der → dem, ein → einem, mein → meinem : ${x}.`,`Wem? → dative. Masculine: der → dem, ein → einem, mein → meinem: ${x}.`),
-n:(x)=>T3(`Wem؟ ← Dativ. المحايد: das ← dem، ein ← einem: ${x}.`,`Wem ? → datif. Neutre : das → dem, ein → einem : ${x}.`,`Wem? → dative. Neuter: das → dem, ein → einem: ${x}.`),
-p:(x)=>T3(`Wem؟ ← Dativ. الجمع: die ← den، والاسم يأخذ -n: ${x}.`,`Wem ? → datif. Pluriel : die → den, et le nom prend -n : ${x}.`,`Wem? → dative. Plural: die → den, and the noun takes -n: ${x}.`)};
+f:(x)=>T3(`Wem? ← Dativ. المؤنث: die ← der، eine ← einer، meine ← meiner: ${AR(x)}.`,`Wem ? → datif. Féminin : die → der, eine → einer, meine → meiner : ${x}.`,`Wem? → dative. Feminine: die → der, eine → einer, meine → meiner: ${x}.`),
+m:(x)=>T3(`Wem? ← Dativ. المذكّر: der ← dem، ein ← einem، mein ← meinem: ${AR(x)}.`,`Wem ? → datif. Masculin : der → dem, ein → einem, mein → meinem : ${x}.`,`Wem? → dative. Masculine: der → dem, ein → einem, mein → meinem: ${x}.`),
+n:(x)=>T3(`Wem? ← Dativ. المحايد: das ← dem، ein ← einem، mein ← meinem: ${AR(x)}.`,`Wem ? → datif. Neutre : das → dem, ein → einem, mein → meinem : ${x}.`,`Wem? → dative. Neuter: das → dem, ein → einem, mein → meinem: ${x}.`),
+p:(x)=>T3(`Wem? ← Dativ. الجمع: die ← den، والاسم يأخذ -n (إلّا إذا كان ينتهي بـ -n أو -s): ${AR(x)}.`,`Wem ? → datif. Pluriel : die → den, et le nom prend -n (sauf s'il finit déjà par -n ou -s) : ${x}.`,`Wem? → dative. Plural: die → den, and the noun takes -n (unless it already ends in -n or -s): ${x}.`)};
 /* Akkusativ explanations */
 const AK={
-m:(x)=>T3(`Was؟ ← Akkusativ. المذكّر فقط يتغيّر: der ← den، ein ← einen: ${x}.`,`Was ? → accusatif. Seul le masculin change : der → den, ein → einen : ${x}.`,`Was? → accusative. Only the masculine changes: der → den, ein → einen: ${x}.`),
-o:(x)=>T3(`Was؟ ← Akkusativ. المؤنث والمحايد لا يتغيّران: ${x}.`,`Was ? → accusatif. Le féminin et le neutre ne changent pas : ${x}.`,`Was? → accusative. Feminine and neuter don't change: ${x}.`)};
+m:(x)=>T3(`Was? ← Akkusativ. المذكّر فقط يتغيّر: der ← den، ein ← einen: ${AR(x)}.`,`Was ? → accusatif. Seul le masculin change : der → den, ein → einen : ${x}.`,`Was? → accusative. Only the masculine changes: der → den, ein → einen: ${x}.`),
+o:(x)=>T3(`Was? ← Akkusativ. المؤنث والمحايد والجمع لا تتغيّر: ${AR(x)}.`,`Was ? → accusatif. Le féminin, le neutre et le pluriel ne changent pas : ${x}.`,`Was? → accusative. Feminine, neuter and plural don't change: ${x}.`)};
 /* pronoun explanations */
 const PN={
 ihr:(x)=>T3(`${x} (مؤنث مفرد) ← ihr.`,`${x} (féminin singulier) → ihr.`,`${x} (feminine singular) → ihr.`),
-ihm:(x)=>T3(`${x} (مذكّر أو محايد مفرد) ← ihm.`,`${x} (masculin ou neutre singulier) → ihm.`,`${x} (masculine or neuter singular) → ihm.`),
+ihm:(x)=>T3(`${x} (مذكّر مفرد) ← ihm.`,`${x} (masculin singulier) → ihm.`,`${x} (masculine singular) → ihm.`),
+ihmN:(x)=>T3(`${x} (محايد مفرد) ← ihm.`,`${x} (neutre singulier) → ihm.`,`${x} (neuter singular) → ihm.`),
 ihnen:(x)=>T3(`${x} (جمع) ← ihnen.`,`${x} (pluriel) → ihnen.`,`${x} (plural) → ihnen.`),
 uns:(x)=>T3(`${x} = wir ← uns.`,`${x} = wir → uns.`,`${x} = wir → uns.`)};
 
@@ -96,19 +98,19 @@ review(lang,H){
  const tips={
  ar:["<b>الفكرة:</b> <b>شخص</b> يأخذ الشيء ← [[Dativ (Wem?)]]<br><b>شيء</b> ← [[Akkusativ (Was?)]]<br>[[Ich schenke meiner Freundin ein Buch.]]",
  "<b>[[Partizip II]]:</b> كل هذه الأفعال تأخذ [[haben]] في الماضي:<br>[[Ich habe meiner Freundin ein Buch geschenkt.]]",
- "<b>[[Dativ]] الجمع</b> يأخذ [[-n]] في آخر الاسم:<br>[[die Kinder → den Kindern]]<br>[[Wir kaufen den Kindern Eis.]]",
+ "<b>[[Dativ]] الجمع</b> يأخذ [[-n]] في آخر الاسم، إلّا إذا كان ينتهي بـ [[-n]] أو [[-s]]:<br>[[die Kinder → den Kindern]]<br>[[Wir kaufen den Kindern Eis.]]",
  "<b>من كتابك:</b> هذه الأفعال دائمًا مع [[Dativ + Akkusativ]]:<br>[[schenken, kaufen, bringen, geben, zeigen, wünschen, leihen]]",
  "<b>تصحيح جملة دفترك:</b><br>✗ [[Ich schenke meinen Freund einen Blumen.]]<br>✓ [[Ich schenke meinem Freund Blumen.]]<br>[[Freund]] هنا [[Dativ]] ← [[meinem]]، و[[Blumen]] جمع ← بدون [[einen]]. أو: [[eine Blume]].",
  "<b>اسم ← ضمير:</b><br>[[meiner Freundin → ihr]]<br>[[meinem Freund → ihm]]<br>[[dem Kind → ihm]]<br>[[den Kindern → ihnen]]"],
  fr:["<b>L'idée :</b> avec ces verbes, il y a une <b>personne</b> qui reçoit → [[datif]] (Wem?), et une <b>chose</b> → [[accusatif]] (Was?) : [[Ich schenke meiner Freundin ein Buch.]]",
  "<b>Partizip II :</b> tous ces verbes forment le passé composé (Perfekt) avec [[haben]] : [[Ich habe meiner Freundin ein Buch geschenkt.]]",
- "<b>Le datif pluriel</b> ajoute [[-n]] au nom : [[die Kinder]] → [[den Kindern]] : [[Wir kaufen den Kindern Eis.]]",
+ "<b>Le datif pluriel</b> ajoute [[-n]] au nom, sauf s'il finit déjà par [[-n]] ou [[-s]] : [[die Kinder]] → [[den Kindern]] : [[Wir kaufen den Kindern Eis.]]",
  "<b>D'après ton livre :</b> schenken, kaufen, bringen, geben, zeigen, wünschen, leihen → toujours [[datif + accusatif]].",
  "<b>Correction de la phrase de ton cahier :</b> [[Ich schenke meinen Freund einen Blumen.]] ✗ → [[Ich schenke meinem Freund Blumen.]] ✓ — [[Freund]] est au datif → [[meinem]], et [[Blumen]] est un pluriel → pas de [[einen]] (ou : [[eine Blume]]).",
  "<b>Nom → pronom :</b> meiner Freundin → [[ihr]] · meinem Freund → [[ihm]] · dem Kind → [[ihm]] · den Kindern → [[ihnen]]."],
  en:["<b>The idea:</b> with these verbs there is a <b>person</b> who receives → [[dative]] (Wem?), and a <b>thing</b> → [[accusative]] (Was?): [[Ich schenke meiner Freundin ein Buch.]]",
  "<b>Partizip II:</b> all these verbs form the past (Perfekt) with [[haben]]: [[Ich habe meiner Freundin ein Buch geschenkt.]]",
- "<b>The dative plural</b> adds [[-n]] to the noun: [[die Kinder]] → [[den Kindern]]: [[Wir kaufen den Kindern Eis.]]",
+ "<b>The dative plural</b> adds [[-n]] to the noun, unless it already ends in [[-n]] or [[-s]]: [[die Kinder]] → [[den Kindern]]: [[Wir kaufen den Kindern Eis.]]",
  "<b>From your book:</b> schenken, kaufen, bringen, geben, zeigen, wünschen, leihen → always [[dative + accusative]].",
  "<b>Correcting your notebook sentence:</b> [[Ich schenke meinen Freund einen Blumen.]] ✗ → [[Ich schenke meinem Freund Blumen.]] ✓ — [[Freund]] is dative here → [[meinem]], and [[Blumen]] is plural → no [[einen]] (or: [[eine Blume]]).",
  "<b>Noun → pronoun:</b> meiner Freundin → [[ihr]] · meinem Freund → [[ihm]] · dem Kind → [[ihm]] · den Kindern → [[ihnen]]."]}[lang];
@@ -174,36 +176,36 @@ S("Sie hat ihrem Bruder einen Brief ___.","geschrieben",PT.irr("schreiben","gesc
 S("Er hat uns einen Kuchen ___.","mitgebracht",PT.sep("mitbringen","mitgebracht","mit"),"mitbringen",["mitgebracht","gemitbracht","mitgebringt","mitbringt"]),
 S("Ich habe ihm meine Telefonnummer ___.","gegeben",PT.irr("geben","gegeben"),"geben",["gegeben","gegebt","gegibt","gibt"])]},
 {name:{ar:"لمن؟ ← Dativ",fr:"Wem ? → datif",en:"Wem? → dative"},task:{ar:"الشخص الذي يأخذ ← Dativ. اختر الشكل الصحيح (الكلمة في التلميح)",fr:"La personne qui reçoit → datif. Choisis la bonne forme (le mot est dans l'indice)",en:"The person who receives → dative. Choose the correct form (the word is in the hint)"},word:1,q:[
-S("Ich schenke ___ Freundin ein Buch.","meiner",DT.f("meine Freundin ← meiner Freundin"),"meine Freundin",["meiner","meine","meinem","meinen"]),
-S("Markus schenkt ___ Freundin Karten.","seiner",DT.f("seine Freundin ← seiner Freundin"),"seine Freundin",["seiner","seine","seinem","seinen"]),
-S("Mascha schenkt ___ besten Freund ein Fotobuch.","ihrem",DT.m("ihr bester Freund ← ihrem besten Freund"),"ihr bester Freund",["ihrem","ihren","ihrer","ihr"]),
-S("Ich schenke ___ Freund Blumen.","meinem",DT.m("mein Freund ← meinem Freund"),"mein Freund",["meinem","meinen","meiner","mein"]),
-S("Wir kaufen ___ Kindern Eis.","den",DT.p("die Kinder ← den Kindern"),"die Kinder",["den","die","dem","der"]),
-S("Er zeigt ___ Frau den Weg.","der",DT.f("die Frau ← der Frau"),"die Frau",["der","die","dem","den"]),
-S("Sie bringt ___ Kind die Milch.","dem",DT.n("das Kind ← dem Kind"),"das Kind",["dem","das","den","der"]),
-S("Ich leihe ___ Bruder mein Auto.","meinem",DT.m("mein Bruder ← meinem Bruder"),"mein Bruder",["meinem","meinen","meiner","mein"]),
-S("Der Kellner bringt ___ Gast die Rechnung.","dem",DT.m("der Gast ← dem Gast"),"der Gast",["dem","den","der","das"]),
-S("Wir wünschen ___ Lehrerin schöne Ferien.","unserer",DT.f("unsere Lehrerin ← unserer Lehrerin"),"unsere Lehrerin",["unserer","unsere","unserem","unseren"]),
-S("Erklärst du ___ Schwester die Aufgabe?","deiner",DT.f("deine Schwester ← deiner Schwester"),"deine Schwester",["deiner","deine","deinem","deinen"]),
-S("Ich schicke ___ Eltern ein Foto.","meinen",DT.p("meine Eltern ← meinen Eltern"),"meine Eltern",["meinen","meine","meinem","meiner"]),
-S("Sie erzählt ___ Kind eine Geschichte.","ihrem",DT.n("ihr Kind ← ihrem Kind"),"ihr Kind",["ihrem","ihren","ihrer","ihr"])]},
+S("Ich schenke ___ Freundin ein Buch.","meiner",DT.f("meine Freundin → meiner Freundin"),"meine Freundin",["meiner","meine","meinem","meinen"]),
+S("Markus schenkt ___ Freundin Karten.","seiner",DT.f("seine Freundin → seiner Freundin"),"seine Freundin",["seiner","seine","seinem","seinen"]),
+S("Mascha schenkt ___ besten Freund ein Fotobuch.","ihrem",DT.m("ihr bester Freund → ihrem besten Freund"),"ihr bester Freund",["ihrem","ihren","ihrer","ihr"]),
+S("Ich schenke ___ Freund Blumen.","meinem",DT.m("mein Freund → meinem Freund"),"mein Freund",["meinem","meinen","meiner","mein"]),
+S("Wir kaufen ___ Kindern Eis.","den",DT.p("die Kinder → den Kindern"),"die Kinder",["den","die","dem","der"]),
+S("Er zeigt ___ Frau den Weg.","der",DT.f("die Frau → der Frau"),"die Frau",["der","die","dem","den"]),
+S("Sie bringt ___ Kind die Milch.","dem",DT.n("das Kind → dem Kind"),"das Kind",["dem","das","den","der"]),
+S("Ich leihe ___ Bruder mein Auto.","meinem",DT.m("mein Bruder → meinem Bruder"),"mein Bruder",["meinem","meinen","meiner","mein"]),
+S("Der Kellner bringt ___ Gast die Rechnung.","dem",DT.m("der Gast → dem Gast"),"der Gast",["dem","den","der","das"]),
+S("Wir wünschen ___ Lehrerin schöne Ferien.","unserer",DT.f("unsere Lehrerin → unserer Lehrerin"),"unsere Lehrerin",["unserer","unsere","unserem","unseren"]),
+S("Erklärst du ___ Schwester die Aufgabe?","deiner",DT.f("deine Schwester → deiner Schwester"),"deine Schwester",["deiner","deine","deinem","deinen"]),
+S("Ich schicke ___ Eltern ein Foto.","meinen",DT.p("meine Eltern → meinen Eltern"),"meine Eltern",["meinen","meine","meinem","meiner"]),
+S("Sie erzählt ___ Kind eine Geschichte.","ihrem",DT.n("ihr Kind → ihrem Kind"),"ihr Kind",["ihrem","ihren","ihrer","ihr"])]},
 {name:{ar:"ماذا؟ ← Akkusativ",fr:"Was ? → accusatif",en:"Was? → accusative"},task:{ar:"الشيء ← Akkusativ. اختر الشكل الصحيح (الكلمة في التلميح)",fr:"La chose → accusatif. Choisis la bonne forme (le mot est dans l'indice)",en:"The thing → accusative. Choose the correct form (the word is in the hint)"},word:1,q:[
-S("Ich schenke meiner Freundin ___ Buch.","ein",AK.o("ein Buch ← ein Buch"),"ein Buch",["ein","einen","einem","eine"]),
-S("Ich backe meinem Freund ___ Kuchen.","einen",AK.m("ein Kuchen ← einen Kuchen"),"ein Kuchen",["einen","ein","einem","einer"]),
-S("Er kauft seiner Frau ___ Ring.","einen",AK.m("ein Ring ← einen Ring"),"ein Ring",["einen","ein","einem","eine"]),
-S("Sie zeigt mir ___ Foto.","ihr",AK.o("ihr Foto ← ihr Foto"),"ihr Foto",["ihr","ihren","ihrem","ihre"]),
-S("Kannst du mir ___ Stift leihen?","deinen",AK.m("dein Stift ← deinen Stift"),"dein Stift",["deinen","dein","deinem","deine"]),
-S("Der Arzt empfiehlt ihm ___ Pause.","eine",AK.o("eine Pause ← eine Pause"),"eine Pause",["eine","einen","einer","ein"]),
-S("Ich schicke dir ___ Link.","den",AK.m("der Link ← den Link"),"der Link",["den","der","dem","das"]),
-S("Er gibt mir ___ Schlüssel zurück.","meinen",AK.m("mein Schlüssel ← meinen Schlüssel"),"mein Schlüssel",["meinen","mein","meinem","meiner"]),
-S("Wir wünschen euch ___ schönen Tag.","einen",AK.m("ein schöner Tag ← einen schönen Tag"),"ein schöner Tag",["einen","ein","einem","eine"]),
-S("Sie bietet uns ___ Kaffee an.","einen",AK.m("ein Kaffee ← einen Kaffee"),"ein Kaffee",["einen","ein","einem","eine"]),
-S("Ich erkläre dir ___ Aufgabe.","die",AK.o("die Aufgabe ← die Aufgabe"),"die Aufgabe",["die","der","den","dem"])]},
+S("Ich schenke meiner Freundin ___ Buch.","ein",AK.o("ein Buch → ein Buch"),"ein Buch",["ein","einen","einem","eine"]),
+S("Ich backe meinem Freund ___ Kuchen.","einen",AK.m("ein Kuchen → einen Kuchen"),"ein Kuchen",["einen","ein","einem","einer"]),
+S("Er kauft seiner Frau ___ Ring.","einen",AK.m("ein Ring → einen Ring"),"ein Ring",["einen","ein","einem","eine"]),
+S("Sie zeigt mir ___ Foto.","ihr",AK.o("ihr Foto → ihr Foto"),"ihr Foto",["ihr","ihren","ihrem","ihre"]),
+S("Kannst du mir ___ Stift leihen?","deinen",AK.m("dein Stift → deinen Stift"),"dein Stift",["deinen","dein","deinem","deine"]),
+S("Der Arzt empfiehlt ihm ___ Pause.","eine",AK.o("eine Pause → eine Pause"),"eine Pause",["eine","einen","einer","ein"]),
+S("Ich schicke dir ___ Link.","den",AK.m("der Link → den Link"),"der Link",["den","der","dem","das"]),
+S("Er gibt mir ___ Schlüssel zurück.","meinen",AK.m("mein Schlüssel → meinen Schlüssel"),"mein Schlüssel",["meinen","mein","meinem","meiner"]),
+S("Wir wünschen euch ___ schönen Tag.","einen",AK.m("ein schöner Tag → einen schönen Tag"),"ein schöner Tag",["einen","ein","einem","eine"]),
+S("Sie bietet uns ___ Kaffee an.","einen",AK.m("ein Kaffee → einen Kaffee"),"ein Kaffee",["einen","ein","einem","eine"]),
+S("Ich erkläre dir ___ Aufgabe.","die",AK.o("die Aufgabe → die Aufgabe"),"die Aufgabe",["die","der","den","dem"])]},
 {name:{ar:"اسم ← ضمير",fr:"Nom → pronom",en:"Noun → pronoun"},task:{ar:"ضع ضمير Dativ مكان الشخص",fr:"Remplace la personne par un pronom au datif",en:"Replace the person with a dative pronoun"},word:1,trAfter:1,q:[
 S("Ich schenke meiner Freundin ein Buch. → Ich schenke ___ ein Buch.","ihr",PN.ihr("meiner Freundin"),"",["ihr","ihm","sie","ihnen"]),
 S("Ich schenke meinem Freund Blumen. → Ich schenke ___ Blumen.","ihm",PN.ihm("meinem Freund"),"",["ihm","ihn","ihr","ihnen"]),
 S("Wir kaufen den Kindern Eis. → Wir kaufen ___ Eis.","ihnen",PN.ihnen("den Kindern"),"",["ihnen","ihm","sie","ihr"]),
-S("Sie bringt dem Kind die Milch. → Sie bringt ___ die Milch.","ihm",PN.ihm("dem Kind"),"",["ihm","es","ihr","ihnen"]),
+S("Sie bringt dem Kind die Milch. → Sie bringt ___ die Milch.","ihm",PN.ihmN("dem Kind"),"",["ihm","es","ihr","ihnen"]),
 S("Er zeigt Anna und mir die Stadt. → Er zeigt ___ die Stadt.","uns",PN.uns("Anna und mir"),"",["uns","wir","euch","ihnen"]),
 S("Ich gebe Frau Klein den Schlüssel. → Ich gebe ___ den Schlüssel.","ihr",PN.ihr("Frau Klein"),"",["ihr","Ihnen","sie","ihm"]),
 S("Ich bringe Herrn Weber den Kaffee. → Ich bringe ___ den Kaffee.","ihm",PN.ihm("Herrn Weber"),"",["ihm","ihn","Ihnen","ihr"]),
@@ -229,8 +231,8 @@ S("Hast du ihm das Geld ___?","zurückgegeben",PT.sep("zurückgeben","zurückgeg
 S("Wir haben euch eine Karte ___.","geschickt",PT.reg("schicken","geschickt"),"schicken → Partizip II"),
 S("Sie hat ihrer Mutter Blumen ___.","gebracht",PT.irr("bringen","gebracht"),"bringen → Partizip II"),
 S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.nog("empfehlen","empfohlen","emp"),"empfehlen → Partizip II"),
-S("Ich schenke ___ Vater eine Uhr.","meinem",DT.m("mein Vater ← meinem Vater"),"mein Vater → Dativ"),
-S("Er gibt ___ Kindern Schokolade.","den",DT.p("die Kinder ← den Kindern"),"die Kinder → Dativ"),
+S("Ich schenke ___ Vater eine Uhr.","meinem",DT.m("mein Vater → meinem Vater"),"mein Vater → Dativ"),
+S("Er gibt ___ Kindern Schokolade.","den",DT.p("die Kinder → den Kindern"),"die Kinder → Dativ"),
 S("Gib ___ bitte das Buch!","mir",T3("ich ← mir (Dativ).","ich → mir (datif).","ich → mir (dative)."),"ich → Dativ"),
 S("Wir wünschen ___ frohe Weihnachten.","euch",T3("ihr (أنتم) ← euch (Dativ).","ihr (vous) → euch (datif).","ihr (you, plural) → euch (dative)."),"ihr → Dativ"),
 S("Was hast du deinem Bruder zum Geburtstag ___?","geschenkt",PT.reg("schenken","geschenkt"),"schenken → Partizip II")]},
