@@ -71,7 +71,7 @@ uns:(x)=>T3(`${x} = wir ← uns.`,`${x} = wir → uns.`,`${x} = wir → uns.`)};
 id:"dativakk",
 de:"Verben mit Dativ und Akkusativ",
 title:{ar:"أفعال تحتاج Dativ و Akkusativ معًا",fr:"Les verbes avec datif et accusatif",en:"Verbs with dative and accusative"},
-sub:{ar:"schenken، geben، zeigen… — من نعطيه (Dativ) وماذا نعطيه (Akkusativ): حفظ الأفعال، تصريفها، Partizip II، وترتيب الجملة. من الأسهل إلى الأصعب، مع تصحيح وشرح فوري.",
+sub:{ar:"schenken، geben، zeigen… — لِمَن (Dativ) وماذا (Akkusativ): حفظ الأفعال، تصريفها، Partizip II، وترتيب الجملة. من الأسهل إلى الأصعب، مع تصحيح وشرح فوري.",
 fr:"schenken, geben, zeigen… — à qui (datif) et quoi (accusatif) : apprendre les verbes, leur conjugaison, le Partizip II et l'ordre des mots. Du plus facile au plus difficile, avec correction et explication immédiates.",
 en:"schenken, geben, zeigen… — to whom (dative) and what (accusative): learn the verbs, their conjugation, the Partizip II and the word order. From easiest to hardest, with instant corrections and explanations."},
 reviewTitle:{ar:"القواعد خطوة خطوة",fr:"Les règles étape par étape",en:"The rules step by step"},
@@ -79,13 +79,13 @@ review(lang,H){
  const D=lang==="ar"?' dir="rtl" style="direction:rtl;font-family:Cairo,sans-serif"':"";
  const mk=s=>H.esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="art">$1</span>').replace(/\{\{(.+?)\}\}/g,'<span class="e">$1</span>');
  const X={
- ar:{f:"القاعدة",who:"من يعطي؟",whom:"لمن؟ ← Dativ (شخص)",what:"ماذا؟ ← Akkusativ (شيء)",verbs:"17 فعلًا في 3 عائلات",fam:["١. عائلة «أعطى»: الشيء ينتقل إلى شخص","٢. عائلة «أحضر»: الشيء يصل إلى شخص","٣. عائلة «قال»: كلام أو معلومة لشخص"],
+ ar:{f:"القاعدة",who:"من يقوم بالفعل؟ (الفاعل)",whom:"لمن؟ ← Dativ (شخص)",what:"ماذا؟ ← Akkusativ (شيء)",verbs:"17 فعلًا في 3 عائلات",fam:["١. عائلة «أعطى»: الشيء ينتقل إلى شخص","٢. عائلة «أحضر»: الشيء يصل إلى شخص","٣. عائلة «قال»: كلام أو معلومة لشخص"],
   dat:"Dativ — لمن؟",pro:"الضمائر",order:"ترتيب الجملة",
   o:["اسم + اسم ← عادةً Dativ ثم Akkusativ:<br>[[Ich schenke <b>meiner Freundin</b> ein Buch.]]","ضمير + اسم ← الضمير أوّلًا:<br>[[Ich schenke <b>ihr</b> ein Buch.]]<br>[[Ich schenke <b>es</b> meiner Freundin.]]","ضمير + ضمير ← Akkusativ ثم Dativ:<br>[[Ich schenke <b>es ihr</b>.]]"],pres:"التصريف في المضارع — أفعال تتغيّر"},
- fr:{f:"La règle",who:"Qui donne ?",whom:"À qui ? → datif (personne)",what:"Quoi ? → accusatif (chose)",verbs:"17 verbes en 3 familles",fam:["1. Famille « donner » : la chose passe à quelqu'un","2. Famille « apporter » : la chose arrive chez quelqu'un","3. Famille « dire » : des paroles, une information pour quelqu'un"],
+ fr:{f:"La règle",who:"Qui fait l'action ? (le sujet)",whom:"À qui ? → datif (personne)",what:"Quoi ? → accusatif (chose)",verbs:"17 verbes en 3 familles",fam:["1. Famille « donner » : la chose passe à quelqu'un","2. Famille « apporter » : la chose arrive chez quelqu'un","3. Famille « dire » : des paroles, une information pour quelqu'un"],
   dat:"Datif — à qui ?",pro:"Les pronoms",order:"L'ordre des mots",
   o:["Nom + nom → en général, datif puis accusatif :<br>Ich schenke <b>meiner Freundin</b> ein Buch.","Pronom + nom → le pronom d'abord :<br>Ich schenke <b>ihr</b> ein Buch.<br>Ich schenke <b>es</b> meiner Freundin.","Pronom + pronom → accusatif, puis datif :<br>Ich schenke <b>es ihr</b>."],pres:"Le présent — les verbes qui changent"},
- en:{f:"The rule",who:"Who gives?",whom:"To whom? → dative (person)",what:"What? → accusative (thing)",verbs:"17 verbs in 3 families",fam:["1. The “give” family: the thing passes to someone","2. The “bring” family: the thing reaches someone","3. The “say” family: words or information for someone"],
+ en:{f:"The rule",who:"Who does it? (the subject)",whom:"To whom? → dative (person)",what:"What? → accusative (thing)",verbs:"17 verbs in 3 families",fam:["1. The “give” family: the thing passes to someone","2. The “bring” family: the thing reaches someone","3. The “say” family: words or information for someone"],
   dat:"Dative — to whom?",pro:"Pronouns",order:"Word order",
   o:["Noun + noun → normally dative, then accusative:<br>Ich schenke <b>meiner Freundin</b> ein Buch.","Pronoun + noun → the pronoun first:<br>Ich schenke <b>ihr</b> ein Buch.<br>Ich schenke <b>es</b> meiner Freundin.","Pronoun + pronoun → accusative, then dative:<br>Ich schenke <b>es ihr</b>."],pres:"Present tense — verbs that change"}}[lang];
  const li=lang==="ar"?2:lang==="fr"?1:0;
@@ -99,19 +99,19 @@ review(lang,H){
  ar:["<b>الفكرة:</b> <b>شخص</b> يأخذ الشيء ← [[Dativ (Wem?)]]<br><b>شيء</b> ← [[Akkusativ (Was?)]]<br>[[Ich schenke meiner Freundin ein Buch.]]",
  "<b>[[Partizip II]]:</b> كل هذه الأفعال تأخذ [[haben]] في الماضي:<br>[[Ich habe meiner Freundin ein Buch geschenkt.]]",
  "<b>[[Dativ]] الجمع</b> يأخذ [[-n]] في آخر الاسم، إلّا إذا كان ينتهي بـ [[-n]] أو [[-s]]:<br>[[die Kinder → den Kindern]]<br>[[Wir kaufen den Kindern Eis.]]",
- "<b>من كتابك:</b> هذه الأفعال دائمًا مع [[Dativ + Akkusativ]]:<br>[[schenken, kaufen, bringen, geben, zeigen, wünschen, leihen]]",
+ "<b>من كتابك:</b> هذه الأفعال تأتي مع [[Dativ + Akkusativ]]:<br>[[schenken, kaufen, bringen, geben, zeigen, wünschen, leihen]]<br>ويمكن أحيانًا حذف الشخص (Dativ) إذا لم يكن مهمًّا: [[Ich kaufe ein Buch.]]",
  "<b>تصحيح جملة دفترك:</b><br>✗ [[Ich schenke meinen Freund einen Blumen.]]<br>✓ [[Ich schenke meinem Freund Blumen.]]<br>[[Freund]] هنا [[Dativ]] ← [[meinem]]، و[[Blumen]] جمع ← بدون [[einen]]. أو: [[eine Blume]].",
  "<b>اسم ← ضمير:</b><br>[[meiner Freundin → ihr]]<br>[[meinem Freund → ihm]]<br>[[dem Kind → ihm]]<br>[[den Kindern → ihnen]]"],
  fr:["<b>L'idée :</b> avec ces verbes, il y a une <b>personne</b> qui reçoit → [[datif]] (Wem?), et une <b>chose</b> → [[accusatif]] (Was?) : [[Ich schenke meiner Freundin ein Buch.]]",
  "<b>Partizip II :</b> tous ces verbes forment le passé composé (Perfekt) avec [[haben]] : [[Ich habe meiner Freundin ein Buch geschenkt.]]",
  "<b>Le datif pluriel</b> ajoute [[-n]] au nom, sauf s'il finit déjà par [[-n]] ou [[-s]] : [[die Kinder]] → [[den Kindern]] : [[Wir kaufen den Kindern Eis.]]",
- "<b>D'après ton livre :</b> schenken, kaufen, bringen, geben, zeigen, wünschen, leihen → toujours [[datif + accusatif]].",
+ "<b>D'après ton livre :</b> schenken, kaufen, bringen, geben, zeigen, wünschen, leihen → avec [[datif + accusatif]]. On peut parfois omettre la personne (datif) : [[Ich kaufe ein Buch.]]",
  "<b>Correction de la phrase de ton cahier :</b> [[Ich schenke meinen Freund einen Blumen.]] ✗ → [[Ich schenke meinem Freund Blumen.]] ✓ — [[Freund]] est au datif → [[meinem]], et [[Blumen]] est un pluriel → pas de [[einen]] (ou : [[eine Blume]]).",
  "<b>Nom → pronom :</b> meiner Freundin → [[ihr]] · meinem Freund → [[ihm]] · dem Kind → [[ihm]] · den Kindern → [[ihnen]]."],
  en:["<b>The idea:</b> with these verbs there is a <b>person</b> who receives → [[dative]] (Wem?), and a <b>thing</b> → [[accusative]] (Was?): [[Ich schenke meiner Freundin ein Buch.]]",
  "<b>Partizip II:</b> all these verbs form the past (Perfekt) with [[haben]]: [[Ich habe meiner Freundin ein Buch geschenkt.]]",
  "<b>The dative plural</b> adds [[-n]] to the noun, unless it already ends in [[-n]] or [[-s]]: [[die Kinder]] → [[den Kindern]]: [[Wir kaufen den Kindern Eis.]]",
- "<b>From your book:</b> schenken, kaufen, bringen, geben, zeigen, wünschen, leihen → always [[dative + accusative]].",
+ "<b>From your book:</b> schenken, kaufen, bringen, geben, zeigen, wünschen, leihen → with [[dative + accusative]]. The person (dative) can sometimes be left out: [[Ich kaufe ein Buch.]]",
  "<b>Correcting your notebook sentence:</b> [[Ich schenke meinen Freund einen Blumen.]] ✗ → [[Ich schenke meinem Freund Blumen.]] ✓ — [[Freund]] is dative here → [[meinem]], and [[Blumen]] is plural → no [[einen]] (or: [[eine Blume]]).",
  "<b>Noun → pronoun:</b> meiner Freundin → [[ihr]] · meinem Freund → [[ihm]] · dem Kind → [[ihm]] · den Kindern → [[ihnen]]."]}[lang];
  const ol=lang==="ar"?X.o.map(s=>H.de(s)):X.o;
