@@ -18,6 +18,7 @@ The interface and every explanation are available in **Arabic, French and Englis
 | 8 | Verben mit Präpositionen — the four preposition groups, the case rule, and about 45 verbs in two packs, for memorizing | 9 | 122 |
 | 9 | Passiv — werden + Partizip II: conjugating werden, wird or werden, Partizip II, active to passive, passive in a Nebensatz, werden that isn't passive | 9 | 103 |
 | 10 | Verben mit Dativ und Akkusativ — schenken, geben, zeigen …: the verbs in 3 families, present tense, Partizip II, Wem? (dative) and Was? (accusative), pronouns, word order | 9 | 114 |
+| 11 | Genitiv — der Tipp des Monats: des or der, the noun ending (-s/-es, n-nouns), ein/mein, von + dative → genitive, book titles, names | 7 | 88 |
 
 More lessons will be added one by one, in the same format.
 
