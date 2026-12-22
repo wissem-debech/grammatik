@@ -31,7 +31,8 @@ const MEAN=(inf)=>{const v=VM[inf];return T3(`${inf} = ${v[3]}.`,`${inf} = ${v[4
 const PT={
 reg:(i,p)=>T3(`${i} ← ${p}: فعل منتظم (ge + … + t).`,`${i} → ${p} : verbe régulier (ge + … + t).`,`${i} → ${p}: regular verb (ge + … + t).`),
 irr:(i,p)=>T3(`${i} ← ${p}: فعل شاذّ، يجب حفظه.`,`${i} → ${p} : verbe irrégulier, à apprendre par cœur.`,`${i} → ${p}: irregular verb, learn it by heart.`),
-nog:(i,p,pre)=>T3(`${i} ← ${p}: البادئة ${pre} لا تنفصل ← بدون ge.`,`${i} → ${p} : préfixe inséparable ${pre}- → pas de ge-.`,`${i} → ${p}: inseparable prefix ${pre}- → no ge-.`),
+nog:(i,p,pre,irr)=>T3(`${i} ← ${p}: البادئة ${pre} لا تنفصل ← بدون ge.`,`${i} → ${p} : préfixe inséparable ${pre}- → pas de ge-.`,`${i} → ${p}: inseparable prefix ${pre}- → no ge-.`),
+emp:()=>T3("empfehlen ← empfohlen: البادئة emp لا تنفصل ← بدون ge، وهو أيضًا فعل شاذّ (e ← o)، يجب حفظه.","empfehlen → empfohlen : préfixe inséparable emp- → pas de ge-, et verbe irrégulier (e → o), à apprendre par cœur.","empfehlen → empfohlen: inseparable prefix emp- → no ge-, and an irregular verb (e → o), learn it by heart."),
 sep:(i,p,pre)=>T3(`${i} ← ${p}: فعل منفصل، و ge في الوسط بعد ${pre}.`,`${i} → ${p} : verbe séparable, ge- au milieu, après ${pre}.`,`${i} → ${p}: separable verb, ge- in the middle, after ${pre}.`)};
 
 /* Präsens explanations */
@@ -167,7 +168,7 @@ S("Der Lehrer hat uns die Regel ___.","erklärt",PT.nog("erklären","erklärt","
 S("Ich habe dir eine E-Mail ___.","geschickt",PT.reg("schicken","geschickt"),"schicken",["geschickt","geschicken","schickt","geschickte"]),
 S("Opa hat den Kindern eine Geschichte ___.","erzählt",PT.nog("erzählen","erzählt","er"),"erzählen",["erzählt","geerzählt","erzählen","erzählte"]),
 S("Er hat mir das Buch ___.","zurückgegeben",PT.sep("zurückgeben","zurückgegeben","zurück"),"zurückgeben",["zurückgegeben","gezurückgeben","zurückgegebt","zurückgibt"]),
-S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.nog("empfehlen","empfohlen","emp"),"empfehlen",["empfohlen","empfehlt","geempfohlen","empfiehlt"]),
+S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.emp(),"empfehlen",["empfohlen","empfehlt","geempfohlen","empfiehlt"]),
 S("Sie hat uns Kaffee ___.","angeboten",PT.sep("anbieten","angeboten","an"),"anbieten",["angeboten","angebietet","geanbieten","anbietet"]),
 S("Wir haben dir alles Gute ___.","gewünscht",PT.reg("wünschen","gewünscht"),"wünschen",["gewünscht","gewunschen","wünscht","gewünschen"]),
 S("Er hat mir sein Auto ___.","verkauft",PT.nog("verkaufen","verkauft","ver"),"verkaufen",["verkauft","geverkauft","verkaufen","verkäuft"]),
@@ -230,7 +231,7 @@ S("Der Lehrer hat uns alles ___.","erklärt",PT.nog("erklären","erklärt","er")
 S("Hast du ihm das Geld ___?","zurückgegeben",PT.sep("zurückgeben","zurückgegeben","zurück"),"zurückgeben → Partizip II"),
 S("Wir haben euch eine Karte ___.","geschickt",PT.reg("schicken","geschickt"),"schicken → Partizip II"),
 S("Sie hat ihrer Mutter Blumen ___.","gebracht",PT.irr("bringen","gebracht"),"bringen → Partizip II"),
-S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.nog("empfehlen","empfohlen","emp"),"empfehlen → Partizip II"),
+S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.emp(),"empfehlen → Partizip II"),
 S("Ich schenke ___ Vater eine Uhr.","meinem",DT.m("mein Vater → meinem Vater"),"mein Vater → Dativ"),
 S("Er gibt ___ Kindern Schokolade.","den",DT.p("die Kinder → den Kindern"),"die Kinder → Dativ"),
 S("Gib ___ bitte das Buch!","mir",T3("ich ← mir (Dativ).","ich → mir (datif).","ich → mir (dative)."),"ich → Dativ"),
@@ -273,7 +274,7 @@ const G={
 "Du gibst mir immer gute Tipps.":"أنت تعطيني دائمًا نصائح جيّدة. | Tu me donnes toujours de bons conseils. | You always give me good tips.",
 "Er schenkt seiner Frau Blumen.":"يُهدي زوجته أزهارًا. | Il offre des fleurs à sa femme. | He gives his wife flowers.",
 "Was schenkst du deiner Freundin zum Geburtstag?":"ماذا ستُهدي صديقتك في عيد ميلادها؟ | Qu'est-ce que tu offres à ton amie pour son anniversaire ? | What are you giving your friend for her birthday?",
-"Der Arzt empfiehlt mir eine Pause.":"الطبيب ينصحني بأخذ استراحة. | Le médecin me recommande une pause. | The doctor recommends a break to me.",
+"Der Arzt empfiehlt mir eine Pause.":"الطبيب ينصحني بأخذ استراحة. | Le médecin me recommande une pause. | The doctor advises me to take a break.",
 "Du leihst mir dein Fahrrad, oder?":"ستُعيرني درّاجتك، صحيح؟ | Tu me prêtes ton vélo, d'accord ? | You'll lend me your bike, won't you?",
 "Die Mutter kauft ihrem Sohn ein Eis.":"الأم تشتري لابنها مثلّجات. | La mère achète une glace à son fils. | The mother buys her son an ice cream.",
 "Wir zeigen euch die Stadt.":"سنُريكم المدينة. | Nous vous faisons visiter la ville. | We'll show you the town.",
@@ -317,7 +318,7 @@ const G={
 "Er kauft seiner Frau einen Ring.":"يشتري لزوجته خاتمًا. | Il achète une bague à sa femme. | He buys his wife a ring.",
 "Sie zeigt mir ihr Foto.":"تُريني صورتها. | Elle me montre sa photo. | She shows me her photo.",
 "Kannst du mir deinen Stift leihen?":"هل يمكنك أن تُعيرني قلمك؟ | Tu peux me prêter ton stylo ? | Can you lend me your pen?",
-"Der Arzt empfiehlt ihm eine Pause.":"الطبيب ينصحه بأخذ استراحة. | Le médecin lui recommande une pause. | The doctor recommends a break to him.",
+"Der Arzt empfiehlt ihm eine Pause.":"الطبيب ينصحه بأخذ استراحة. | Le médecin lui recommande une pause. | The doctor advises him to take a break.",
 "Ich schicke dir den Link.":"أرسل لك الرابط. | Je t'envoie le lien. | I'll send you the link.",
 "Er gibt mir meinen Schlüssel zurück.":"يُرجع لي مفتاحي. | Il me rend ma clé. | He gives me my key back.",
 "Wir wünschen euch einen schönen Tag.":"نتمنّى لكم يومًا سعيدًا. | Nous vous souhaitons une bonne journée. | We wish you a nice day.",

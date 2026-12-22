@@ -76,7 +76,7 @@
 "Wir essen frisches Brot.":"نأكل خبزًا طازجًا. | Nous mangeons du pain frais. | We eat fresh bread.",
 "Das ist mein neues Haus.":"هذا بيتي الجديد. | C'est ma nouvelle maison. | This is my new house.",
 "Ich wohne bei meiner alten Tante.":"أسكن عند خالتي (عمّتي) المسنّة. | J'habite chez ma vieille tante. | I live with my old aunt.",
-"Er hat einen jungen Bruder.":"عنده أخ صغير السنّ. | Il a un jeune frère. | He has a young brother.",
+"Er hat einen jungen Hund.":"عنده كلب صغير السنّ. | Il a un jeune chien. | He has a young dog.",
 "Ich wasche das Obst mit kaltem Wasser.":"أغسل الفاكهة بماء بارد. | Je lave les fruits à l'eau froide. | I wash the fruit with cold water.",
 "rote Blumen sind schön.":"الأزهار الحمراء جميلة. | Les fleurs rouges sont belles. | Red flowers are beautiful.",
 "Ich gehe durch den grünen Park.":"أمشي عبر الحديقة الخضراء. | Je traverse le parc vert. | I walk through the green park.",

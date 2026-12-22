@@ -10,7 +10,7 @@
 "Die Kinder und ihr Lehrer singen.":"الأطفال ومعلّمهم يغنّون. | Les enfants et leur professeur chantent. | The children and their teacher are singing.",
 "Herr Weber, ist das Ihr Koffer?":"سيد فيبر، هل هذه حقيبة سفرك؟ | Monsieur Weber, c'est votre valise ? | Mr Weber, is this your suitcase?",
 "Lisa, wo ist dein Handy?":"ليزا، أين هاتفك؟ | Lisa, où est ton portable ? | Lisa, where's your phone?",
-"Wir haben einen Hund. unser Hund heißt Bello.":"عندنا كلب. كلبنا اسمه بيلو. | Nous avons un chien. Notre chien s'appelle Bello. | We have a dog. Our dog is called Bello.",
+"Wir haben einen Hund. Bello ist unser Hund.":"عندنا كلب. بيلو كلبنا. | Nous avons un chien. Bello est notre chien. | We have a dog. Bello is our dog.",
 "Tom und Lisa, ist das euer Fahrrad?":"توم وليزا، هل هذه درّاجتكما؟ | Tom et Lisa, c'est votre vélo ? | Tom and Lisa, is that your bike?",
 "Das ist meine Mutter.":"هذه أمّي. | C'est ma mère. | This is my mother.",
 "Das sind deine Eltern.":"هؤلاء والداك. | Ce sont tes parents. | These are your parents.",

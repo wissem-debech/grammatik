@@ -56,7 +56,7 @@
 "Kaffee trinke ich lieber als Tee.":"أفضّل القهوة على الشاي. | Je préfère le café au thé. | I prefer coffee to tea.",
 "Sie spricht so gut Deutsch wie ihre Lehrerin.":"تتكلّم الألمانية جيّدًا مثل معلّمتها. | Elle parle aussi bien allemand que sa professeure. | She speaks German as well as her teacher.",
 "Das Wetter ist nicht so schön wie gestern.":"الطقس ليس جميلًا مثل أمس. | Le temps n'est pas aussi beau qu'hier. | The weather isn't as nice as yesterday.",
-"Die Prüfung war leichter als ich dachte.":"كان الامتحان أسهل ممّا ظننت. | L'examen était plus facile que je ne le pensais. | The exam was easier than I thought.",
+"Die Prüfung war leichter, als ich dachte.":"كان الامتحان أسهل ممّا ظننت. | L'examen était plus facile que je ne le pensais. | The exam was easier than I thought.",
 "Berlin ist größer als Hamburg.":"برلين أكبر من هامبورغ. | Berlin est plus grande que Hambourg. | Berlin is bigger than Hamburg.",
 "Mein Auto ist schneller als dein Auto.":"سيارتي أسرع من سيارتك. | Ma voiture est plus rapide que ta voiture. | My car is faster than your car.",
 "Mein Bruder ist älter als ich.":"أخي أكبر منّي سنًّا. | Mon frère est plus âgé que moi. | My brother is older than me.",

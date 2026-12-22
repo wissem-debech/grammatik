@@ -155,7 +155,7 @@ S("In der Küche wird gekocht.","Passiv",T3("werden + Partizip II ← Passiv (ب
 S("Sie wird bald 30.","Aktiv",[AKT[0]+" werden + عمر = يبلغ (سنًّا).",AKT[1]+" werden + âge = avoir … ans (elle va avoir 30 ans).",AKT[2]+" werden + age = to turn."]),
 S("Die Gäste werden eingeladen.","Passiv",T3("werden + Partizip II ← Passiv.","werden + Partizip II → passif.","werden + Partizip II → passive.")),
 S("Die Kinder werden schnell müde.","Aktiv",[AKT[0]+" werden + صفة = يصبح.",AKT[1]+" werden + adjectif = devenir.",AKT[2]+" werden + adjective = to become."])]},
-{name:{ar:"كتابة",fr:"Écriture",en:"Writing"},task:{ar:"اكتب شكل werden أو Partizip II (التلميح تحت الجملة)",fr:"Écris la forme de werden ou le Partizip II (indice sous la phrase)",en:"Type the form of werden or the Partizip II (hint under the sentence)"},w:1,q:[
+{name:{ar:"كتابة",fr:"Écriture",en:"Writing"},task:{ar:"اكتب شكل werden في المضارع (Präsens) أو Partizip II (التلميح تحت الجملة)",fr:"Écris la forme de werden au présent ou le Partizip II (indice sous la phrase)",en:"Type the present-tense form of werden or the Partizip II (hint under the sentence)"},w:1,q:[
 S("Das Auto ___ repariert.","wird",NUM.wird,"werden"),
 S("Die Fenster ___ geputzt.","werden",NUM.werden,"werden"),
 S("Ein Sofa wird ___.","gebaut",P2("bauen","gebaut.","gebaut.","gebaut."),"bauen"),
@@ -200,7 +200,7 @@ const G={
 "Du wirst am Telefon verlangt.":["أنتَ مطلوب على الهاتف.","On te demande au téléphone.","You're wanted on the phone."],
 "Das Sofa wird gebaut.":["تُصنَع الأريكة.","On construit le canapé.","The sofa is being built."],
 "Die Löcher werden gebohrt.":["تُحفَر الثقوب.","On perce les trous.","The holes are being drilled."],
-"Die Paletten werden mit Schrauben zusammengeschraubt.":["تُثبَّت المنصّات الخشبية ببعضها بالبراغي.","Les palettes sont assemblées avec des vis.","The pallets are joined together with screws."],
+"Die Paletten werden mit Schrauben zusammengeschraubt.":["تُثبَّت المنصّات الخشبية بعضها ببعض بالبراغي.","Les palettes sont assemblées avec des vis.","The pallets are joined together with screws."],
 "Das Palettensofa wird gestrichen.":["تُطلى الأريكة المصنوعة من المنصّات الخشبية.","On peint le canapé en palettes.","The pallet sofa is being painted."],
 "Die Kissen werden auf das Sofa gelegt.":["توضَع الوسائد على الأريكة.","On pose les coussins sur le canapé.","The cushions are put on the sofa."],
 "Der Apfel wird gegessen.":["تُؤكَل التفاحة.","La pomme est mangée.","The apple is being eaten."],
@@ -214,7 +214,7 @@ const G={
 "Ein Sofa wird gebaut.":["تُصنَع أريكة.","On construit un canapé.","A sofa is being built."],
 "Das Sofa wird gestrichen.":["تُطلى الأريكة.","On peint le canapé.","The sofa is being painted."],
 "Das Buch wird gelesen.":["يُقرأ الكتاب.","Le livre est lu.","The book is being read."],
-"Die Paletten werden zusammengeschraubt.":["تُثبَّت المنصّات الخشبية ببعضها بالبراغي.","Les palettes sont vissées ensemble.","The pallets are screwed together."],
+"Die Paletten werden zusammengeschraubt.":["تُثبَّت المنصّات الخشبية بعضها ببعض بالبراغي.","Les palettes sont vissées ensemble.","The pallets are screwed together."],
 "Die Gäste werden eingeladen.":["يُدعى الضيوف.","Les convives sont invités.","The guests are being invited."],
 "Der Brief wird geschrieben.":["تُكتَب الرسالة.","La lettre est écrite.","The letter is being written."],
 "Die Wohnung wird verkauft.":["تُباع الشقّة.","On vend l'appartement.","The flat is being sold."],

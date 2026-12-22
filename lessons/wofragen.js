@@ -25,7 +25,7 @@ review(lang,H){
  "<b>انتبه — تصحيح لدفترك:</b> [[warten auf]] يأخذ Akkusativ، فنقول [[Auf wen wartest du?]]، وليس [[Auf wem]].",
  "<b>في الجواب:</b> شيء ← [[da(r)]] + حرف الجر: [[darauf, daran, dafür, damit]]. شخص ← حرف الجر + ضمير: [[auf ihn, an sie, mit ihr]].",
  "<b>في الكلام اليومي</b> يقول الألمان أحيانًا [[Auf was wartest du?]]، لكن الصيغة الصحيحة في الكتابة والامتحان هي [[Worauf wartest du?]]."],
- fr:["<b>Première question : on demande une chose ou une personne ?</b>",
+ fr:["<b>Première question : on pose une question sur une chose ou sur une personne ?</b>",
  "<b>Avec une chose</b>, le mot interrogatif ne change pas entre accusatif et datif : [[Worauf wartest du?]] (Akk) · [[Womit fährst du?]] (Dat). <b>Avec une personne</b>, on choisit [[wen]] (Akk) ou [[wem]] (Dat). <b>Dans la réponse</b>, l'article suit le cas : [[auf den Bus · mit dem Bus]].",
  "<b>Chose → wo(r) + préposition :</b> [[Ich warte auf den Bus. → Worauf wartest du?]]",
  "<b>wo ou wor ?</b> Si la préposition commence par une voyelle, on ajoute r : [[worauf, woran, worüber, worum]]. Si elle commence par une consonne : [[wofür, womit, wovon, wonach, wovor]].",
@@ -57,7 +57,7 @@ review(lang,H){
 <ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
 },
 levels:[
-{name:{ar:"wo أم wor؟",fr:"wo ou wor ?",en:"wo or wor?"},task:{ar:"نسأل عن شيء — اختر كلمة السؤال (حرف الجر في التلميح)",fr:"On demande une chose — choisis le mot interrogatif (préposition dans l'indice)",en:"Asking about a thing — choose the question word (the preposition is in the hint)"},word:1,q:[
+{name:{ar:"wo أم wor؟",fr:"wo ou wor ?",en:"wo or wor?"},task:{ar:"نسأل عن شيء — اختر كلمة السؤال (حرف الجر في التلميح)",fr:"On pose une question sur une chose — choisis le mot interrogatif (préposition dans l'indice)",en:"Asking about a thing — choose the question word (the preposition is in the hint)"},word:1,q:[
 ["___ wartest du?","Worauf","auf يبدأ بحرف علّة ← wor + auf.","auf commence par une voyelle → wor + auf.","auf starts with a vowel → wor + auf.","auf",["Worauf","Woauf","Wofauf","Worauff"]],
 ["___ interessierst du dich?","Wofür","für يبدأ بحرف ساكن ← wo + für.","für commence par une consonne → wo + für.","für starts with a consonant → wo + für.","für",["Wofür","Worfür","Wofüer","Wosfür"]],
 ["___ ärgerst du dich?","Worüber","über يبدأ بحرف علّة ← wor + über.","über commence par une voyelle → wor + über.","über starts with a vowel → wor + über.","über",["Worüber","Woüber","Wodüber","Worüberr"]],
@@ -82,18 +82,18 @@ levels:[
 ["___ ist das Geschenk? — Für meine Oma.","Für wen","جدّتي شخص ← Für wen (für + Akk).","Ma grand-mère est une personne → Für wen (für + Akk).","My grandma is a person → Für wen (für + Akk).","",["Für wen","Wofür","Für wem","Worfür"]],
 ["___ träumst du? — Von einem großen Haus.","Wovon","البيت شيء ← Wovon.","La maison est une chose → Wovon.","The house is a thing → Wovon.","",["Wovon","Von wem","Von wen","Worvon"]],
 ["___ träumst du? — Von meiner Familie.","Von wem","العائلة أشخاص ← Von wem (von + Dat).","La famille, ce sont des personnes → Von wem (von + Dat).","Family means people → Von wem (von + Dat).","",["Von wem","Wovon","Von wen","Worvon"]]]},
-{name:{ar:"wen أم wem؟",fr:"wen ou wem ?",en:"wen or wem?"},task:{ar:"نسأل عن شخص — Akkusativ ← wen، Dativ ← wem",fr:"On demande une personne — accusatif → wen, datif → wem",en:"Asking about a person — accusative → wen, dative → wem"},o:["wen","wem"],word:1,q:[
+{name:{ar:"wen أم wem؟",fr:"wen ou wem ?",en:"wen or wem?"},task:{ar:"نسأل عن شخص — Akkusativ ← wen، Dativ ← wem",fr:"On pose une question sur une personne — accusatif → wen, datif → wem",en:"Asking about a person — accusative → wen, dative → wem"},o:["wen","wem"],word:1,q:[
 ["Auf ___ wartest du?","wen","warten auf + Akkusativ ← wen. (في دفترك: «auf wem» — الصحيح auf wen.)","warten auf + accusatif → wen. (Ton cahier dit « auf wem » — c'est auf wen.)","warten auf + accusative → wen. (Your notebook says “auf wem” — it's auf wen.)"],
-["Mit ___ sprichst du?","wem","mit + Dativ دائمًا ← wem.","mit + toujours datif → wem.","mit always takes the dative → wem."],
+["Mit ___ sprichst du?","wem","mit + Dativ دائمًا ← wem.","mit + datif (toujours) → wem.","mit always takes the dative → wem."],
 ["An ___ denkst du?","wen","denken an + Akkusativ ← wen.","denken an + accusatif → wen.","denken an + accusative → wen."],
-["Von ___ träumst du?","wem","von + Dativ دائمًا ← wem.","von + toujours datif → wem.","von always takes the dative → wem."],
-["Für ___ ist das Geschenk?","wen","für + Akkusativ دائمًا ← wen.","für + toujours accusatif → wen.","für always takes the accusative → wen."],
-["Bei ___ wohnst du?","wem","bei + Dativ دائمًا ← wem.","bei + toujours datif → wem.","bei always takes the dative → wem."],
+["Von ___ träumst du?","wem","von + Dativ دائمًا ← wem.","von + datif (toujours) → wem.","von always takes the dative → wem."],
+["Für ___ ist das Geschenk?","wen","für + Akkusativ دائمًا ← wen.","für + accusatif (toujours) → wen.","für always takes the accusative → wen."],
+["Bei ___ wohnst du?","wem","bei + Dativ دائمًا ← wem.","bei + datif (toujours) → wem.","bei always takes the dative → wem."],
 ["Über ___ sprecht ihr?","wen","sprechen über + Akkusativ ← wen.","sprechen über + accusatif → wen.","sprechen über + accusative → wen."],
-["Nach ___ fragt der Mann?","wem","nach + Dativ دائمًا ← wem.","nach + toujours datif → wem.","nach always takes the dative → wem."],
+["Nach ___ fragt der Mann?","wem","nach + Dativ دائمًا ← wem.","nach + datif (toujours) → wem.","nach always takes the dative → wem."],
 ["Um ___ kümmerst du dich?","wen","sich kümmern um + Akkusativ ← wen.","sich kümmern um + accusatif → wen.","sich kümmern um + accusative → wen."],
 ["Vor ___ hast du Angst?","wem","Angst haben vor + Dativ ← wem.","Angst haben vor + datif → wem.","Angst haben vor + dative → wem."],
-["Zu ___ gehst du heute Abend?","wem","zu + Dativ دائمًا ← wem.","zu + toujours datif → wem.","zu always takes the dative → wem."],
+["Zu ___ gehst du heute Abend?","wem","zu + Dativ دائمًا ← wem.","zu + datif (toujours) → wem.","zu always takes the dative → wem."],
 ["Über ___ ärgerst du dich?","wen","sich ärgern über + Akkusativ ← wen.","sich ärgern über + accusatif → wen.","sich ärgern über + accusative → wen."]]},
 {name:{ar:"الجواب: Akk أم Dat؟",fr:"La réponse : Akk ou Dat ?",en:"The answer: Akk or Dat?"},task:{ar:"أجب عن السؤال — الأداة تتبع حالة الفعل",fr:"Réponds à la question — l'article suit le cas du verbe",en:"Answer the question — the article follows the verb's case"},word:1,q:[
 ["Auf wen wartest du? — Ich warte auf ___ Bruder.","meinen","warten auf + Akkusativ، مذكر ← meinen.","warten auf + accusatif, masculin → meinen.","warten auf + accusative, masculine → meinen.","",["meinen","meinem","meiner","mein"]],
