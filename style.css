@@ -152,3 +152,7 @@ table.tight td,table.tight th{padding:4px 2px}
 .trl[hidden]{display:none}
 .trl svg{width:17px;height:17px;flex:none;margin-top:3px;opacity:.75}
 .hint+.trl{margin-top:-6px}
+.vlist li.fh{font:700 15px/1.5 Cairo,sans-serif;color:var(--soft);padding-top:10px}
+.vlist .vm{font:400 14px/1.4 Cairo,sans-serif;color:var(--soft)}
+.vlist .vm[dir=rtl]{display:block;text-align:right}
+.vlist li.fh[dir=rtl]{text-align:right}
