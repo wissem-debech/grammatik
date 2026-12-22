@@ -81,13 +81,13 @@ review(lang,H){
  const X={
  ar:{f:"القاعدة",who:"من يقوم بالفعل؟ (الفاعل)",whom:"لمن؟ ← Dativ (شخص)",what:"ماذا؟ ← Akkusativ (شيء)",verbs:"17 فعلًا في 3 عائلات",fam:["١. عائلة «أعطى»: الشيء ينتقل إلى شخص","٢. عائلة «أحضر»: الشيء يصل إلى شخص","٣. عائلة «قال»: كلام أو معلومة لشخص"],
   dat:"Dativ — لمن؟",pro:"الضمائر",order:"ترتيب الجملة",
-  o:["اسم + اسم ← عادةً Dativ ثم Akkusativ:<br>[[Ich schenke <b>meiner Freundin</b> ein Buch.]]","ضمير + اسم ← الضمير أوّلًا:<br>[[Ich schenke <b>ihr</b> ein Buch.]]<br>[[Ich schenke <b>es</b> meiner Freundin.]]","ضمير + ضمير ← Akkusativ ثم Dativ:<br>[[Ich schenke <b>es ihr</b>.]]"],pres:"التصريف في المضارع — أفعال تتغيّر"},
+  o:["اسم + اسم ← عادةً Dativ ثم Akkusativ:<br>[[Ich schenke <b>meiner Freundin</b> ein Buch.]]","ضمير + اسم ← الضمير أوّلًا:<br>[[Ich schenke <b>ihr</b> ein Buch.]]<br>[[Ich schenke <b>es</b> meiner Freundin.]]","ضمير + ضمير ← Akkusativ ثم Dativ:<br>[[Ich schenke <b>es ihr</b>.]]"],pres:"المضارع — 3 أفعال انتبه لها",pn:["[[geben]]: يتغيّر [[e → i]] مع du و er:<br>[[du gibst, er gibt]]","[[empfehlen]]: يتغيّر [[e → ie]] مع du و er:<br>[[du empfiehlst, er empfiehlt]]","[[anbieten]]: فعل منفصل، و an يذهب إلى الآخر:<br>[[er bietet … an]]"]},
  fr:{f:"La règle",who:"Qui fait l'action ? (le sujet)",whom:"À qui ? → datif (personne)",what:"Quoi ? → accusatif (chose)",verbs:"17 verbes en 3 familles",fam:["1. Famille « donner » : la chose passe à quelqu'un","2. Famille « apporter » : la chose arrive chez quelqu'un","3. Famille « dire » : des paroles, une information pour quelqu'un"],
   dat:"Datif — à qui ?",pro:"Les pronoms",order:"L'ordre des mots",
-  o:["Nom + nom → en général, datif puis accusatif :<br>Ich schenke <b>meiner Freundin</b> ein Buch.","Pronom + nom → le pronom d'abord :<br>Ich schenke <b>ihr</b> ein Buch.<br>Ich schenke <b>es</b> meiner Freundin.","Pronom + pronom → accusatif, puis datif :<br>Ich schenke <b>es ihr</b>."],pres:"Le présent — les verbes qui changent"},
+  o:["Nom + nom → en général, datif puis accusatif :<br>Ich schenke <b>meiner Freundin</b> ein Buch.","Pronom + nom → le pronom d'abord :<br>Ich schenke <b>ihr</b> ein Buch.<br>Ich schenke <b>es</b> meiner Freundin.","Pronom + pronom → accusatif, puis datif :<br>Ich schenke <b>es ihr</b>."],pres:"Le présent — 3 verbes à surveiller",pn:["geben : e → i avec du et er","empfehlen : e → ie avec du et er","anbieten : verbe séparable, an à la fin"]},
  en:{f:"The rule",who:"Who does it? (the subject)",whom:"To whom? → dative (person)",what:"What? → accusative (thing)",verbs:"17 verbs in 3 families",fam:["1. The “give” family: the thing passes to someone","2. The “bring” family: the thing reaches someone","3. The “say” family: words or information for someone"],
   dat:"Dative — to whom?",pro:"Pronouns",order:"Word order",
-  o:["Noun + noun → normally dative, then accusative:<br>Ich schenke <b>meiner Freundin</b> ein Buch.","Pronoun + noun → the pronoun first:<br>Ich schenke <b>ihr</b> ein Buch.<br>Ich schenke <b>es</b> meiner Freundin.","Pronoun + pronoun → accusative, then dative:<br>Ich schenke <b>es ihr</b>."],pres:"Present tense — verbs that change"}}[lang];
+  o:["Noun + noun → normally dative, then accusative:<br>Ich schenke <b>meiner Freundin</b> ein Buch.","Pronoun + noun → the pronoun first:<br>Ich schenke <b>ihr</b> ein Buch.<br>Ich schenke <b>es</b> meiner Freundin.","Pronoun + pronoun → accusative, then dative:<br>Ich schenke <b>es ihr</b>."],pres:"Present tense — 3 verbs to watch",pn:["geben: e → i with du and er","empfehlen: e → ie with du and er","anbieten: separable, an goes to the end"]}}[lang];
  const li=lang==="ar"?2:lang==="fr"?1:0;
  const mean=v=>v[[5,4,3][li]];
  const EX=[["Ich schenke [[meiner Freundin]] {{ein Buch}}."],["Markus schenkt [[seiner Freundin]] {{Karten}}."],["Mascha schenkt [[ihrem besten Freund]] {{ein Fotobuch}}."],["Ich zeige [[dir]] {{den Weg}}."]];
@@ -123,7 +123,7 @@ review(lang,H){
 <div class="tb"><h3${D}>${H.esc(X.dat)}</h3><table class="tight"><thead><tr><th></th><th>der</th><th>ein</th><th>mein</th></tr></thead><tbody>${DTB.map(r=>`<tr><td class="g">${H.esc(r[0])}</td><td><span class="e">${H.esc(r[1])}</span></td><td><span class="e">${H.esc(r[2])}</span></td><td><span class="e">${H.esc(r[3])}</span></td></tr>`).join("")}</tbody></table></div>
 <div class="tb"><h3${D}>${H.esc(X.pro)}</h3><table class="tight"><thead><tr><th>Nom.</th><th>Akk.</th><th>Dat.</th></tr></thead><tbody>${PRO.map(r=>`<tr><td class="g">${H.esc(r[0])}</td><td>${H.esc(r[1])}</td><td><span class="e">${H.esc(r[2])}</span></td></tr>`).join("")}</tbody></table></div>
 <div class="tb"><h3${D}>${H.esc(X.order)}</h3><ol class="steps"${lang==="ar"?' dir="rtl"':""}>${ol.map(s=>`<li>${s}</li>`).join("")}</ol></div>
-<div class="tb"><h3${D}>${H.esc(X.pres)}</h3><table class="tight"><thead><tr><th></th><th>geben</th><th>empfehlen</th><th>anbieten</th></tr></thead><tbody>${CJ.map(r=>`<tr><td class="g">${H.esc(r[0])}</td><td>${H.esc(r[1])}</td><td>${H.esc(r[2])}</td><td>${H.esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+<div class="tb"><h3${D}>${H.esc(X.pres)}</h3><ul class="exl"${lang==="ar"?' dir="rtl" style="direction:rtl;text-align:right;font-family:Cairo,sans-serif;font-size:15px"':""}>${X.pn.map(t=>`<li>${lang==="ar"?H.de(t):H.esc(t)}</li>`).join("")}</ul><table class="tight"><thead><tr><th></th><th>geben</th><th>empfehlen</th><th>anbieten</th></tr></thead><tbody>${CJ.map(r=>`<tr><td class="g">${H.esc(r[0])}</td><td>${H.esc(r[1])}</td><td>${H.esc(r[2])}</td><td>${H.esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
 </div>
 <ul class="tips">${tips.map(s=>`<li>${H.de(s)}</li>`).join("")}</ul>`;
 },
@@ -139,7 +139,7 @@ S("Ich brauche mein Buch. Kannst du es mir morgen ___?","zurückgeben",MEAN("zur
 S("Können Sie mir ein gutes Restaurant ___?","empfehlen",MEAN("empfehlen"),"",["empfehlen","leihen","schenken","verkaufen"]),
 S("Ich ___ dir morgen eine E-Mail mit den Fotos.","schicke",MEAN("schicken"),"",["schicke","erzähle","leihe","wünsche"]),
 S("Mein Nachbar will mir sein altes Auto für 2000 Euro ___.","verkaufen",MEAN("verkaufen"),"",["verkaufen","schenken","empfehlen","erzählen"]),
-S("Was soll ich zur Party ___? Einen Salat?","mitbringen",MEAN("mitbringen"),"",["mitbringen","erzählen","erklären","wünschen"]),
+S("Was soll ich dir zur Party ___? Einen Salat?","mitbringen",MEAN("mitbringen"),"",["mitbringen","erzählen","erklären","wünschen"]),
 S("Die Gastgeberin ___ uns Kaffee und Kuchen an.","bietet",MEAN("anbieten"),"",["bietet","schenkt","leiht","erzählt"]),
 S("Kannst du mir bitte das Salz ___?","geben",MEAN("geben"),"",["geben","erzählen","erklären","wünschen"])]},
 {name:{ar:"التصريف في المضارع",fr:"Le présent",en:"Present tense"},task:{ar:"اختر الشكل الصحيح للفعل (المصدر في التلميح)",fr:"Choisis la bonne forme du verbe (l'infinitif est dans l'indice)",en:"Choose the correct verb form (the infinitive is in the hint)"},word:1,q:[
@@ -266,7 +266,7 @@ const G={
 "Können Sie mir ein gutes Restaurant empfehlen?":"هل يمكنك أن تنصحني بمطعم جيّد؟ | Pouvez-vous me recommander un bon restaurant ? | Can you recommend a good restaurant to me?",
 "Ich schicke dir morgen eine E-Mail mit den Fotos.":"سأرسل لك غدًا بريدًا إلكترونيًّا فيه الصور. | Je t'envoie demain un e-mail avec les photos. | I'll send you an email with the photos tomorrow.",
 "Mein Nachbar will mir sein altes Auto für 2000 Euro verkaufen.":"جاري يريد أن يبيعني سيارته القديمة بـ 2000 يورو. | Mon voisin veut me vendre sa vieille voiture pour 2000 euros. | My neighbour wants to sell me his old car for 2,000 euros.",
-"Was soll ich zur Party mitbringen? Einen Salat?":"ماذا أُحضِر معي إلى الحفلة؟ سلطة؟ | Qu'est-ce que je dois apporter à la fête ? Une salade ? | What should I bring to the party? A salad?",
+"Was soll ich dir zur Party mitbringen? Einen Salat?":"ماذا أُحضِر لك معي إلى الحفلة؟ سلطة؟ | Qu'est-ce que je t'apporte pour la fête ? Une salade ? | What should I bring you for the party? A salad?",
 "Die Gastgeberin bietet uns Kaffee und Kuchen an.":"المضيفة تقدّم لنا قهوة وكعكًا. | L'hôtesse nous propose du café et du gâteau. | The hostess offers us coffee and cake.",
 "Kannst du mir bitte das Salz geben?":"هل يمكنك من فضلك أن تعطيني الملح؟ | Tu peux me donner le sel, s'il te plaît ? | Can you give me the salt, please?",
 "Ich gebe dir mein Handy.":"أعطيك هاتفي. | Je te donne mon portable. | I'm giving you my phone.",
