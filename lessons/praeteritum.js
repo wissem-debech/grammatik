@@ -82,16 +82,16 @@ levels:[
 ["Wir ___ einen Film.","sahen","sehen ← sah، ومع wir نضيف -en: wir sahen.","sehen → sah ; avec wir on ajoute -en : wir sahen.","sehen → sah; wir adds -en: wir sahen.","sehen",["sahen","sehten","sahten","sah"]],
 ["Maria ___ ein Buch.","las","lesen ← las، ومع sie (مفرد) بدون نهاية.","lesen → las, sans terminaison avec sie (singulier).","lesen → las, with no ending for sie (singular).","lesen",["las","leste","lasen","lest"]],
 ["Ich ___ einen Kaffee.","trank","trinken ← trank. الأفعال الشاذة لا تأخذ -te.","trinken → trank. Les verbes irréguliers ne prennent pas -te.","trinken → trank. Irregular verbs don't take -te.","trinken",["trank","trinkte","trunk","tranken"]],
-["Du ___ mit dem Lehrer.","sprachst","sprechen ← sprach، ومع du نضيف -st: du sprachst.","sprechen → sprach ; avec du on ajoute -st : du sprachst.","sprechen → sprach; du adds -st: du sprachst.","sprechen",["sprachst","sprechtest","sprach","sprichst"]],
+["Du ___ mit dem Lehrer.","sprachst","sprechen ← sprach، ومع du نضيف -st: du sprachst.","sprechen → sprach ; avec du on ajoute -st : du sprachst.","sprechen → sprach; du adds -st: du sprachst.","sprechen",["sprachst","sprechtest","sprach","sprachtest"]],
 ["Wir ___ mit dem Zug.","fuhren","fahren ← fuhr، wir ← fuhren.","fahren → fuhr ; wir → fuhren.","fahren → fuhr; wir → fuhren.","fahren",["fuhren","fahrten","fuhrten","gefahren"]],
 ["Er ___ mir ein Geschenk.","gab","geben ← gab.","geben → gab.","geben → gab.","geben",["gab","gebte","gibte","gaben"]],
 ["Ich ___ meinen Schlüssel nicht.","fand","finden ← fand.","finden → fand.","finden → fand.","finden",["fand","findete","fund","fanden"]],
-["Ihr ___ sehr lange.","schlieft","schlafen ← schlief، ومع ihr نضيف -t: ihr schlieft.","schlafen → schlief ; avec ihr on ajoute -t : ihr schlieft.","schlafen → schlief; ihr adds -t: ihr schlieft.","schlafen",["schlieft","schlaftet","schlief","schlaft"]],
+["Ihr ___ sehr lange.","schlieft","schlafen ← schlief، ومع ihr نضيف -t: ihr schlieft.","schlafen → schlief ; avec ihr on ajoute -t : ihr schlieft.","schlafen → schlief; ihr adds -t: ihr schlieft.","schlafen",["schlieft","schlaftet","schlief","schlieftet"]],
 ["Die Gäste ___ bis Mitternacht.","blieben","bleiben ← blieb، وsie (جمع) ← blieben.","bleiben → blieb ; sie (pluriel) → blieben.","bleiben → blieb; sie (plural) → blieben.","bleiben",["blieben","bleibten","bliebten","blieb"]],
 ["Ich ___ eine E-Mail.","schrieb","schreiben ← schrieb.","schreiben → schrieb.","schreiben → schrieb.","schreiben",["schrieb","schreibte","schrub","schrieben"]],
 ["Das Konzert ___ um 20 Uhr.","begann","beginnen ← begann.","beginnen → begann.","beginnen → begann.","beginnen",["begann","beginnte","begonn","begannte"]],
 ["Er ___ seiner Mutter in der Küche.","half","helfen ← half.","helfen → half.","helfen → half.","helfen",["half","helfte","hilf","halfte"]]]},
-{name:"sein · haben · Modalverben",task:{ar:"اختر الشكل الصحيح في Präteritum",fr:"Choisis la bonne forme au prétérit",en:"Choose the correct Präteritum form"},word:1,q:[
+{name:"sein · haben · werden · Modalverben",task:{ar:"اختر الشكل الصحيح في Präteritum",fr:"Choisis la bonne forme au prétérit",en:"Choose the correct Präteritum form"},word:1,q:[
 ["Ich ___ gestern krank.","war","sein ← war، ومع ich بدون نهاية.","sein → war, sans terminaison avec ich.","sein → war, with no ending for ich.","sein",["war","wart","waren","seinte"]],
 ["Wir ___ keine Zeit.","hatten","haben ← hatte، wir ← hatten.","haben → hatte ; wir → hatten.","haben → hatte; wir → hatten.","haben",["hatten","habten","hatte","hattet"]],
 ["Du ___ sehr müde.","warst","sein ← war، du ← warst.","sein → war ; du → warst.","sein → war; du → warst.","sein",["warst","wart","war","wast"]],
@@ -103,7 +103,7 @@ levels:[
 ["Du ___ dort nicht parken.","durftest","dürfen ← durfte، بدون Umlaut: du durftest.","dürfen → durfte, sans Umlaut : du durftest.","dürfen → durfte, without the umlaut: du durftest.","dürfen",["durftest","durfest","darftest","durftet"]],
 ["Es ___ schnell dunkel.","wurde","werden ← wurde.","werden → wurde.","werden → wurde.","werden",["wurde","wurdet","werdete","wurd"]],
 ["Als Kind ___ ich keinen Fisch.","mochte","mögen ← mochte، بدون Umlaut. (möchte = «أودّ»، وليس ماضيًا.)","mögen → mochte, sans Umlaut. (möchte = « je voudrais », ce n'est pas un passé.)","mögen → mochte, without the umlaut. (möchte means “would like”, not the past.)","mögen",["mochte","möchte","mögte","magte"]],
-["Ihr ___ um 8 Uhr da sein.","solltet","sollen ← sollte، ihr ← solltet.","sollen → sollte ; ihr → solltet.","sollen → sollte; ihr → solltet.","sollen",["solltet","solltest","sollten","sollet"]]]},
+["Ihr ___ gestern um 8 Uhr da sein.","solltet","sollen ← sollte، ihr ← solltet.","sollen → sollte ; ihr → solltet.","sollen → sollte; ihr → solltet.","sollen",["solltet","solltest","sollten","sollet"]]]},
 {name:{ar:"المختلطة والمنفصلة",fr:"Mixtes et séparables",en:"Mixed and separable"},task:{ar:"اختر الشكل الصحيح في Präteritum",fr:"Choisis la bonne forme au prétérit",en:"Choose the correct Präteritum form"},word:1,q:[
 ["Ich ___ oft an dich.","dachte","denken فعل مختلط: يتغيّر حرف العلة ونضيف -te ← dachte.","denken est mixte : la voyelle change et on ajoute -te → dachte.","denken is mixed: the vowel changes and it adds -te → dachte.","denken",["dachte","denkte","dacht","dänkte"]],
 ["Er ___ Blumen mit.","brachte","bringen مختلط ← brachte (mitbringen: mit في الآخر).","bringen est mixte → brachte (mitbringen : mit à la fin).","bringen is mixed → brachte (mitbringen: mit goes to the end).","mitbringen",["brachte","bringte","brang","mitbrachte"]],

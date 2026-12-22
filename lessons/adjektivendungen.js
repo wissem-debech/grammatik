@@ -95,7 +95,7 @@ levels:[
 ["Ohne {einen warmen Mantel} gehe ich nicht.","Akkusativ","ohne تأخذ دائمًا Akkusativ.","ohne est toujours suivi de l'accusatif.","ohne always takes the accusative."]]},
 {name:{ar:"مختلط",fr:"Mélange",en:"Mixed"},task:{ar:"حدّد الحالة في ذهنك، ثم اختر النهاية",fr:"Trouve d'abord le cas dans ta tête, puis choisis la terminaison",en:"Work out the case in your head first, then choose the ending"},o:["e","en","er","es","em"],q:[
 ["Ich wohne in einem klein___ Dorf.","en","in + «أين؟» ← Dativ: einem kleinen.","in + « où ? » → datif : einem kleinen.","in + “where?” → dative: einem kleinen."],
-["Ich gehe in das neu___ Kino.","e","in + «إلى أين؟» ← Akkusativ محايد: das neue.","in + « vers où ? » → accusatif neutre : das neue.","in + “where to?” → neuter accusative: das neue."],
+["Ich gehe ins neu___ Kino.","e","ins = in das. in + «إلى أين؟» ← Akkusativ محايد: das neue.","ins = in das. in + « vers où ? » → accusatif neutre : das neue.","ins = in das. in + “where to?” → neuter accusative: das neue."],
 ["Wir warten auf den letzt___ Bus.","en","warten auf + Akkusativ، مذكر: den letzten.","warten auf + accusatif, masculin : den letzten.","warten auf + accusative, masculine: den letzten."],
 ["Ein jung___ Mann fragt nach dem Weg.","er","Nominativ (الفاعل)، مذكر + ein: ein junger.","Nominatif (sujet), masculin + ein : ein junger.","Nominative (subject), masculine + ein: ein junger."],
 ["Der Lehrer gibt dem neu___ Schüler ein Buch.","en","dem ← Dativ: dem neuen.","dem → datif : dem neuen.","dem → dative: dem neuen."],

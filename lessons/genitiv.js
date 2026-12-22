@@ -93,7 +93,7 @@ S("Der Hund ___ Lehrers ist süß.","des",G.m("der Lehrer → des Lehrers")),
 S("Die Farbe ___ Fahrrads gefällt mir.","des",G.n("das Fahrrad → des Fahrrads")),
 S("Wie ist der Name ___ Straße?","der",G.f("die Straße → der Straße")),
 S("Das Zimmer ___ Kinder ist sehr groß.","der",G.p("die Kinder → der Kinder")),
-S("Die Tür ___ Hauses ist offen.","des",G.es("das Haus → des Hauses")),
+S("Die Tür ___ Hauses ist offen.","des",G.n("das Haus → des Hauses")),
 S("Der Anfang ___ Films war langweilig.","des",G.m("der Film → des Films"))]},
 {name:{ar:"نهاية الاسم",fr:"La terminaison du nom",en:"The noun ending"},task:{ar:"اختر الشكل الصحيح للاسم (الاسم في التلميح)",fr:"Choisis la bonne forme du nom (le nom est dans l'indice)",en:"Choose the correct form of the noun (the noun is in the hint)"},word:1,q:[
 S("Der Tipp des ___ ist super.","Monats",G.m("der Monat → des Monats"),"der Monat",["Monats","Monat","Monaten","Monate"]),
@@ -127,7 +127,7 @@ S("die Tasche von meiner Mutter → ___","die Tasche meiner Mutter",PW.f("meine 
 S("das Zimmer von den Kindern → ___","das Zimmer der Kinder",G.p("die Kinder → der Kinder"),"",["das Zimmer der Kinder","das Zimmer der Kindern","das Zimmer des Kinder","das Zimmer den Kindern"]),
 S("die Hauptstadt von Deutschland → ___","die Hauptstadt Deutschlands",G.land("Deutschland → Deutschlands"),"",["die Hauptstadt Deutschlands","die Hauptstadt des Deutschland","die Hauptstadt Deutschland","die Hauptstadt der Deutschlands"]),
 S("das Auto von meinem Vater → ___","das Auto meines Vaters",PW.m("mein Vater → meines Vaters"),"",["das Auto meines Vaters","das Auto meines Vater","das Auto meinem Vaters","das Auto meiner Vaters"]),
-S("die Farbe von dem Haus → ___","die Farbe des Hauses",G.es("das Haus → des Hauses"),"",["die Farbe des Hauses","die Farbe des Hauss","die Farbe des Haus","die Farbe der Hauses"]),
+S("die Farbe von dem Haus → ___","die Farbe des Hauses",G.n("das Haus → des Hauses"),"",["die Farbe des Hauses","die Farbe des Hauss","die Farbe des Haus","die Farbe der Hauses"]),
 S("das Fahrrad von Peter → ___","Peters Fahrrad",G.name("Peter → Peters Fahrrad"),"",["Peters Fahrrad","Peter Fahrrad","Peteres Fahrrad","Petern Fahrrad"]),
 S("der Hund von dem Nachbarn → ___","der Hund des Nachbarn",G.nd("der Nachbar → des Nachbarn"),"",["der Hund des Nachbarn","der Hund des Nachbar","der Hund dem Nachbarn","der Hund des Nachbares"])]},
 {name:{ar:"من كتابك: عناوين كتب",fr:"D'après ton livre : titres de livres",en:"From your book: book titles"},task:{ar:"أكمل العنوان بـ Genitiv (الكلمة في التلميح)",fr:"Complète le titre au génitif (le mot est dans l'indice)",en:"Complete the title in the genitive (the word is in the hint)"},word:1,q:[

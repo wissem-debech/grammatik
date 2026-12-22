@@ -11,10 +11,10 @@ reviewTitle:{ar:"الجداول والقواعد للمراجعة",fr:"Tableaux 
 review(lang,H){
  const L={ar:["منتظم","مع Umlaut","‎-esten","شاذّ"],fr:["réguliers","avec Umlaut","-esten","irréguliers"],en:["regular","with umlaut","-esten","irregular"]}[lang];
  const G=[
-  ["Regelmäßig",L[0],[["klein","klein|er","am klein|sten"],["schnell","schnell|er","am schnell|sten"],["billig","billig|er","am billig|sten"],["günstig","günstig|er","am günstig|sten"],["schön","schön|er","am schön|sten"]]],
+  ["Regelmäßig",L[0],[["klein","klein|er","am klein|sten"],["schnell","schnell|er","am schnell|sten"],["billig","billig|er","am billig|sten"],["günstig","günstig|er","am günstig|sten"],["schön","schön|er","am schön|sten"],["teuer","teur|er","am teuer|sten"],["dunkel","dunkl|er","am dunkel|sten"]]],
   ["Umlaut",L[1],[["lang","läng|er","am läng|sten"],["jung","jüng|er","am jüng|sten"],["warm","wärm|er","am wärm|sten"],["kurz","kürz|er","am kürz|esten"],["groß","größ|er","am größ|ten"]]],
   ["-esten",L[2],[["alt","ält|er","am ält|esten"],["heiß","heiß|er","am heiß|esten"],["laut","laut|er","am laut|esten"],["leise","leis|er","am leis|esten"],["schlecht","schlecht|er","am schlecht|esten"],["beliebt","beliebt|er","am beliebt|esten"],["unbeliebt","unbeliebt|er","am unbeliebt|esten"]]],
-  ["Unregelmäßig",L[3],[["gut","besser","am besten"],["viel","mehr","am meisten"],["gern","lieber","am liebsten"],["hoch","höher","am höchsten"],["nah","näher","am nächsten"],["teuer","teur|er","am teuer|sten"],["dunkel","dunkl|er","am dunkel|sten"]]]];
+  ["Unregelmäßig",L[3],[["gut","besser","am besten"],["viel","mehr","am meisten"],["gern","lieber","am liebsten"],["hoch","höher","am höchsten"],["nah","näher","am nächsten"]]]];
  const cell=s=>{const [a,b]=s.split("|");return H.esc(a)+(b?`<span class="e">${H.esc(b)}</span>`:"")};
  const tips={
  ar:["<b>Komparativ (المقارنة):</b> الصفة + [[-er]]، ثم [[als]]: [[Tom ist größer als Anna.]]",
@@ -75,7 +75,7 @@ levels:[
 ["Der Elefant ist ___.","am größten","استثناء: groß ينتهي بـ ß لكن نقول am größten، وليس größesten.","Exception : groß finit par ß, mais on dit am größten, pas größesten.","Exception: groß ends in ß, but it's am größten, not größesten.","groß",["am größten","am größesten","am großten","am größer"]],
 ["Diese Jacke ist ___.","am teuersten","teuer ← am teuersten (في التفضيل تبقى الـ e).","teuer → am teuersten (au superlatif, le e reste).","teuer → am teuersten (the e stays in the superlative).","teuer",["am teuersten","am teuresten","am teuerten","am teurer"]]]},
 {name:{ar:"الصيغ الشاذة",fr:"Formes irrégulières",en:"Irregular forms"},task:{ar:"اختر الصيغة الصحيحة — هذه الصفات شاذّة",fr:"Choisis la bonne forme — ces adjectifs sont irréguliers",en:"Choose the correct form — these adjectives are irregular"},word:1,q:[
-["Pizza schmeckt gut, aber Couscous schmeckt ___.","besser","gut ← besser ← am besten.","gut → besser → am besten.","gut → besser → am besten.","gut",["besser","guter","mehr gut","am besten"]],
+["Pizza schmeckt gut, aber Couscous schmeckt ___.","besser","gut ← besser ← am besten.","gut → besser → am besten.","gut → besser → am besten.","gut",["besser","guter","mehr gut","am gutesten"]],
 ["Von allen Gerichten schmeckt mir Couscous ___.","am besten","gut ← am besten.","gut → am besten.","gut → am besten.","gut",["am besten","am gutesten","am bessersten","am guten"]],
 ["Er arbeitet ___ als ich.","mehr","viel ← mehr ← am meisten.","viel → mehr → am meisten.","viel → mehr → am meisten.","viel",["mehr","vieler","mehrer","am meisten"]],
 ["Von allen Schülern hat Lisa ___ gelernt.","am meisten","viel ← am meisten.","viel → am meisten.","viel → am meisten.","viel",["am meisten","am vielsten","am mehrsten","am meiste"]],

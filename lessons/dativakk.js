@@ -33,13 +33,14 @@ reg:(i,p)=>T3(`${i} ← ${p}: فعل منتظم (ge + … + t).`,`${i} → ${p} 
 irr:(i,p)=>T3(`${i} ← ${p}: فعل شاذّ، يجب حفظه.`,`${i} → ${p} : verbe irrégulier, à apprendre par cœur.`,`${i} → ${p}: irregular verb, learn it by heart.`),
 nog:(i,p,pre,irr)=>T3(`${i} ← ${p}: البادئة ${pre} لا تنفصل ← بدون ge.`,`${i} → ${p} : préfixe inséparable ${pre}- → pas de ge-.`,`${i} → ${p}: inseparable prefix ${pre}- → no ge-.`),
 emp:()=>T3("empfehlen ← empfohlen: البادئة emp لا تنفصل ← بدون ge، وهو أيضًا فعل شاذّ (e ← o)، يجب حفظه.","empfehlen → empfohlen : préfixe inséparable emp- → pas de ge-, et verbe irrégulier (e → o), à apprendre par cœur.","empfehlen → empfohlen: inseparable prefix emp- → no ge-, and an irregular verb (e → o), learn it by heart."),
+sepI:(i,p,pre,b,bp)=>T3(`${i} ← ${p}: فعل منفصل، و ge في الوسط بعد ${pre}، و${b} فعل شاذّ (${b} ← ${bp})، يجب حفظه.`,`${i} → ${p} : verbe séparable, ge- au milieu, après ${pre} ; et ${b} est irrégulier (${b} → ${bp}), à apprendre par cœur.`,`${i} → ${p}: separable verb, ge- in the middle, after ${pre}; and ${b} is irregular (${b} → ${bp}), learn it by heart.`),
 sep:(i,p,pre)=>T3(`${i} ← ${p}: فعل منفصل، و ge في الوسط بعد ${pre}.`,`${i} → ${p} : verbe séparable, ge- au milieu, après ${pre}.`,`${i} → ${p}: separable verb, ge- in the middle, after ${pre}.`)};
 
 /* Präsens explanations */
 const PR={
 gibt:T3("geben: e ← i مع du و er/sie/es: du gibst، er gibt.","geben : e → i avec du et er/sie/es : du gibst, er gibt.","geben: e → i with du and er/sie/es: du gibst, er gibt."),
 gibst:T3("geben: e ← i مع du: du gibst.","geben : e → i avec du : du gibst.","geben: e → i with du: du gibst."),
-gebe:T3("ich ← gebe (بدون تغيير الحرف).","ich → gebe (pas de changement de voyelle).","ich → gebe (no vowel change)."),
+gebe:T3("ich ← gebe (بدون تغيير حرف العلّة).","ich → gebe (pas de changement de voyelle).","ich → gebe (no vowel change)."),
 emp:T3("empfehlen: e ← ie مع er/sie/es: er empfiehlt.","empfehlen : e → ie avec er/sie/es : er empfiehlt.","empfehlen: e → ie with er/sie/es: er empfiehlt."),
 st:T3("du ← النهاية -st.","du → terminaison -st.","du → ending -st."),
 t:T3("er / sie / es ← النهاية -t.","er / sie / es → terminaison -t.","er / sie / es → ending -t."),
@@ -167,14 +168,14 @@ S("Hast du ihm das Foto ___?","gezeigt",PT.reg("zeigen","gezeigt"),"zeigen",["ge
 S("Der Lehrer hat uns die Regel ___.","erklärt",PT.nog("erklären","erklärt","er"),"erklären",["erklärt","geerklärt","erklären","erklärte"]),
 S("Ich habe dir eine E-Mail ___.","geschickt",PT.reg("schicken","geschickt"),"schicken",["geschickt","geschicken","schickt","geschickte"]),
 S("Opa hat den Kindern eine Geschichte ___.","erzählt",PT.nog("erzählen","erzählt","er"),"erzählen",["erzählt","geerzählt","erzählen","erzählte"]),
-S("Er hat mir das Buch ___.","zurückgegeben",PT.sep("zurückgeben","zurückgegeben","zurück"),"zurückgeben",["zurückgegeben","gezurückgeben","zurückgegebt","zurückgibt"]),
+S("Er hat mir das Buch ___.","zurückgegeben",PT.sepI("zurückgeben","zurückgegeben","zurück","geben","gegeben"),"zurückgeben",["zurückgegeben","gezurückgeben","zurückgegebt","zurückgibt"]),
 S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.emp(),"empfehlen",["empfohlen","empfehlt","geempfohlen","empfiehlt"]),
-S("Sie hat uns Kaffee ___.","angeboten",PT.sep("anbieten","angeboten","an"),"anbieten",["angeboten","angebietet","geanbieten","anbietet"]),
+S("Sie hat uns Kaffee ___.","angeboten",PT.sepI("anbieten","angeboten","an","bieten","geboten"),"anbieten",["angeboten","angebietet","geanbieten","anbietet"]),
 S("Wir haben dir alles Gute ___.","gewünscht",PT.reg("wünschen","gewünscht"),"wünschen",["gewünscht","gewunschen","wünscht","gewünschen"]),
 S("Er hat mir sein Auto ___.","verkauft",PT.nog("verkaufen","verkauft","ver"),"verkaufen",["verkauft","geverkauft","verkaufen","verkäuft"]),
 S("Hast du ihr die Wahrheit ___?","gesagt",PT.reg("sagen","gesagt"),"sagen",["gesagt","gesagen","sagt","gesagte"]),
 S("Sie hat ihrem Bruder einen Brief ___.","geschrieben",PT.irr("schreiben","geschrieben"),"schreiben",["geschrieben","geschreibt","geschriebt","schreibt"]),
-S("Er hat uns einen Kuchen ___.","mitgebracht",PT.sep("mitbringen","mitgebracht","mit"),"mitbringen",["mitgebracht","gemitbracht","mitgebringt","mitbringt"]),
+S("Er hat uns einen Kuchen ___.","mitgebracht",PT.sepI("mitbringen","mitgebracht","mit","bringen","gebracht"),"mitbringen",["mitgebracht","gemitbracht","mitgebringt","mitbringt"]),
 S("Ich habe ihm meine Telefonnummer ___.","gegeben",PT.irr("geben","gegeben"),"geben",["gegeben","gegebt","gegibt","gibt"])]},
 {name:{ar:"لمن؟ ← Dativ",fr:"Wem ? → datif",en:"Wem? → dative"},task:{ar:"الشخص الذي يأخذ ← Dativ. اختر الشكل الصحيح (الكلمة في التلميح)",fr:"La personne qui reçoit → datif. Choisis la bonne forme (le mot est dans l'indice)",en:"The person who receives → dative. Choose the correct form (the word is in the hint)"},word:1,q:[
 S("Ich schenke ___ Freundin ein Buch.","meiner",DT.f("meine Freundin → meiner Freundin"),"meine Freundin",["meiner","meine","meinem","meinen"]),
@@ -228,7 +229,7 @@ S("sie (Sg.) · erklären · ich · die Regel → ___","Sie erklärt mir die Reg
 S("Ich habe meiner Freundin ein Buch ___.","geschenkt",PT.reg("schenken","geschenkt"),"schenken → Partizip II"),
 S("Er hat mir 20 Euro ___.","geliehen",PT.irr("leihen","geliehen"),"leihen → Partizip II"),
 S("Der Lehrer hat uns alles ___.","erklärt",PT.nog("erklären","erklärt","er"),"erklären → Partizip II"),
-S("Hast du ihm das Geld ___?","zurückgegeben",PT.sep("zurückgeben","zurückgegeben","zurück"),"zurückgeben → Partizip II"),
+S("Hast du ihm das Geld ___?","zurückgegeben",PT.sepI("zurückgeben","zurückgegeben","zurück","geben","gegeben"),"zurückgeben → Partizip II"),
 S("Wir haben euch eine Karte ___.","geschickt",PT.reg("schicken","geschickt"),"schicken → Partizip II"),
 S("Sie hat ihrer Mutter Blumen ___.","gebracht",PT.irr("bringen","gebracht"),"bringen → Partizip II"),
 S("Der Kellner hat uns den Fisch ___.","empfohlen",PT.emp(),"empfehlen → Partizip II"),

@@ -52,7 +52,7 @@
 "Das Geschenk gefällt {meiner kleinen Schwester}.":"الهدية تعجب أختي الصغيرة. | Le cadeau plaît à ma petite sœur. | My little sister likes the present.",
 "Ohne {einen warmen Mantel} gehe ich nicht.":"لا أخرج بدون معطف دافئ. | Je ne sors pas sans manteau chaud. | I'm not going without a warm coat.",
 "Ich wohne in einem kleinen Dorf.":"أسكن في قرية صغيرة. | J'habite dans un petit village. | I live in a small village.",
-"Ich gehe in das neue Kino.":"أذهب إلى السينما الجديدة. | Je vais au nouveau cinéma. | I'm going to the new cinema.",
+"Ich gehe ins neue Kino.":"أذهب إلى السينما الجديدة. | Je vais au nouveau cinéma. | I'm going to the new cinema.",
 "Wir warten auf den letzten Bus.":"ننتظر آخر حافلة. | Nous attendons le dernier bus. | We're waiting for the last bus.",
 "Ein junger Mann fragt nach dem Weg.":"شاب يسأل عن الطريق. | Un jeune homme demande son chemin. | A young man asks for directions.",
 "Der Lehrer gibt dem neuen Schüler ein Buch.":"المعلّم يعطي التلميذ الجديد كتابًا. | Le professeur donne un livre au nouvel élève. | The teacher gives the new pupil a book.",

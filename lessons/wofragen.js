@@ -117,7 +117,7 @@ levels:[
 ["___ freut sich Jana? — Sie freut sich auf die Festivalzeit.","Worauf","شيء + auf ← Worauf.","Chose + auf → Worauf.","Thing + auf → Worauf."],
 ["___ ärgert sich Jana? — Sie ärgert sich über den Müll.","Worüber","شيء + über ← Worüber.","Chose + über → Worüber.","Thing + über → Worüber."],
 ["___ denkst du? — Ich denke an meine Familie.","An wen","أشخاص + an (Akkusativ) ← An wen.","Des personnes + an (accusatif) → An wen.","People + an (accusative) → An wen."],
-["___ hast du Angst? — Ich habe Angst vor Spinnen.","Wovor","شيء + vor ← Wovor.","Chose + vor → Wovor.","Thing + vor → Wovor."],
+["___ hast du Angst? — Ich habe Angst vor Spinnen.","Wovor","ليس شخصًا (حيوانات) + vor ← Wovor.","Pas une personne (des animaux) + vor → Wovor.","Not a person (animals) + vor → Wovor."],
 ["___ fragt der Tourist? — Er fragt nach dem Weg.","Wonach","شيء + nach ← Wonach.","Chose + nach → Wonach.","Thing + nach → Wonach."],
 ["___ kümmerst du dich? — Ich kümmere mich um meine Oma.","Um wen","شخص + um (Akkusativ) ← Um wen.","Personne + um (accusatif) → Um wen.","Person + um (accusative) → Um wen."],
 ["___ spielst du Fußball? — Mit meinen Freunden.","Mit wem","أشخاص + mit (Dativ) ← Mit wem.","Des personnes + mit (datif) → Mit wem.","People + mit (dative) → Mit wem."]]},

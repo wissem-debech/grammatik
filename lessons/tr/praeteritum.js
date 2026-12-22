@@ -49,7 +49,7 @@
 "Du durftest dort nicht parken.":"لم يكن مسموحًا لك أن تركن هناك. | Tu n'avais pas le droit de te garer là. | You weren't allowed to park there.",
 "Es wurde schnell dunkel.":"أظلم الجوّ بسرعة. | La nuit est vite tombée. | It quickly got dark.",
 "Als Kind mochte ich keinen Fisch.":"عندما كنتُ طفلًا لم أكن أحبّ السمك. | Enfant, je n'aimais pas le poisson. | As a child I didn't like fish.",
-"Ihr solltet um 8 Uhr da sein.":"كان عليكم أن تكونوا هناك في الساعة الثامنة. | Vous deviez être là à 8 heures. | You were supposed to be there at 8.",
+"Ihr solltet gestern um 8 Uhr da sein.":"كان عليكم أن تكونوا هناك أمس في الساعة الثامنة. | Hier, vous deviez être là à 8 heures. | You were supposed to be there at 8 yesterday.",
 "Ich dachte oft an dich.":"كنتُ أفكّر فيك كثيرًا. | Je pensais souvent à toi. | I often thought of you.",
 "Er brachte Blumen mit.":"أحضر معه أزهارًا. | Il a apporté des fleurs. | He brought flowers.",
 "Wir kannten ihn schon lange.":"كنّا نعرفه منذ مدة طويلة. | Nous le connaissions depuis longtemps. | We had known him for a long time.",

@@ -19,7 +19,7 @@
 "Das Kleid, das sie trägt, ist neu.":"الفستان الذي ترتديه جديد. | La robe qu'elle porte est neuve. | The dress she's wearing is new.",
 "Der Kuchen, den meine Oma backt, ist lecker.":"الكعكة التي تخبزها جدّتي لذيذة. | Le gâteau que fait ma grand-mère est délicieux. | The cake my grandma bakes is delicious.",
 "Die Schuhe, die ich gekauft habe, sind bequem.":"الحذاء الذي اشتريته مريح. | Les chaussures que j'ai achetées sont confortables. | The shoes I bought are comfortable.",
-"Das Handy, das du suchst, liegt hier.":"الهاتف الذي تبحث عنه هنا. | Le portable que tu cherches est ici. | The phone you're looking for is here.",
+"Das Handy, das du suchst, liegt hier.":"الهاتف الذي تبحث عنه موجود هنا. | Le portable que tu cherches est ici. | The phone you're looking for is here.",
 "Der Mann, dem ich helfe, ist mein Freund.":"الرجل الذي أساعده صديقي. | L'homme que j'aide est mon ami. | The man I'm helping is my friend.",
 "Die Frau, der ich helfe, heißt Anna.":"المرأة التي أساعدها اسمها آنا. | La femme que j'aide s'appelle Anna. | The woman I'm helping is called Anna.",
 "Das Kind, dem ich helfe, heißt Tim.":"الطفل الذي أساعده اسمه تيم. | L'enfant que j'aide s'appelle Tim. | The child I'm helping is called Tim.",

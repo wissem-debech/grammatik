@@ -41,7 +41,7 @@
 "Weil ich krank bin, gehe ich zum Arzt.":"لأنّي مريض، أذهب إلى الطبيب. | Comme je suis malade, je vais chez le médecin. | Because I'm ill, I'm going to the doctor.",
 "Obwohl es kalt ist, trägt er keine Jacke.":"رغم أنّ الجوّ بارد، لا يرتدي سترة. | Bien qu'il fasse froid, il ne porte pas de veste. | Although it's cold, he isn't wearing a jacket.",
 "Da ich keine Zeit habe, kann ich nicht kommen.":"بما أنّه ليس عندي وقت، لا أستطيع المجيء. | Comme je n'ai pas le temps, je ne peux pas venir. | Since I have no time, I can't come.",
-"Falls es morgen regnet, bleiben wir zu Hause.":"في حال أمطرت غدًا، نبقى في البيت. | Au cas où il pleuvrait demain, nous resterions à la maison. | If it rains tomorrow, we'll stay at home.",
+"Falls es morgen regnet, bleiben wir zu Hause.":"في حال أمطرت غدًا، نبقى في البيت. | Au cas où il pleuvrait demain, nous resterons à la maison. | If it rains tomorrow, we'll stay at home.",
 "Sobald ich fertig bin, rufe ich dich an.":"بمجرّد أن أنتهي، أتّصل بك. | Dès que j'ai fini, je t'appelle. | As soon as I'm done, I'll call you.",
 "Bevor ich schlafe, putze ich mir die Zähne.":"قبل أن أنام، أنظّف أسناني. | Avant de dormir, je me brosse les dents. | Before I go to sleep, I brush my teeth.",
 "Nachdem wir gegessen hatten, gingen wir spazieren.":"بعد أن أكلنا، خرجنا للتنزّه. | Après avoir mangé, nous sommes allés nous promener. | After we had eaten, we went for a walk.",

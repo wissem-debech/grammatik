@@ -10,7 +10,7 @@
 "Meine Schwester ist jünger als ich.":"أختي أصغر منّي سنًّا. | Ma sœur est plus jeune que moi. | My sister is younger than me.",
 "Die Jacke ist teurer als der Mantel.":"السترة أغلى من المعطف. | La veste est plus chère que le manteau. | The jacket is more expensive than the coat.",
 "Das Zimmer ist dunkler als die Küche.":"الغرفة أكثر ظلمة من المطبخ. | La chambre est plus sombre que la cuisine. | The room is darker than the kitchen.",
-"Hier ist es leiser als in der Stadt.":"هنا أهدأ منه في المدينة. | Ici, c'est plus calme qu'en ville. | It's quieter here than in town.",
+"Hier ist es leiser als in der Stadt.":"المكان هنا أهدأ منه في المدينة. | Ici, c'est plus calme qu'en ville. | It's quieter here than in town.",
 "Heute ist das Wetter schlechter als gestern.":"الطقس اليوم أسوأ من أمس. | Aujourd'hui, le temps est plus mauvais qu'hier. | Today the weather is worse than yesterday.",
 "Tom ist klein, Anna ist kleiner, aber Lisa ist am kleinsten.":"توم قصير، وآنا أقصر، لكن ليزا هي الأقصر. | Tom est petit, Anna est plus petite, mais Lisa est la plus petite. | Tom is short, Anna is shorter, but Lisa is the shortest.",
 "Von allen Tieren ist der Gepard am schnellsten.":"الفهد هو الأسرع بين كل الحيوانات. | De tous les animaux, le guépard est le plus rapide. | Of all animals, the cheetah is the fastest.",
