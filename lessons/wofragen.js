@@ -17,7 +17,7 @@ review(lang,H){
  const D=[["Wartest du auf den Bus?","Ja, ich warte darauf."],["Wartest du auf Tom?","Ja, ich warte auf ihn."],["Denkst du an die Prüfung?","Ja, ich denke daran."],["Denkst du an deine Mutter?","Ja, ich denke an sie."]];
  const tips={
  ar:["<b>السؤال الأول دائمًا: هل نسأل عن شيء أم عن شخص؟</b>",
- "<b>مع الشيء</b> كلمة السؤال لا تتغيّر بين Akkusativ وDativ: [[Worauf wartest du?]] (Akk) · [[Womit fährst du?]] (Dat). <b>مع الشخص</b> نختار [[wen]] (Akk) أو [[wem]] (Dat). <b>وفي الجواب</b> تتبع الأداة الحالة: [[auf den Bus · mit dem Bus]].",
+ "<b>مع الشيء</b> كلمة السؤال لا تتغيّر بين Akkusativ وDativ: [[Worauf wartest du? (Akk)]]، [[Womit fährst du? (Dat)]]. <b>مع الشخص</b> نختار [[wen (Akk)]] أو [[wem (Dat)]]. <b>وفي الجواب</b> تتبع الأداة الحالة: [[auf den Bus · mit dem Bus]].",
  "<b>شيء ← wo(r) + حرف الجر:</b> [[Ich warte auf den Bus. → Worauf wartest du?]]",
  "<b>wo أم wor؟</b> إذا بدأ حرف الجر بحرف علّة نضيف r: [[worauf, woran, worüber, worum]]. وإذا بدأ بحرف ساكن: [[wofür, womit, wovon, wonach, wovor]].",
  "<b>شخص ← حرف الجر + wen أو wem:</b> [[Ich warte auf meinen Freund. → Auf wen wartest du?]]",

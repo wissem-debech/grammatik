@@ -35,7 +35,7 @@ review(lang,H){
  const X={
  ar:{f:"الفكرة",idea:["Genitiv يجيب عن السؤال [[Wessen?]] أي: لِمَن هذا الشيء؟","في الكلام نقول غالبًا [[von + Dativ]]، وفي الكتابة نستعمل Genitiv:"],
   art:"الأدوات في Genitiv",end:"نهاية الاسم",
-  e:["المذكّر والمحايد: الاسم يأخذ [[-s]] أو [[-es]]:<br>[[des Monats · des Autors · des Treffens]]","[[-es]] إجباري إذا انتهى الاسم بـ [[-s, -ß, -x, -z, -tz]]:<br>[[des Hauses · des Fußes · des Satzes]]","كثير من الأسماء ذات المقطع الواحد تأخذ غالبًا [[-es]]:<br>[[des Kindes · des Mannes]]","المؤنث والجمع: بدون نهاية:<br>[[der Kollegin · der Gruppen · der Kinder]]","استثناء (n-Deklination) ← [[-n]] بدل [[-s]]:<br>[[des Nachbarn · des Kollegen · des Herrn]]"],
+  e:["المذكّر والمحايد: الاسم يأخذ [[-s]] أو [[-es]]:<br>[[des Monats · des Autors · des Treffens]]","[[-es]] إجباري إذا انتهى الاسم بـ [[-s, -ß, -x, -z, -tz]]:<br>[[des Hauses · des Fußes · des Satzes]]","كثير من الأسماء ذات المقطع الواحد تأخذ غالبًا [[-es]]:<br>[[des Kindes · des Mannes]]","المؤنث والجمع: بدون نهاية:<br>[[der Kollegin · der Gruppen · der Kinder]]","استثناء [[n-Deklination]]: [[-n]] بدل [[-s]]:<br>[[des Nachbarn · des Kollegen · des Herrn]]"],
   nm:"الأسماء والبلدان",
   nmx:["نضيف [[-s]] مباشرة، بدون أداة وبدون فاصلة علوية. وإذا انتهى الاسم بـ [[-s, -ß, -x, -z]] نضع فاصلة علوية فقط: [[Klaus' Auto]]","اسم الشخص يأتي <b>قبل</b> الشيء، واسم البلد يأتي <b>بعده</b>:"]},
  fr:{f:"L'idée",idea:["Le génitif répond à la question « à qui ? / de qui ? » (Wessen ?).","À l'oral, on dit souvent von + datif ; à l'écrit, on utilise le génitif :"],
